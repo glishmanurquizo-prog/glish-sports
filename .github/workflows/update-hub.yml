@@ -1,10 +1,18 @@
 name: Actualizar GLISH Sports
+
 on:
   schedule:
     - cron: '*/30 * * * *'
   workflow_dispatch:
   push:
-    paths: ['sources.json']
+    branches: ['main']
+    paths:
+      - 'sources.json'
+      - 'index.html'
+      - 'styles.css'
+      - 'app.js'
+      - 'scripts/**'
+      - '.github/workflows/update-hub.yml'
 
 permissions:
   contents: write
@@ -33,9 +41,14 @@ jobs:
             git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Actualizar datos de GLISH Sports" -- data/live_status.json data/mirror_memory.json
             git push
           fi
-      - run: |
+      - name: Preparar sitio para GitHub Pages
+        run: |
+          rm -rf _site
           mkdir -p _site/data
+          cp index.html styles.css app.js _site/
           cp data/live_status.json _site/data/
+          [ -d assets ] && cp -r assets _site/ || true
+          touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
