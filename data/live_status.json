@@ -1,6 +1,6 @@
 {
-  "generated_at_iso": "2026-12-26T10:11:43-05:00",
-  "generated_at_lima": "26/12/2026 10:11:43",
+  "generated_at_iso": "2026-12-26T10:29:02-05:00",
+  "generated_at_lima": "26/12/2026 10:29:02",
   "discovery_status": "ok",
   "discovered_count": 12,
   "fallback_search": {
@@ -17,8 +17,8 @@
     "status_code": 200,
     "final_url": "https://pelotatv.live/",
     "title": "Ver Fútbol en Vivo Hoy Gratis HD y Canales | Pelota TV",
-    "ok_streak": 9,
-    "latency_ms": 587
+    "ok_streak": 10,
+    "latency_ms": 179
   },
   "mirrors": [
     {
@@ -31,21 +31,8 @@
       "status_code": 200,
       "final_url": "https://pelotatv.live/",
       "title": "Ver Fútbol en Vivo Hoy Gratis HD y Canales | Pelota TV",
-      "ok_streak": 9,
-      "latency_ms": 587
-    },
-    {
-      "id": "futbol-libretv.lat",
-      "domain": "futbol-libretv.lat",
-      "name": "futbol-libretv.lat",
-      "url": "https://futbol-libretv.lat/",
-      "origin": "memory",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://futbol-libretv.lat/",
-      "title": "Fútbol Libre TV – Partidos de Hoy en Vivo, ESPN y Fútbol Gratis",
-      "ok_streak": 9,
-      "latency_ms": 988
+      "ok_streak": 10,
+      "latency_ms": 179
     },
     {
       "id": "futbol-libre.com",
@@ -57,21 +44,34 @@
       "status_code": 200,
       "final_url": "https://futbol-libre.com/",
       "title": "Fútbol Libre TV - Canales deportivos y partidos de fútbol",
-      "ok_streak": 9,
-      "latency_ms": 989
+      "ok_streak": 10,
+      "latency_ms": 388
     },
     {
-      "id": "pelotalibres.cam",
-      "domain": "pelotalibres.cam",
-      "name": "pelotalibres.cam",
-      "url": "https://pelotalibres.cam/",
+      "id": "futbol-libretv.lat",
+      "domain": "futbol-libretv.lat",
+      "name": "futbol-libretv.lat",
+      "url": "https://futbol-libretv.lat/",
+      "origin": "memory",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://futbol-libretv.lat/",
+      "title": "Fútbol Libre TV – Partidos de Hoy en Vivo, ESPN y Fútbol Gratis",
+      "ok_streak": 10,
+      "latency_ms": 536
+    },
+    {
+      "id": "pelotalibre.soccer",
+      "domain": "pelotalibre.soccer",
+      "name": "pelotalibre.soccer",
+      "url": "https://pelotalibre.soccer/",
       "origin": "memory",
       "status": "online",
       "status_code": 200,
       "final_url": "https://pelotalibre.soccer/",
       "title": "Pelota Libre hoy: partidos en vivo y dónde verlos legal",
-      "ok_streak": 6,
-      "latency_ms": 1183
+      "ok_streak": 7,
+      "latency_ms": 850
     },
     {
       "id": "pelotalibres.cam",
@@ -83,8 +83,8 @@
       "status_code": 200,
       "final_url": "https://pelotalibres.cam/",
       "title": "Pelota Libre: Canales deportivos y partidos de fútbol en vivo",
-      "ok_streak": 6,
-      "latency_ms": 1534
+      "ok_streak": 7,
+      "latency_ms": 1268
     },
     {
       "id": "pelotacriolla.com",
@@ -96,8 +96,8 @@
       "status_code": 200,
       "final_url": "https://pelotasenjuego.es/",
       "title": "Pelota Libre TV · Ver Fútbol en Vivo Gratis Hoy en HD",
-      "ok_streak": 6,
-      "latency_ms": 2285
+      "ok_streak": 7,
+      "latency_ms": 2447
     },
     {
       "id": "pelotalibre.si",
@@ -109,8 +109,8 @@
       "status_code": 200,
       "final_url": "https://pelotalibre.si/",
       "title": "Pelota Libre – Fútbol en Vivo y Partidos de Hoy",
-      "ok_streak": 2,
-      "latency_ms": 344
+      "ok_streak": 3,
+      "latency_ms": 109
     },
     {
       "id": "futbol-libretv.tech",
@@ -122,21 +122,8 @@
       "status_code": 200,
       "final_url": "https://futbol-libretv.tech/",
       "title": "Fútbol Libre TV en Vivo: Partidos de Hoy en Vivo Gratis y Canales",
-      "ok_streak": 2,
-      "latency_ms": 1090
-    },
-    {
-      "id": "futbollibre.net.ar",
-      "domain": "futbollibre.net.ar",
-      "name": "futbollibre.net.ar",
-      "url": "https://futbollibre.net.ar/",
-      "origin": "discovered",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://futbollibre.net.ar/",
-      "title": "Fútbol Libre Hoy: Agenda, Horarios y Canales en Vivo",
-      "ok_streak": 1,
-      "latency_ms": 1168
+      "ok_streak": 3,
+      "latency_ms": 537
     },
     {
       "id": "envivo-futbollibre.lat",
@@ -149,7 +136,33 @@
       "final_url": "https://envivo-futbollibre.lat/",
       "title": "Futbol Libre hoy: horarios y canales oficiales",
       "ok_streak": 1,
-      "latency_ms": 1844
+      "latency_ms": 157
+    },
+    {
+      "id": "pelotalibrez.com",
+      "domain": "pelotalibrez.com",
+      "name": "pelotalibrez.com",
+      "url": "https://pelotalibrez.com/",
+      "origin": "discovered",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://pelotalibrez.com/",
+      "title": "Pelota Libre | Sigue Partidos de Fútbol, Ligas y Eventos Deportivos",
+      "ok_streak": 1,
+      "latency_ms": 506
+    },
+    {
+      "id": "futbollibre.net.ar",
+      "domain": "futbollibre.net.ar",
+      "name": "futbollibre.net.ar",
+      "url": "https://futbollibre.net.ar/",
+      "origin": "discovered",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://futbollibre.net.ar/",
+      "title": "Fútbol Libre Hoy: Agenda, Horarios y Canales en Vivo",
+      "ok_streak": 1,
+      "latency_ms": 591
     },
     {
       "id": "futbol-libre.tv",
@@ -162,7 +175,7 @@
       "final_url": "https://futbol-libre.tv/",
       "title": "",
       "ok_streak": 0,
-      "latency_ms": 6124
+      "latency_ms": 6047
     },
     {
       "id": "pelotalibre.cx",
@@ -175,7 +188,7 @@
       "final_url": "https://pelotalibre.cx/",
       "title": "",
       "ok_streak": 0,
-      "latency_ms": 6226
+      "latency_ms": 7647
     }
   ],
   "matches": [
@@ -197,7 +210,7 @@
       "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
       "league_slug": "eng.1",
       "event_id": "401879197",
-      "clock": "11'",
+      "clock": "28'",
       "is_featured": false,
       "featured_tier": null,
       "match_availability": "available",
@@ -209,7 +222,7 @@
           "channel_hint": "ESPN",
           "mirror_domain": "futbol-libre.com",
           "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWVzcG4=",
-          "latency_ms": 989
+          "latency_ms": 388
         },
         {
           "id": "option-2",
@@ -217,7 +230,7 @@
           "channel_hint": "Disney+",
           "mirror_domain": "futbol-libre.com",
           "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWRpc25leTM=",
-          "latency_ms": 989
+          "latency_ms": 388
         },
         {
           "id": "option-3",
@@ -225,7 +238,7 @@
           "channel_hint": "ESPN Movil",
           "mirror_domain": "futbol-libre.com",
           "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly93d3cuZ29scGVydXR2Lnh5ei9zdzMuaHRtbD9nZXQ9aHR0cHM6Ly93d3cuZ29scGVydXR2Lnh5ei9yZXByby9lc3BubW92aWwuaHRtbA==",
-          "latency_ms": 989
+          "latency_ms": 388
         },
         {
           "id": "option-4",
@@ -233,7 +246,7 @@
           "channel_hint": "FOX One",
           "mirror_domain": "futbol-libre.com",
           "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9mdWJvbGF6by5jb20vZHJtL2ZveG9uZS5waHA=",
-          "latency_ms": 989
+          "latency_ms": 388
         }
       ]
     },
@@ -255,7 +268,7 @@
       "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
       "league_slug": "eng.1",
       "event_id": "401878734",
-      "clock": "11'",
+      "clock": "28'",
       "is_featured": false,
       "featured_tier": null,
       "match_availability": "available",
@@ -267,7 +280,7 @@
           "channel_hint": "Disney+",
           "mirror_domain": "futbol-libre.com",
           "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWRpc25leTQ=",
-          "latency_ms": 989
+          "latency_ms": 388
         }
       ]
     },
@@ -289,7 +302,7 @@
       "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
       "league_slug": "eng.1",
       "event_id": "401879196",
-      "clock": "11'",
+      "clock": "28'",
       "is_featured": false,
       "featured_tier": null,
       "match_availability": "available",
@@ -301,7 +314,7 @@
           "channel_hint": "Disney+",
           "mirror_domain": "futbol-libre.com",
           "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWRpc25leTU=",
-          "latency_ms": 989
+          "latency_ms": 388
         }
       ]
     },
@@ -316,14 +329,14 @@
       "home_color": "#ffffff",
       "away_color": "#f42727",
       "venue": "Tottenham Hotspur Stadium",
-      "home_score": "0",
+      "home_score": "1",
       "away_score": "0",
       "time_lima": "10:00",
       "status": "LIVE",
       "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
       "league_slug": "eng.1",
       "event_id": "401878731",
-      "clock": "11'",
+      "clock": "28'",
       "is_featured": false,
       "featured_tier": null,
       "match_availability": "available",
@@ -335,7 +348,7 @@
           "channel_hint": "Disney+",
           "mirror_domain": "futbol-libre.com",
           "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWRpc25leTc=",
-          "latency_ms": 989
+          "latency_ms": 388
         }
       ]
     },
@@ -369,7 +382,7 @@
           "channel_hint": "Disney+",
           "mirror_domain": "futbol-libre.com",
           "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWRpc25leTk=",
-          "latency_ms": 989
+          "latency_ms": 388
         },
         {
           "id": "option-2",
@@ -377,7 +390,7 @@
           "channel_hint": "ESPN",
           "mirror_domain": "futbol-libre.com",
           "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWVzcG4=",
-          "latency_ms": 989
+          "latency_ms": 388
         },
         {
           "id": "option-3",
@@ -385,7 +398,7 @@
           "channel_hint": "Telemundo",
           "mirror_domain": "futbol-libre.com",
           "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPXRlbGVtdW5kbw==",
-          "latency_ms": 989
+          "latency_ms": 388
         },
         {
           "id": "option-4",
@@ -393,7 +406,7 @@
           "channel_hint": "Universo",
           "mirror_domain": "futbol-libre.com",
           "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPXVuaXZlcnNv",
-          "latency_ms": 989
+          "latency_ms": 388
         }
       ]
     },
@@ -427,7 +440,7 @@
           "channel_hint": "ESPN",
           "mirror_domain": "futbol-libre.com",
           "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWVzcG4=",
-          "latency_ms": 989
+          "latency_ms": 388
         },
         {
           "id": "option-2",
@@ -435,7 +448,7 @@
           "channel_hint": "Disney+",
           "mirror_domain": "futbol-libre.com",
           "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWRpc25leTEw",
-          "latency_ms": 989
+          "latency_ms": 388
         },
         {
           "id": "option-3",
@@ -443,7 +456,7 @@
           "channel_hint": "ESPN Movil",
           "mirror_domain": "futbol-libre.com",
           "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly93d3cuZ29scGVydXR2Lnh5ei9zdzMuaHRtbD9nZXQ9aHR0cHM6Ly93d3cuZ29scGVydXR2Lnh5ei9yZXByby9lc3BubW92aWwuaHRtbA==",
-          "latency_ms": 989
+          "latency_ms": 388
         },
         {
           "id": "option-4",
@@ -451,7 +464,7 @@
           "channel_hint": "Telemundo",
           "mirror_domain": "futbol-libre.com",
           "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPXRlbGVtdW5kbw==",
-          "latency_ms": 989
+          "latency_ms": 388
         },
         {
           "id": "option-5",
@@ -459,7 +472,7 @@
           "channel_hint": "Universo",
           "mirror_domain": "futbol-libre.com",
           "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPXVuaXZlcnNv",
-          "latency_ms": 989
+          "latency_ms": 388
         }
       ]
     },
@@ -482,27 +495,6 @@
       "league_slug": "eng.1",
       "event_id": "401878737",
       "clock": "90'+4'",
-      "is_featured": false,
-      "featured_tier": null,
-      "match_availability": "not_found",
-      "match_notice": "El partido ya finalizó",
-      "options": []
-    },
-    {
-      "league": "Premier League",
-      "home": "Aston Villa",
-      "away": "Leeds United",
-      "home_short": "Aston Villa",
-      "away_short": "Leeds",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
-      "home_color": "#660e36",
-      "away_color": "#ffffff",
-      "venue": "Villa Park",
-      "home_score": "2",
-      "away_score": "0",
-      "time_lima": "07:30",
-      "status": "FINISHED",
       "is_featured": false,
       "featured_tier": null,
       "match_availability": "not_found",
