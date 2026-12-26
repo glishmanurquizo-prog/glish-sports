@@ -11,6 +11,69 @@ from urllib.parse import parse_qs, urlsplit
 from scripts import update_hub as hub
 
 
+class MatchTest(unittest.TestCase):
+    now = hub.datetime(2026, 12, 26, 15, tzinfo=hub.LIMA)
+    mirror = {"domain": "sport.test", "latency_ms": 480}
+
+    def result(self, html, status="LIVE", time="15:00"):
+        parser = hub.Agenda("https://sport.test/")
+        parser.feed(html)
+        parser.close()
+        match = dict(home="Manchester United", away="París Saint-Germain", status=status, time_lima=time)
+        hub.add_options(match, [(self.mirror, parser.events)], self.now)
+        return match
+
+    def test_options(self):
+        match = self.result("""
+            <li><a href="#">15:00 FC Man Utd vs. PSG</a><ul>
+            <li><a href="/canal/1"><b>ESPN 2</b></a></li>
+            <li><a href="/canal/1#play">Opción 1</a></li></ul></li>
+            <a href="/partido/42">Man Utd - PSG</a>""")
+        self.assertEqual(match["match_availability"], "available")
+        self.assertEqual([o["url"] for o in match["options"]],
+                         ["https://sport.test/canal/1", "https://sport.test/partido/42"])
+        self.assertEqual(match["options"][0]["channel_hint"], "ESPN 2")
+
+    def test_fastest_six(self):
+        slow = {"domain": "slow.test", "latency_ms": 800}
+        events = [("Man Utd", "PSG", f"https://sport.test/{i}", "ESPN") for i in range(7)]
+        match = dict(home="Man Utd", away="PSG", status="LIVE")
+        hub.add_options(match, [(slow, [("Man Utd", "PSG", "https://slow.test/1", "ESPN")]),
+                                (self.mirror, events)], self.now)
+        self.assertEqual([o["url"] for o in match["options"]], [e[2] for e in events[:6]])
+
+    def test_aliases(self):
+        for a, b in [("Barça", "FC Barcelona"), ("U", "Universitario de Deportes"),
+                     ("Alianza", "Club Alianza Lima"), ("Cristal", "Sporting Cristal"),
+                     ("Nottm Forest", "Nottingham Forest"), ("Spurs", "Tottenham Hotspur"),
+                     ("Man City", "Manchester City"), ("Wolves", "Wolverhampton")]:
+            self.assertTrue(hub.same_team(a, b))
+
+    def test_no_cross_match(self):
+        match = self.result("""
+            <div><div class="match">Man Utd vs PSG</div>
+            <div class="match">Man City vs PSG<a href="/city">ESPN</a></div></div>
+            <a href="/a">Man Utd vs PSG U21</a>
+            <a href="/b">Man Utd vs Barcelona</a>
+            <a href="/c">Manchester vs PSG</a>""")
+        self.assertEqual(match["options"], [])
+
+    def test_no_homepage_or_ads(self):
+        for href in ["/", "/?id=2", "#play", "/index.html", "/app.apk", "//t.me/a",
+                     "/ads/1", "/redirect?url=x", "javascript:void(0)", "/telegram"]:
+            with self.subTest(href):
+                self.assertEqual(self.result(f'<a href="{href}">Man Utd vs PSG</a>')["options"], [])
+
+    def test_missing(self):
+        for status, time, expected in [("LIVE", "14:00", "not_found"),
+                                       ("UPCOMING", "15:30", "not_found"),
+                                       ("UPCOMING", "15:31", "pending_kickoff")]:
+            match = self.result("", status, time)
+            self.assertEqual(match["match_availability"], expected)
+            self.assertTrue(match["match_notice"])
+            self.assertEqual(match["options"], [])
+
+
 class RecoveryTest(unittest.TestCase):
     def test_search_failure(self):
         config = json.loads((hub.ROOT / "sources.json").read_text(encoding="utf-8"))
@@ -37,6 +100,7 @@ class RecoveryTest(unittest.TestCase):
                     patch.object(hub, "ROOT", root),
                     patch.object(hub, "OUTPUT", output),
                     patch.object(hub, "fetch", side_effect=error),
+                    patch.object(hub, "scan_agenda", return_value=[]),
                     patch.object(hub.PublicRedirects, "validate"),
                     patch.object(hub, "build_opener") as opener,
                 ):

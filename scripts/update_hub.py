@@ -2,6 +2,8 @@ import json
 import re
 import socket
 import sys
+import unicodedata
+from difflib import SequenceMatcher
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from html import unescape
@@ -10,7 +12,7 @@ from ipaddress import ip_address
 from pathlib import Path
 from time import perf_counter, sleep
 from urllib.error import HTTPError
-from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
+from urllib.parse import parse_qs, unquote, urlencode, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -246,6 +248,146 @@ def league_matches(league, day):
     return matches
 
 
+ALIASES = {
+    "man utd": "manchester united", "man city": "manchester city",
+    "spurs": "tottenham", "tottenham hotspur": "tottenham",
+    "wolves": "wolverhampton", "wolverhampton wanderers": "wolverhampton",
+    "nottm forest": "nottingham forest", "psg": "paris saint germain",
+    "barca": "barcelona", "u": "universitario", "universitario de deportes": "universitario",
+    "alianza": "alianza lima", "cristal": "sporting cristal",
+}
+
+
+def normalize_team(name):
+    name = unicodedata.normalize("NFKD", name.casefold())
+    name = "".join(c for c in name if not unicodedata.combining(c))
+    words = re.findall(r"[^\W_]+", name.replace(".", ""))
+    key = " ".join(w for w in words if w not in {"fc", "cf", "cd", "club"})
+    return ALIASES.get(key, key)
+
+
+def same_team(left, right):
+    a, b = normalize_team(left), normalize_team(right)
+    return bool(a and sorted(a.split()) == sorted(b.split()) and SequenceMatcher(None, a, b).ratio() >= .94)
+
+
+DUEL = re.compile(r"\s+(?:vs?\.?|versus|[-–—])\s+", re.I)
+CHANNEL = re.compile(r"\b(?:espn|fox sports|dsports|directv sports|liga 1 max|movistar deportes|tnt sports|golperu|dazn)\s*\d*", re.I)
+
+
+def direct_url(base, href):
+    try:
+        url = urljoin(base, href.strip()).split("#")[0]
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or parsed.netloc.lower() != urlsplit(base).netloc.lower():
+            return None
+        path = unquote(parsed.path).strip("/").casefold()
+        if re.fullmatch(r"(?:index|home|inicio|agenda|canales|en-vivo|portada)?(?:\.html?|\.php)?", path):
+            return None
+        if path in {"canal", "canal.html", "partido", "evento", "watch", "player"} and not parsed.query:
+            return None
+        if path == unquote(urlsplit(base).path).strip("/").casefold():
+            return None
+        if re.search(r"\\|\.\.|\.apk|https?:|(?:^|[/_.?&=-])(?:ads?|publi\w*|banner|go|redirect|descargar?|download|telegram|whatsapp|facebook|instagram|twitter|tiktok|apuestas?|bet\w*)\b",
+                     unquote(parsed.path + "?" + parsed.query), re.I):
+            return None
+        return url
+    except ValueError:
+        return None
+
+
+class Agenda(HTMLParser):
+    """Keep links local to a single event row or a self-contained anchor."""
+    def __init__(self, base):
+        super().__init__()
+        self.base = base
+        self.stack = []
+        self.events = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"article", "li", "tr", "div", "a"}:
+            props = dict(attrs)
+            row = tag in {"article", "li", "tr"} or re.search(
+                r"\b(?:event|evento|match|partido)(?:-row|-item)?\b(?!-)", props.get("class") or "")
+            self.stack.append((tag, props.get("href") or "", [], [], row))
+
+    def handle_data(self, data):
+        if self.stack and not self.cdata_elem:
+            self.stack[-1][2].append(data)
+
+    def handle_endtag(self, tag):
+        if not self.stack or self.stack[-1][0] != tag:
+            return
+        _, href, chunks, links, row = self.stack.pop()
+        title = " ".join(" ".join(chunks).split())
+        if tag == "a":
+            url = direct_url(self.base, href) if href else None
+            if url and (DUEL.search(title) or CHANNEL.search(title) or
+                        re.search(r"\b(?:opci[oó]n|canal|ver|señal|link|stream)\b", title, re.I)):
+                links.append((url, title))
+        if links and len(DUEL.findall(title)) == 1:
+            title = re.sub(r"^[^:]+:\s+", "", title)
+            title = re.sub(r"^\d{1,2}:\d\d\s*", "", title)
+            teams = DUEL.split(title)
+            if len(teams) == 2:
+                for url, label in links:
+                    hint = CHANNEL.search(label)
+                    self.events.append((*teams, url, hint.group().strip().upper() if hint else "Señal directa"))
+            return
+        if row and (title or tag != "li"):
+            return
+        if self.stack:
+            if tag == "div" and not self.stack[-1][4] and (links or DUEL.search(title)):
+                return
+            if tag != "a" or not links or DUEL.search(title):
+                self.stack[-1][2].append(title)
+            self.stack[-1][3].extend(links)
+
+
+def scan_agenda(mirror, settings):
+    try:
+        url = mirror["final_url"]
+        redirects = PublicRedirects(settings["blacklist_domains"])
+        redirects.validate(url)
+        with build_opener(redirects).open(Request(url, headers={"User-Agent": UA}), timeout=6) as response:
+            parser = Agenda(response.geturl())
+            parser.feed(response.read(1500000).decode("utf-8", errors="replace"))
+            parser.close()
+            return parser.events
+    except Exception as exc:
+        print(f"Agenda {mirror['domain']}: {exc}", file=sys.stderr)
+        return []
+
+
+def add_options(match, agendas, now):
+    options = []
+    seen = set()
+    for mirror, events in sorted(agendas, key=lambda entry: entry[0]["latency_ms"]):
+        for home, away, url, hint in events:
+            if len(options) == 6 or url in seen:
+                continue
+            if not (same_team(home, match["home"]) and same_team(away, match["away"])):
+                continue
+            seen.add(url)
+            number = len(options) + 1
+            options.append({"id": f"option-{number}", "label": f"Opción {number} · {hint}",
+                            "channel_hint": hint, "mirror_domain": mirror["domain"],
+                            "url": url, "latency_ms": mirror["latency_ms"]})
+    status = "not_found"
+    notice = "No encontrado en las señales activas actuales"
+    if options:
+        status = "available"
+        notice = "1 opción directa encontrada" if len(options) == 1 else f"{len(options)} opciones directas encontradas"
+    elif match["status"] == "UPCOMING":
+        kickoff = datetime.combine(now.date(), datetime.strptime(match["time_lima"], "%H:%M").time(), LIMA)
+        if kickoff - now > timedelta(minutes=30):
+            status = "pending_kickoff"
+            notice = "Aún no aparece en la agenda de las señales · suele habilitarse 15–30 min antes del inicio"
+    elif match["status"] == "FINISHED":
+        notice = "El partido ya finalizó"
+    match.update(match_availability=status, match_notice=notice, options=options)
+
+
 def main():
     config = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
     day = datetime.now(LIMA).date()
@@ -268,7 +410,12 @@ def main():
                                 -m["ok_streak"], m["latency_ms"]))
     matches.sort(key=lambda m: (ORDER[m["status"]], m["time_lima"]))
     online = [m for m in mirrors if m["status"] == "online"]
+    top = online[:4]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        agendas = list(zip(top, pool.map(lambda m: scan_agenda(m, settings), top)))
     now = datetime.now(LIMA)
+    for match in matches:
+        add_options(match, agendas, now)
     data = {
         "generated_at_iso": now.isoformat(timespec="seconds"),
         "generated_at_lima": now.strftime("%d/%m/%Y %H:%M:%S"),
@@ -279,6 +426,12 @@ def main():
         "mirrors": mirrors,
         "matches": matches,
         "news_pe": config["news_pe"],
+        "tv_channels": [
+            {**channel, "quality": "1080p", "player_url": f"tv.html?ch={channel['id']}",
+             "stream_url": "https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/"
+                           f"{channel['id']}/{channel['id']}.smil/playlist.m3u8"}
+            for channel in config["tv_channels"]
+        ],
     }
     OUTPUT.parent.mkdir(exist_ok=True)
     updated = update_memory(memory, online, data["generated_at_iso"])

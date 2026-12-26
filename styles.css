@@ -839,6 +839,61 @@ button:focus {
   text-overflow: ellipsis;
 }
 
+.match-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: rgba(4, 6, 12, .94);
+}
+
+.match-panel {
+  width: 920px;
+  padding: 44px;
+  background: #11141B;
+  border: 1px solid #414958;
+  border-radius: 24px;
+  text-align: center;
+}
+
+#match-status, .poster-venue strong {
+  color: #A8D6FF;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.match-heading {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  margin: 24px 0 36px;
+}
+
+#match-title { font-size: 32px; }
+#match-notice { font-size: 23px; line-height: 1.5; margin-bottom: 32px; color: #D3DFEF; }
+#match-notice:empty { display: none; }
+#match-actions { display: grid; gap: 16px; }
+
+#match-actions button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  font-size: 22px;
+  font-weight: 700;
+  border-radius: 12px;
+  background: var(--bg-surface-focus);
+}
+
+#match-actions span { font-size: 18px; color: #C4CDD8; }
+#match-actions button:focus {
+  outline: 3px solid white;
+  outline-offset: 4px;
+  background: #263D59;
+}
+
 .empty-poster {
   width: 520px;
   height: 200px;

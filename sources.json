@@ -70,6 +70,11 @@
     ]
   },
   "manual_mirrors": [],
+  "tv_channels": [
+    {"id":"rpptv", "name":"RPP TV"},
+    {"id":"latina", "name":"Latina TV"},
+    {"id":"latinanoticias", "name":"Latina Noticias"}
+  ],
   "fallback_search": {
     "label": "Buscar espejo en 1 clic",
     "url": "https://html.duckduckgo.com/html/?q=futbol+libre+en+vivo"

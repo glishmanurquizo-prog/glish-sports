@@ -399,9 +399,7 @@
           ? `${match.home_short || match.home} ${match.home_score} – ${match.away_score} ${match.away_short || match.away}`
           : `${match.home} vs ${match.away}`;
 
-        heroSubtitleEl.textContent = bestMirror
-          ? `Señal #1 verificada · ${bestMirror.domain || bestMirror.name} (${bestMirror.latency_ms} ms)`
-          : "Todas las señales automáticas están caídas · Usa el rescate en 1 clic";
+        heroSubtitleEl.textContent = availability(match);
 
         // Editorial large-format crest duel
         heroDuelEl.classList.remove("is-hidden");
@@ -450,7 +448,14 @@
       }
 
       // Primary & Secondary Hero Buttons
-      if (bestMirror) {
+      matchTriggers.delete(heroPrimaryBtn);
+      if (match) {
+        heroPrimaryBtn.classList.remove("is-rescue");
+        heroPrimaryLabel.textContent = "Ver opciones";
+        heroPrimaryBtn.dataset.action = "match";
+        delete heroPrimaryBtn.dataset.url;
+        matchTriggers.set(heroPrimaryBtn, match);
+      } else if (bestMirror) {
         heroPrimaryBtn.classList.remove("is-rescue");
         heroPrimaryLabel.textContent = "Ver en Señal #1";
         heroPrimaryBtn.dataset.action = "open-url";
@@ -539,8 +544,8 @@
       card.className = "tv-card match-poster";
       card.dataset.row = "2";
       card.dataset.matchIndex = String(idx);
-      card.dataset.action = "open-url";
-      card.dataset.url = bestMirror ? (bestMirror.final_url || bestMirror.url) : fallback.url;
+      card.dataset.action = "match";
+      matchTriggers.set(card, match);
       card.dataset.label = `${match.home_short || match.home} vs ${match.away_short || match.away}`;
 
       // Split club-color background (left home_color / right away_color)
@@ -589,7 +594,9 @@
       matchup.textContent = `${match.home_short || match.home} vs ${match.away_short || match.away}`;
       const venue = document.createElement("div");
       venue.className = "poster-venue";
-      venue.textContent = match.venue || `${match.time_lima || "--:--"} Hora Lima`;
+      const indicator = document.createElement("strong");
+      indicator.textContent = availability(match);
+      venue.append(indicator, " · " + (match.venue || `${match.time_lima || "--:--"} Hora Lima`));
       bottom.appendChild(matchup);
       bottom.appendChild(venue);
 
@@ -935,13 +942,92 @@
     }
   }
 
+  const matchTriggers = new WeakMap();
+  const modal = document.getElementById("match-modal");
+  const actions = document.getElementById("match-actions");
+  let opener = null;
+
+  function availability(match) {
+    const count = (match.options || []).length;
+    if (count) return count === 1 ? "1 OPCIÓN" : count + " OPCIONES";
+    return match.match_availability === "pending_kickoff" ? "PENDIENTE" : "SIN SEÑAL";
+  }
+
+  function closeMatch() {
+    modal.classList.add("is-hidden");
+    const target = opener;
+    opener = null;
+    target.classList.add("is-focused");
+    target.focus({ preventScroll: true });
+  }
+
+  function openMatch(target, match) {
+    opener = target;
+    target.classList.remove("is-focused");
+    const title = document.getElementById("match-title");
+    title.textContent = match.home + " vs " + match.away;
+    for (const side of ["home", "away"]) {
+      const plate = document.getElementById("match-" + side);
+      plate.textContent = "";
+      plate.appendChild(createCrestElement(match[side + "_logo"], match[side], match[side + "_color"], false));
+    }
+    const options = match.options || [];
+    const status = isMatchLive(match) ? "EN VIVO" : match.status === "FINISHED" ? "FINAL" : match.time_lima + " LIMA";
+    document.getElementById("match-status").textContent = status + " · " + availability(match);
+    document.getElementById("match-notice").textContent = options.length ? "" :
+      "ⓘ  " + (match.match_notice || "No hay opciones directas confirmadas para este partido.");
+    actions.textContent = "";
+    function addButton(label, url, detail) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      if (detail) {
+        const meta = document.createElement("span");
+        meta.textContent = detail;
+        button.appendChild(meta);
+      }
+      button.onclick = url ? () => openExternalUrl(url, label) : closeMatch;
+      actions.appendChild(button);
+    }
+    options.forEach(option => addButton(option.label, option.url,
+      option.mirror_domain + " · " + option.latency_ms + " ms"));
+    addButton("Volver");
+    if (!options.length) {
+      const best = state.data.best_mirror;
+      if (best) addButton("Abrir portada de Señal #1", best.final_url || best.url);
+      addButton("Búsqueda rápida en 1 clic", getFallbackSearch().url);
+    }
+    modal.classList.remove("is-hidden");
+    actions.firstElementChild.focus({ preventScroll: true });
+  }
+
+  function modalKey(e) {
+    const buttons = Array.from(actions.children);
+    const index = buttons.indexOf(document.activeElement);
+    e.preventDefault();
+    if (e.key === "Escape" || e.key === "Backspace") {
+      closeMatch();
+    } else if (e.key === "Enter" || e.key === " ") {
+      if (!e.repeat && index >= 0) buttons[index].click();
+    } else if (["ArrowUp", "ArrowDown", "Tab"].includes(e.key)) {
+      const step = e.key === "ArrowUp" || e.shiftKey ? -1 : 1;
+      buttons[(index + step + buttons.length) % buttons.length].focus({ preventScroll: true });
+    }
+  }
+
   function activateFocusedElement() {
+    if (opener) return;
     const items = getRowElements(state.focusedRow);
     const el = items[state.focusedCol];
     if (!el) return;
 
     el.classList.add("is-pressed");
     setTimeout(() => el.classList.remove("is-pressed"), 80);
+
+    if (matchTriggers.has(el)) {
+      openMatch(el, matchTriggers.get(el));
+      return;
+    }
 
     if (el.dataset.filter) {
       if (state.filter !== el.dataset.filter) {
@@ -985,6 +1071,7 @@
      8. Keyboard & Pointer Events (D-Pad + R to Reload)
      ======================================================================== */
   window.addEventListener("keydown", (e) => {
+    if (opener) return modalKey(e);
     switch (e.key) {
       case "ArrowLeft":
         e.preventDefault();
@@ -1029,6 +1116,7 @@
       items.forEach((el, idx) => {
         if (finePointer) {
           el.onmouseenter = () => {
+            if (opener) return;
             state.focusedRow = r;
             state.focusedCol = idx;
             applyFocus(true);
