@@ -16,11 +16,41 @@
     </svg>
   </template>
   <div id="viewport-shell">
-    <main id="stage" class="stage" aria-label="GLISH Sports TV">
-      <!-- Dual-layer asymmetric club-color backdrop + single composite scrim (Mali-470 safe) -->
+    <main id="stage" class="stage is-splash-active" aria-label="GLISH Sports TV">
+      <div id="stage-app" class="stage-app">
+      <!-- Dual-layer living club-color backdrop + subtle broadcast SVG + crest watermarks (Mali-470 safe) -->
       <div class="hero-backdrop" aria-hidden="true">
-        <div id="hero-bg-a" class="hero-bg-layer is-visible"></div>
-        <div id="hero-bg-b" class="hero-bg-layer"></div>
+        <div id="hero-bg-a" class="hero-bg-layer is-visible">
+          <div class="hero-orb hero-orb-home"></div>
+          <div class="hero-orb hero-orb-away"></div>
+        </div>
+        <div id="hero-bg-b" class="hero-bg-layer">
+          <div class="hero-orb hero-orb-home"></div>
+          <div class="hero-orb hero-orb-away"></div>
+        </div>
+
+        <!-- Ultra-subtle broadcast pitch geometry SVG -->
+        <svg class="hero-pitch-svg" viewBox="0 0 1920 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="#F8F9FA" stroke-width="1.2">
+            <line x1="0" y1="92" x2="1920" y2="92" />
+            <line x1="0" y1="538" x2="1920" y2="538" />
+            <line x1="1120" y1="0" x2="1120" y2="620" />
+            <circle cx="1120" cy="310" r="146" />
+            <circle cx="1120" cy="310" r="5" fill="#F8F9FA" />
+            <path d="M 1920 130 L 1660 130 L 1660 490 L 1920 490" />
+            <path d="M 1660 218 A 118 118 0 0 0 1660 402" />
+            <path d="M 0 170 L 190 170 L 190 450 L 0 450" stroke-opacity="0.65" />
+            <line x1="780" y1="0" x2="1040" y2="620" stroke-opacity="0.45" />
+            <line x1="1460" y1="0" x2="1280" y2="620" stroke-opacity="0.35" />
+          </g>
+        </svg>
+
+        <!-- Ultra-transparent large-format team crest watermarks -->
+        <div class="hero-watermarks" aria-hidden="true">
+          <img id="hero-wm-home" class="hero-wm hero-wm-home is-hidden" alt="" decoding="async" />
+          <img id="hero-wm-away" class="hero-wm hero-wm-away is-hidden" alt="" decoding="async" />
+        </div>
+
         <div class="hero-scrim"></div>
       </div>
 
@@ -73,7 +103,10 @@
             <div id="hero-copy" class="hero-copy">
               <div class="hero-meta-line">
                 <span id="hero-status" class="hero-status-chip is-upcoming">PRÓXIMO</span>
-                <span id="hero-league" class="hero-meta-item">Premier League</span>
+                <span class="hero-league-wrap">
+                  <img id="hero-league-logo" class="league-logo-img is-hidden" alt="" decoding="async" />
+                  <span id="hero-league" class="hero-meta-item">Premier League</span>
+                </span>
                 <span id="hero-venue-sep" class="hero-meta-sep" aria-hidden="true">·</span>
                 <span id="hero-venue" class="hero-meta-item is-muted">Cargando estadio…</span>
               </div>
@@ -156,20 +189,77 @@
         </div>
       </div>
 
-      <!-- Brief Status Toast -->
+      </div><!-- /#stage-app -->
+
+      <!-- Broadcast Match Modal -->
       <div id="match-modal" class="match-scrim is-hidden">
         <section class="match-panel" role="dialog" aria-modal="true" aria-labelledby="match-title" aria-describedby="match-notice">
-          <div id="match-status"></div>
+          <div class="match-header-halo" aria-hidden="true">
+            <div id="match-halo-home" class="match-halo-orb match-halo-home"></div>
+            <div id="match-halo-away" class="match-halo-orb match-halo-away"></div>
+          </div>
+          <div class="match-meta-row">
+            <span id="match-league-wrap" class="match-league-badge is-hidden">
+              <img id="match-league-logo" class="league-logo-img is-hidden" alt="" decoding="async" />
+              <span id="match-league-name"></span>
+            </span>
+            <div id="match-status"></div>
+          </div>
           <div class="match-heading">
-            <div id="match-home" class="poster-crest-plate"></div>
+            <div id="match-home" class="poster-crest-plate match-crest-home"></div>
             <h2 id="match-title"></h2>
-            <div id="match-away" class="poster-crest-plate"></div>
+            <div id="match-away" class="poster-crest-plate match-crest-away"></div>
           </div>
           <p id="match-notice"></p>
           <div id="match-actions"></div>
         </section>
       </div>
+
+      <!-- Broadcast Tuning Micro-Screen (~320ms) -->
+      <div id="tuning-overlay" class="tuning-overlay is-hidden" aria-live="polite" aria-atomic="true">
+        <div id="tuning-pulse-a" class="tuning-pulse tuning-pulse-a" aria-hidden="true"></div>
+        <div id="tuning-pulse-b" class="tuning-pulse tuning-pulse-b" aria-hidden="true"></div>
+        <div class="tuning-content">
+          <div id="tuning-crests" class="tuning-crests">
+            <div id="tuning-home" class="tuning-crest-slot"></div>
+            <div class="tuning-signal-ring" aria-hidden="true">
+              <span class="tuning-dot"></span>
+              <span class="tuning-wave"></span>
+            </div>
+            <div id="tuning-away" class="tuning-crest-slot"></div>
+          </div>
+          <div id="tuning-eyebrow" class="tuning-eyebrow">SINTONIZANDO…</div>
+          <div id="tuning-title" class="tuning-title"></div>
+          <div id="tuning-detail" class="tuning-detail"></div>
+        </div>
+      </div>
+
+      <!-- Brief Status Toast -->
       <div id="status-toast" class="status-toast" role="status" aria-live="polite"></div>
+
+      <!-- Cinematic Intro / Loading Splash (GLISH -> SPORTS) -->
+      <div id="splash-screen" class="splash-screen" role="status" aria-label="Cargando GLISH Sports">
+        <div class="splash-bg" aria-hidden="true">
+          <div class="splash-beam splash-beam-a"></div>
+          <div class="splash-beam splash-beam-b"></div>
+          <div class="splash-particles">
+            <span class="splash-particle p1"></span>
+            <span class="splash-particle p2"></span>
+            <span class="splash-particle p3"></span>
+            <span class="splash-particle p4"></span>
+            <span class="splash-particle p5"></span>
+            <span class="splash-particle p6"></span>
+            <span class="splash-particle p7"></span>
+          </div>
+        </div>
+        <div id="splash-lockup" class="splash-lockup-wrap">
+          <div class="splash-breath">
+            <div class="splash-word-glish">GLISH</div>
+            <div class="splash-light-line" aria-hidden="true"></div>
+            <div class="splash-word-sports">SPORTS</div>
+          </div>
+        </div>
+      </div>
     </main>
   </div>
 

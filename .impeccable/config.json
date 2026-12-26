@@ -8,6 +8,33 @@
         "value": "plus jakarta sans",
         "createdAt": "2026-12-26T06:53:24.814Z",
         "reason": "Explicitly requested by user prompt and GLISH OS SPEC_UI.md"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "c:\\Proyectos\\glish-sports\\index.html"
+        ],
+        "createdAt": "2026-12-26T15:16:15.190Z",
+        "reason": "User explicitly requested ultra-transparent team crest watermarks at opacity 0.06-0.09"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "c:\\Proyectos\\glish-sports\\index.html"
+        ],
+        "createdAt": "2026-12-26T15:16:27.770Z",
+        "reason": "Dynamic img tags populated at runtime from ESPN live_status.json and hidden via .is-hidden until loaded"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "c:\\Proyectos\\glish-sports\\index.html"
+        ],
+        "createdAt": "2026-12-26T15:16:27.917Z",
+        "reason": "No text marquee exists; false positive from ambient light sheen keyframes and featured_tier label"
       }
     ]
   }

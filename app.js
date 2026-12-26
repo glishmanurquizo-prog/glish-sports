@@ -14,6 +14,8 @@
   const EDGE_BUMP_PX = 8;
   const HERO_DEBOUNCE_MS = 120;
   const MAX_SIGNALS = 6;
+  const SPLASH_MIN_MS = 2050;
+  const TUNING_DELAY_MS = 320;
 
   const ORIGIN_LABELS = {
     discovered: "Auto",
@@ -74,8 +76,11 @@
 
   // DOM References
   const stageEl = document.getElementById("stage");
+  const splashEl = document.getElementById("splash-screen");
   const heroBgA = document.getElementById("hero-bg-a");
   const heroBgB = document.getElementById("hero-bg-b");
+  const heroWmHomeEl = document.getElementById("hero-wm-home");
+  const heroWmAwayEl = document.getElementById("hero-wm-away");
   const contentFlowEl = document.getElementById("content-flow");
 
   const freshnessDotEl = document.getElementById("freshness-dot");
@@ -90,6 +95,7 @@
   const heroCopyEl = document.getElementById("hero-copy");
   const heroDuelEl = document.getElementById("hero-duel");
   const heroStatusEl = document.getElementById("hero-status");
+  const heroLeagueLogoEl = document.getElementById("hero-league-logo");
   const heroLeagueEl = document.getElementById("hero-league");
   const heroVenueSepEl = document.getElementById("hero-venue-sep");
   const heroVenueEl = document.getElementById("hero-venue");
@@ -106,6 +112,15 @@
   const heroAwayShortEl = document.getElementById("hero-away-short");
   const heroDuelCenterMain = document.getElementById("hero-duel-center-main");
   const heroDuelCenterSub = document.getElementById("hero-duel-center-sub");
+
+  const tuningOverlayEl = document.getElementById("tuning-overlay");
+  const tuningPulseAEl = document.getElementById("tuning-pulse-a");
+  const tuningPulseBEl = document.getElementById("tuning-pulse-b");
+  const tuningHomeEl = document.getElementById("tuning-home");
+  const tuningAwayEl = document.getElementById("tuning-away");
+  const tuningEyebrowEl = document.getElementById("tuning-eyebrow");
+  const tuningTitleEl = document.getElementById("tuning-title");
+  const tuningDetailEl = document.getElementById("tuning-detail");
 
   const signalsSummaryEl = document.getElementById("signals-summary");
   const railSections = {
@@ -131,6 +146,133 @@
 
   window.addEventListener("resize", updateStageScale);
   updateStageScale();
+
+  /* ========================================================================
+     1b. Cinematic Intro Splash Controller (GLISH -> SPORTS)
+     ======================================================================== */
+  const splash = {
+    active: Boolean(splashEl),
+    exiting: false,
+    dataReady: false,
+    minElapsed: false,
+    minTimer: null,
+    cleanupTimer: null
+  };
+
+  function finalizeSplashHide() {
+    if (!splashEl) return;
+    if (splash.cleanupTimer) {
+      clearTimeout(splash.cleanupTimer);
+      splash.cleanupTimer = null;
+    }
+    splashEl.classList.add("is-hidden");
+    splash.active = false;
+  }
+
+  function dismissSplash() {
+    if (!splash.active || splash.exiting) return;
+    splash.exiting = true;
+    if (splash.minTimer) {
+      clearTimeout(splash.minTimer);
+      splash.minTimer = null;
+    }
+    stageEl.classList.remove("is-splash-active");
+    if (splashEl) {
+      splashEl.classList.add("is-exiting");
+      const onEnd = (ev) => {
+        if (ev.target === splashEl && ev.propertyName === "opacity") {
+          splashEl.removeEventListener("transitionend", onEnd);
+          finalizeSplashHide();
+        }
+      };
+      splashEl.addEventListener("transitionend", onEnd);
+      splash.cleanupTimer = setTimeout(() => {
+        splashEl.removeEventListener("transitionend", onEnd);
+        finalizeSplashHide();
+      }, 540);
+    } else {
+      splash.active = false;
+    }
+  }
+
+  function maybeDismissSplash() {
+    if (splash.dataReady && splash.minElapsed) {
+      dismissSplash();
+    }
+  }
+
+  function markSplashDataReady() {
+    if (splash.dataReady) return;
+    splash.dataReady = true;
+    maybeDismissSplash();
+  }
+
+  if (splashEl) {
+    splash.minTimer = setTimeout(() => {
+      splash.minElapsed = true;
+      maybeDismissSplash();
+    }, SPLASH_MIN_MS);
+    splashEl.addEventListener("click", () => dismissSplash());
+  } else {
+    stageEl.classList.remove("is-splash-active");
+  }
+
+  /* ========================================================================
+     1c. Broadcast Tuning Micro-Screen ("Sintonizando…", ~320ms)
+     ======================================================================== */
+  let tuningTimer = null;
+  let tuningHideTimer = null;
+
+  function hideTuningOverlay() {
+    if (!tuningOverlayEl) return;
+    tuningOverlayEl.classList.remove("is-visible");
+    setTimeout(() => {
+      if (!tuningOverlayEl.classList.contains("is-visible")) {
+        tuningOverlayEl.classList.add("is-hidden");
+      }
+    }, 200);
+  }
+
+  function showTuningAndRun(cfg, onReady) {
+    if (!tuningOverlayEl) {
+      onReady();
+      return;
+    }
+    if (tuningTimer) clearTimeout(tuningTimer);
+    if (tuningHideTimer) clearTimeout(tuningHideTimer);
+
+    const cA = safeClubRgba(cfg.colorA, 0.44, "#1D4ED8");
+    const cB = safeClubRgba(cfg.colorB, 0.44, "#22C55E");
+    tuningPulseAEl.style.background = `radial-gradient(circle, ${cA} 0%, rgba(6, 7, 10, 0) 68%)`;
+    tuningPulseBEl.style.background = `radial-gradient(circle, ${cB} 0%, rgba(6, 7, 10, 0) 68%)`;
+
+    tuningHomeEl.innerHTML = "";
+    tuningAwayEl.innerHTML = "";
+    if (cfg.match) {
+      tuningHomeEl.appendChild(createCrestElement(cfg.match.home_logo, cfg.match.home, cfg.match.home_color, false));
+      tuningAwayEl.appendChild(createCrestElement(cfg.match.away_logo, cfg.match.away, cfg.match.away_color, false));
+    } else if (cfg.badgeText) {
+      const fb = document.createElement("div");
+      fb.className = "poster-crest-fallback";
+      fb.style.backgroundColor = safeClubRgba(cfg.colorA, 0.62, "#1D4ED8");
+      fb.textContent = cfg.badgeText;
+      tuningHomeEl.appendChild(fb);
+    }
+
+    tuningEyebrowEl.textContent = cfg.eyebrow || "SINTONIZANDO…";
+    tuningTitleEl.textContent = cfg.title || "Preparando señal";
+    tuningDetailEl.textContent = cfg.detail || "";
+
+    tuningOverlayEl.classList.remove("is-hidden");
+    requestAnimationFrame(() => tuningOverlayEl.classList.add("is-visible"));
+
+    tuningTimer = setTimeout(() => {
+      tuningTimer = null;
+      onReady();
+      // Auto-dismiss if native player returns to WebView without navigating away
+      tuningHideTimer = setTimeout(hideTuningOverlay, 1400);
+    }, TUNING_DELAY_MS);
+  }
 
   /* ========================================================================
      2. Color Utilities (Safe Club Colors for Broadcast Dark Surfaces)
@@ -220,7 +362,15 @@
     }
   }
 
+  let lastScoreSync = 0;
+  let pendingRefresh = false;
+
   function updateFreshness() {
+    if (Date.now() - lastScoreSync < 90000) {
+      freshnessDotEl.className = "status-dot is-online";
+      freshnessTextEl.textContent = "En vivo · sincronizado ahora";
+      return;
+    }
     if (!state.data || !state.data.generated_at_iso) {
       freshnessDotEl.className = "status-dot is-warn";
       freshnessTextEl.textContent = "Sin sincronizar";
@@ -325,33 +475,130 @@
       }));
     }
     return [
-      { home: "Real Madrid", away: "Barcelona", league: "LaLiga", status: "LIVE", venue: "Santiago Bernabéu",
+      { home: "Real Madrid", away: "Barcelona", home_short: "Real Madrid", away_short: "Barcelona",
+        league: "LaLiga", league_logo: "https://a.espncdn.com/i/leaguelogos/soccer/500/15.png",
+        home_logo: "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+        away_logo: "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+        status: "LIVE", clock: "64'", venue: "Santiago Bernabéu",
         home_score: 2, away_score: 1, home_color: "#4664AB", away_color: "#A50044",
         is_featured: true, featured_tier: "marquee", options: options(3) },
-      { home: "Manchester City", away: "Arsenal", league: "Premier League", status: "UPCOMING",
+      { home: "Manchester City", away: "Arsenal", home_short: "Man City", away_short: "Arsenal",
+        league: "Premier League", league_logo: "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
+        home_logo: "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+        away_logo: "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+        status: "UPCOMING", venue: "Etihad Stadium",
         time_lima: "15:00", home_color: "#6CABDD", away_color: "#EF0107",
         is_featured: true, featured_tier: "marquee", options: options(2) }
     ];
   }
 
-  async function loadLiveStatus(isManualReload) {
+  function matchStatus(match) {
+    if (match.status === "HT") return "DESCANSO";
+    if (isMatchLive(match)) return "● " + (match.clock || "EN VIVO");
+    if (["FINISHED", "FT"].includes(match.status)) return "FINAL";
+    return (match.time_lima || "--:--") + " LIMA";
+  }
+
+  function refreshRails(all) {
+    if (opener) {
+      pendingRefresh = true;
+      return;
+    }
+    pendingRefresh = false;
+    const row = state.focusedRow;
+    const previous = getRowElements(row)[state.focusedCol];
+    const hadFocus = previous && previous === document.activeElement;
+    const key = el => el.dataset.eventId || el.dataset.label;
+    clearTimeout(state.heroDebounceTimer);
+    renderMatchesRail();
+    if (all) {
+      renderSignalsRail();
+      renderNewsRail();
+      state.activeHeroKey = "";
+    }
+    bindPointerEvents();
+    const items = getRowElements(row);
+    const index = previous && key(previous) ? items.findIndex(el => key(el) === key(previous)) : -1;
+    if (index >= 0) state.focusedCol = index;
+    ensureValidFocus();
+    const target = getRowElements(state.focusedRow)[state.focusedCol];
+    if (target !== previous && target) {
+      target.classList.add("is-focused");
+      state.rowMemory[state.focusedRow] = state.focusedCol;
+      updatePivotScroll(state.focusedRow, state.focusedCol);
+      if (hadFocus) target.focus({ preventScroll: true });
+    }
+    const selectedMatch = state.focusedRow === 2 && matchTriggers.get(target);
+    renderHeroContent(selectedMatch || getDefaultFeaturedMatch(), false);
+  }
+
+  async function syncLiveScoresFromEspn() {
+    const data = state.data;
+    if (!data || !data.matches) return;
+    const leagues = new Set(data.matches.filter(m => m.event_id && m.league_slug &&
+      !["FINISHED", "FT"].includes(m.status)).map(m => m.league_slug));
+    let changed = false;
+    await Promise.all([...leagues].map(async slug => {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 10000);
+      try {
+        const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${encodeURIComponent(slug)}/scoreboard`,
+          { cache: "no-store", signal: controller.signal });
+        if (!res.ok) return;
+        const { events } = await res.json();
+        if (state.data !== data) return;
+        for (const event of events) {
+          const match = data.matches.find(m => m.league_slug === slug && m.event_id === String(event.id));
+          if (!match) continue;
+          const { type, displayClock } = event.status;
+          if (!["in", "post"].includes(type.state)) continue;
+          const teams = event.competitions[0].competitors;
+          const home = teams.find(t => t.homeAway === "home");
+          const away = teams.find(t => t.homeAway === "away");
+          if (home?.score == null || away?.score == null) continue;
+          const status = type.state === "post" ? "FT" : type.name === "STATUS_HALFTIME" || type.detail === "HT" ? "HT" : "LIVE";
+          const scores = { status, clock: displayClock || "", home_score: home.score, away_score: away.score };
+          if (Object.keys(scores).some(k => match[k] !== scores[k])) changed = true;
+          Object.assign(match, scores);
+          lastScoreSync = Date.now();
+        }
+      } catch {
+        // Conservar el último marcador ante fallos de red o CORS.
+      } finally {
+        clearTimeout(timeout);
+      }
+    }));
+    if (data !== state.data) return;
+    if (changed) refreshRails(false);
+    updateFreshness();
+  }
+
+  async function loadLiveStatus(isManualReload, silent = false) {
     if (state.isLoading) return;
     state.isLoading = true;
-    reloadBtnEl.classList.add("is-loading");
+    if (!silent) reloadBtnEl.classList.add("is-loading");
 
     try {
       const res = await fetch(`data/live_status.json?t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      state.data = await res.json();
+      const next = await res.json();
+      if (!Array.isArray(next.matches)) return;
+      if (silent && state.data?.generated_at_iso === next.generated_at_iso) return;
+      const initial = !state.data?.generated_at_iso;
+      state.data = next;
+      lastScoreSync = 0;
       if (new URLSearchParams(window.location.search).get("demo") === "1") {
         state.data.matches = demoMatches().concat(state.data.matches || []);
       }
       errorBannerEl.classList.add("is-hidden");
       state.activeHeroKey = "";
-      renderAll();
+      if (initial && !opener) renderAll();
+      else refreshRails(true);
       updateFreshness();
+      syncLiveScoresFromEspn();
       if (isManualReload) showToast("Señales y agenda actualizadas");
     } catch (err) {
+      if (silent) return;
       errorBannerEl.classList.remove("is-hidden");
       if (window.location.protocol === "file:") {
         errorTitleEl.textContent = "Modo archivo local (file://) bloqueado por CORS";
@@ -375,22 +622,68 @@
     } finally {
       state.isLoading = false;
       reloadBtnEl.classList.remove("is-loading");
+      if (!silent) markSplashDataReady();
     }
   }
 
   /* ========================================================================
-     5. Hero Dual-Layer Backdrop + Editorial Duel Renderer (120ms Debounce)
+     5. Hero Dual-Layer Living Orbs + Watermarks + League Logo (120ms Debounce)
      ======================================================================== */
+  function setLeagueLogo(imgEl, url, leagueName) {
+    if (!imgEl) return;
+    if (!url) {
+      imgEl.classList.add("is-hidden");
+      imgEl.removeAttribute("src");
+      return;
+    }
+    imgEl.alt = leagueName || "";
+    imgEl.onerror = () => imgEl.classList.add("is-hidden");
+    imgEl.onload = () => imgEl.classList.remove("is-hidden");
+    imgEl.src = url;
+    if (imgEl.complete && imgEl.naturalWidth > 0) {
+      imgEl.classList.remove("is-hidden");
+    }
+  }
+
+  function updateHeroWatermarks(match) {
+    const pairs = [
+      [heroWmHomeEl, match && match.home_logo],
+      [heroWmAwayEl, match && match.away_logo]
+    ];
+    for (const [el, url] of pairs) {
+      if (!el) continue;
+      if (!url) {
+        el.classList.add("is-hidden");
+        el.removeAttribute("src");
+        continue;
+      }
+      el.onerror = () => el.classList.add("is-hidden");
+      el.onload = () => el.classList.remove("is-hidden");
+      el.src = url;
+      if (el.complete && el.naturalWidth > 0) {
+        el.classList.remove("is-hidden");
+      }
+    }
+  }
+
   function crossfadeHeroBackground(homeColor, awayColor) {
     const leftGlow = safeClubRgba(homeColor, 0.56, "#1D4ED8");
     const rightGlow = safeClubRgba(awayColor, 0.58, "#22C55E");
-    const gradient =
-      `radial-gradient(920px 600px at 54% 12%, ${leftGlow} 0%, rgba(11, 13, 18, 0) 68%), ` +
-      `radial-gradient(880px 600px at 90% 18%, ${rightGlow} 0%, rgba(11, 13, 18, 0) 68%)`;
 
     const nextLayer = state.activeBgLayer === "a" ? heroBgB : heroBgA;
     const prevLayer = state.activeBgLayer === "a" ? heroBgA : heroBgB;
-    nextLayer.style.background = gradient;
+    const orbHome = nextLayer.querySelector(".hero-orb-home");
+    const orbAway = nextLayer.querySelector(".hero-orb-away");
+
+    if (orbHome) {
+      orbHome.style.background =
+        `radial-gradient(closest-side at 50% 50%, ${leftGlow} 0%, rgba(11, 13, 18, 0) 74%)`;
+    }
+    if (orbAway) {
+      orbAway.style.background =
+        `radial-gradient(closest-side at 50% 50%, ${rightGlow} 0%, rgba(11, 13, 18, 0) 74%)`;
+    }
+
     nextLayer.classList.add("is-visible");
     prevLayer.classList.remove("is-visible");
     state.activeBgLayer = state.activeBgLayer === "a" ? "b" : "a";
@@ -400,7 +693,7 @@
     const bestMirror = getBestMirror();
     const fallback = getFallbackSearch();
     const key = match
-      ? `m:${match.home}:${match.away}:${match.status}:${bestMirror ? bestMirror.id : "none"}`
+      ? `m:${match.home}:${match.away}:${match.status}:${match.clock}:${match.home_score}:${match.away_score}:${bestMirror ? bestMirror.id : "none"}`
       : `nomatch:${bestMirror ? bestMirror.id : "none"}`;
 
     if (key === state.activeHeroKey) return;
@@ -412,8 +705,10 @@
         const scored = hasScore(match);
 
         heroStatusEl.className = `hero-status-chip ${live ? "is-live" : "is-upcoming"}`;
-        heroStatusEl.textContent = live ? "● EN VIVO" : `${match.time_lima || "--:--"} LIMA`;
+        heroStatusEl.textContent = matchStatus(match);
+        setLeagueLogo(heroLeagueLogoEl, match.league_logo, match.league);
         heroLeagueEl.textContent = match.league || "Fútbol en Vivo";
+        updateHeroWatermarks(match);
 
         if (match.venue) {
           heroVenueSepEl.classList.remove("is-hidden");
@@ -446,7 +741,7 @@
         if (scored) {
           heroDuelCenterMain.className = "duel-score";
           heroDuelCenterMain.textContent = `${match.home_score} – ${match.away_score}`;
-          heroDuelCenterSub.textContent = live ? "EN VIVO" : "FINAL";
+          heroDuelCenterSub.textContent = match.status === "HT" ? "DESCANSO" : live ? "EN VIVO" : "FINAL";
         } else {
           heroDuelCenterMain.className = "duel-vs";
           heroDuelCenterMain.textContent = "VS";
@@ -458,6 +753,8 @@
         heroDuelEl.classList.add("is-hidden");
         heroVenueSepEl.classList.add("is-hidden");
         heroVenueEl.classList.add("is-hidden");
+        setLeagueLogo(heroLeagueLogoEl, null, "");
+        updateHeroWatermarks(null);
 
         if (bestMirror) {
           heroStatusEl.className = "hero-status-chip is-upcoming";
@@ -565,7 +862,7 @@
 
     list.forEach((match, idx) => {
       const live = isMatchLive(match);
-      const finished = String(match.status || "").toUpperCase() === "FINISHED";
+      const finished = ["FT", "FINISHED"].includes(match.status);
       const scored = hasScore(match);
 
       const card = document.createElement("button");
@@ -573,6 +870,7 @@
       card.className = "tv-card match-poster";
       card.dataset.row = "2";
       card.dataset.matchIndex = String(idx);
+      card.dataset.eventId = match.event_id || "";
       card.dataset.action = "match";
       matchTriggers.set(card, match);
       card.dataset.label = `${match.home_short || match.home} vs ${match.away_short || match.away}`;
@@ -595,7 +893,7 @@
 
       const badge = document.createElement("span");
       badge.className = `poster-badge ${live ? "is-live" : finished ? "is-finished" : "is-upcoming"}`;
-      badge.textContent = live ? "● EN VIVO" : finished ? "FINAL" : (match.time_lima || "--:--");
+      badge.textContent = live || finished ? matchStatus(match) : (match.time_lima || "--:--");
       top.appendChild(league);
       if (match.is_featured === true) {
         top.appendChild(document.getElementById("featured-star").content.cloneNode(true));
@@ -978,7 +1276,14 @@
   const matchTriggers = new WeakMap();
   const modal = document.getElementById("match-modal");
   const actions = document.getElementById("match-actions");
+  const matchHaloHomeEl = document.getElementById("match-halo-home");
+  const matchHaloAwayEl = document.getElementById("match-halo-away");
+  const matchLeagueWrapEl = document.getElementById("match-league-wrap");
+  const matchLeagueLogoEl = document.getElementById("match-league-logo");
+  const matchLeagueNameEl = document.getElementById("match-league-name");
   let opener = null;
+  let modalCloseTimer = null;
+  let modalOpenedAt = 0;
 
   function availability(match) {
     const count = (match.options || []).length;
@@ -986,17 +1291,60 @@
     return match.match_availability === "pending_kickoff" ? "PENDIENTE" : "SIN SEÑAL";
   }
 
-  function closeMatch() {
-    modal.classList.add("is-hidden");
+  function closeMatch(immediate) {
+    if (!opener) return;
     const target = opener;
     opener = null;
+    modal.classList.remove("is-open");
     target.classList.add("is-focused");
     target.focus({ preventScroll: true });
+
+    const finishClose = () => {
+      modalCloseTimer = null;
+      if (!opener) modal.classList.add("is-hidden");
+      if (pendingRefresh) refreshRails(true);
+    };
+
+    if (modalCloseTimer) clearTimeout(modalCloseTimer);
+    if (immediate) {
+      finishClose();
+    } else {
+      modalCloseTimer = setTimeout(finishClose, 220);
+    }
   }
 
   function openMatch(target, match) {
+    if (modalCloseTimer) {
+      clearTimeout(modalCloseTimer);
+      modalCloseTimer = null;
+    }
     opener = target;
+    modalOpenedAt = Date.now();
     target.classList.remove("is-focused");
+
+    // Dual-team animated header halo
+    if (matchHaloHomeEl) {
+      const cHome = safeClubRgba(match.home_color, 0.46, "#1D4ED8");
+      matchHaloHomeEl.style.background =
+        `radial-gradient(closest-side at 50% 50%, ${cHome} 0%, rgba(17, 20, 27, 0) 74%)`;
+    }
+    if (matchHaloAwayEl) {
+      const cAway = safeClubRgba(match.away_color, 0.46, "#22C55E");
+      matchHaloAwayEl.style.background =
+        `radial-gradient(closest-side at 50% 50%, ${cAway} 0%, rgba(17, 20, 27, 0) 74%)`;
+    }
+
+    // Official league logo + name in modal header
+    if (matchLeagueWrapEl && matchLeagueNameEl) {
+      if (match.league) {
+        matchLeagueNameEl.textContent = match.league;
+        setLeagueLogo(matchLeagueLogoEl, match.league_logo, match.league);
+        matchLeagueWrapEl.classList.remove("is-hidden");
+      } else {
+        matchLeagueWrapEl.classList.add("is-hidden");
+      }
+    }
+
     const title = document.getElementById("match-title");
     title.textContent = match.home + " vs " + match.away;
     for (const side of ["home", "away"]) {
@@ -1005,25 +1353,38 @@
       plate.appendChild(createCrestElement(match[side + "_logo"], match[side], match[side + "_color"], false));
     }
     const options = match.options || [];
-    const status = isMatchLive(match) ? "EN VIVO" : match.status === "FINISHED" ? "FINAL" : match.time_lima + " LIMA";
+    const status = matchStatus(match);
     document.getElementById("match-status").textContent = status + " · " + availability(match);
     document.getElementById("match-notice").textContent = options.length ? "" :
       "ⓘ  " + (match.match_notice || "No hay opciones directas confirmadas para este partido.");
     actions.textContent = "";
     function addButton(label, url, detail, signals) {
+      const idx = actions.childElementCount;
       const button = document.createElement("button");
       button.type = "button";
+      button.style.setProperty("--stagger-delay", `${idx * 35}ms`);
       button.textContent = label;
       if (detail) {
         const meta = document.createElement("span");
         meta.textContent = detail;
         button.appendChild(meta);
       }
-      if (signals === options && !actions.childElementCount) button.classList.add("has-sheen");
+      if (signals === options && !idx) button.classList.add("has-sheen");
       if (signals && url) {
-        button.onclick = () => openSignal(url, title.textContent, signals, label);
+        button.onclick = () => {
+          showTuningAndRun({
+            eyebrow: "SINTONIZANDO PARTIDO…",
+            title: title.textContent,
+            detail: label + (detail ? " · " + detail : ""),
+            match,
+            colorA: match.home_color,
+            colorB: match.away_color
+          }, () => openSignal(url, title.textContent, signals, label));
+        };
+      } else if (url) {
+        button.onclick = () => openExternalUrl(url, label);
       } else {
-        button.onclick = url ? () => openExternalUrl(url, label) : closeMatch;
+        button.onclick = () => closeMatch(false);
       }
       actions.appendChild(button);
     }
@@ -1036,7 +1397,16 @@
       addButton("Búsqueda rápida en 1 clic", getFallbackSearch().url);
     }
     modal.classList.remove("is-hidden");
-    actions.firstElementChild.focus({ preventScroll: true });
+    modal.classList.remove("is-open");
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (!opener) return;
+        modal.classList.add("is-open");
+        if (actions.firstElementChild) {
+          actions.firstElementChild.focus({ preventScroll: true });
+        }
+      });
+    });
   }
 
   function modalKey(e) {
@@ -1046,7 +1416,7 @@
     if (e.key === "Escape" || e.key === "Backspace") {
       closeMatch();
     } else if (e.key === "Enter" || e.key === " ") {
-      if (!e.repeat && index >= 0) buttons[index].click();
+      if (!e.repeat && Date.now() - modalOpenedAt >= 180 && index >= 0) buttons[index].click();
     } else if (["ArrowUp", "ArrowDown", "Tab"].includes(e.key)) {
       const step = e.key === "ArrowUp" || e.shiftKey ? -1 : 1;
       buttons[(index + step + buttons.length) % buttons.length].focus({ preventScroll: true });
@@ -1084,16 +1454,38 @@
     }
 
     const native = window.GlishNative;
-    if (el.dataset.channel && native && typeof native.playDirect === "function") {
-      const channels = state.data.tv_channels || [];
+    if (el.dataset.channel) {
+      const channels = (state.data && state.data.tv_channels) || [];
       const channel = channels.find(item => item.id === el.dataset.channel);
-      if (channel && channel.stream_url) {
-        native.playDirect(channel.stream_url, channel.name, JSON.stringify(channels));
+      const newsTheme = NEWS_THEMES[(el.dataset.label || "").toLowerCase()];
+      const tuningCfg = {
+        eyebrow: "SINTONIZANDO SEÑAL 1080p…",
+        title: (channel && channel.name) || el.dataset.label || "TV Perú",
+        detail: "Señal abierta en vivo · 1080p HD",
+        badgeText: (newsTheme && newsTheme.mark) || "TV",
+        colorA: (newsTheme && newsTheme.accent) || "#38BDF8",
+        colorB: "#1D4ED8"
+      };
+      if (native && typeof native.playDirect === "function" && channel && channel.stream_url) {
+        showTuningAndRun(tuningCfg, () => {
+          native.playDirect(channel.stream_url, channel.name, JSON.stringify(channels));
+        });
+        return;
+      }
+      if (el.dataset.url) {
+        showTuningAndRun(tuningCfg, () => openExternalUrl(el.dataset.url, el.dataset.label));
         return;
       }
     }
     if (el.dataset.action === "mirror" && el.dataset.url) {
-      openSignal(el.dataset.url, el.dataset.label, state.data.mirrors || []);
+      showTuningAndRun({
+        eyebrow: "SINTONIZANDO SEÑAL…",
+        title: el.dataset.label || "Señal verificada",
+        detail: "Conectando con servidor verificado",
+        badgeText: "HD",
+        colorA: "#22C55E",
+        colorB: "#0EA5E9"
+      }, () => openSignal(el.dataset.url, el.dataset.label, state.data.mirrors || []));
     } else if (el.dataset.action === "open-url" && el.dataset.url) {
       openExternalUrl(el.dataset.url, el.dataset.label);
     }
@@ -1120,6 +1512,11 @@
      8. Keyboard & Pointer Events (D-Pad + R to Reload)
      ======================================================================== */
   window.addEventListener("keydown", (e) => {
+    if (splash.active) {
+      e.preventDefault();
+      dismissSplash();
+      return;
+    }
     if (opener) return modalKey(e);
     switch (e.key) {
       case "ArrowLeft":
@@ -1189,4 +1586,6 @@
   setInterval(updateLimaClock, 15000);
   setInterval(updateFreshness, 30000);
   loadLiveStatus(false);
+  setInterval(syncLiveScoresFromEspn, 60000);
+  setInterval(() => loadLiveStatus(false, true), 180000);
 })();

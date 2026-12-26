@@ -91,6 +91,27 @@ class MatchTest(unittest.TestCase):
             with self.subTest(href):
                 self.assertEqual(self.result(f'<a href="{href}">Man Utd vs PSG</a>')["options"], [])
 
+    def test_agenda_sources_and_inline_list(self):
+        parsed = hub.parse_agenda("""
+            <script src="/agenda.js"></script><a href="/eventos/42">Ver</a>
+            <script>window.config={"agendaUrl":"https://feed.test/events.json"};
+            const partidos = [{local:'Man Utd', visitante:'PSG',
+                canales:[{canal:'DSports',url:'/tv/1'},{url:'/ads/1'}]}];</script>
+        """, "https://sport.test/")
+        self.assertEqual(set(parsed.sources), {"/agenda.js", "/eventos/42", "https://feed.test/events.json"})
+        self.assertEqual(parsed.events, [("Man Utd", "PSG", "https://sport.test/tv/1", "DSports")])
+
+    def test_external_feed_uses_mirror_for_relative_embeds(self):
+        feed = {"data": [{"attributes": {"diary_description": "Liga: Fulham vs Brighton",
+                "embeds": {"data": [{"attributes": {"embed_name": "Disney+",
+                "embed_iframe": "/embed/eventos.html?r=123"}}]}}}]}
+        parsed = hub.parse_agenda(json.dumps(feed), "https://sport.test/")
+        self.assertEqual(parsed.events, [("Fulham", "Brighton",
+                         "https://sport.test/embed/eventos.html?r=123", "Disney+")])
+        match = dict(home="Fulham", away="Brighton & Hove Albion", away_short="Brighton", status="LIVE")
+        hub.add_options(match, [(self.mirror, parsed.events)], self.now)
+        self.assertEqual(match["options"][0]["channel_hint"], "Disney+")
+
     def test_missing(self):
         for status, time, expected in [("LIVE", "14:00", "not_found"),
                                        ("UPCOMING", "15:30", "not_found"),

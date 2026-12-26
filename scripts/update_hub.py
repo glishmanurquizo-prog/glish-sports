@@ -1,3 +1,5 @@
+import asyncio
+import ast
 import json
 import re
 import socket
@@ -230,7 +232,9 @@ def league_matches(league, day):
     for date in (day, day + timedelta(days=1)):
         try:
             with fetch(f"{url}?dates={date:%Y%m%d}") as response:
-                events = json.load(response)["events"]
+                payload = json.load(response)
+                events = payload["events"]
+                logos = ((payload.get("leagues") or [{}])[0].get("logos") or [{}])
                 if not isinstance(events, list):
                     raise ValueError("events inválido")
         except Exception as exc:
@@ -240,6 +244,8 @@ def league_matches(league, day):
             try:
                 match = parse_match(event, league["name"], day)
                 if match and event["id"] not in seen:
+                    match.update(league_logo=logos[0].get("href"), league_slug=slug,
+                                 event_id=str(event["id"]), clock=event["status"].get("displayClock"))
                     seen.add(event["id"])
                     matches.append(match)
             except (KeyError, ValueError, IndexError, TypeError, AttributeError) as exc:
@@ -281,7 +287,8 @@ def same_team(left, right):
 
 
 DUEL = re.compile(r"\s+(?:vs?\.?|versus|[-–—])\s+", re.I)
-CHANNEL = re.compile(r"\b(?:espn|fox sports|dsports|directv sports|liga 1 max|movistar deportes|tnt sports|golperu|dazn)\s*\d*", re.I)
+CHANNEL = re.compile(r"\b(?:espn|star\+|disney\+|fox sports|dsports|directv sports|liga 1 max|movistar deportes|tnt sports|golperu|dazn)\s*\d*", re.I)
+RESOURCE = re.compile(r"/(?:agenda|eventos?|events?|partidos?|matches)(?:[./_?-]|$)", re.I)
 
 
 def direct_url(base, href):
@@ -312,10 +319,15 @@ class Agenda(HTMLParser):
         self.base = base
         self.stack = []
         self.events = []
+        self.channels = []
+        self.sources = []
 
     def handle_starttag(self, tag, attrs):
+        props = dict(attrs)
+        src = props.get("src") or props.get("href") or ""
+        if src and RESOURCE.search(src if src.startswith("/") else "/" + src) and "/embed/" not in src:
+            self.sources.append(src)
         if tag in {"article", "li", "tr", "div", "a"}:
-            props = dict(attrs)
             row = tag in {"article", "li", "tr"} or re.search(
                 r"\b(?:event|evento|match|partido)(?:-row|-item)?\b(?!-)", props.get("class") or "")
             self.stack.append((tag, props.get("href") or "", [], [], row))
@@ -331,9 +343,12 @@ class Agenda(HTMLParser):
         title = " ".join(" ".join(chunks).split())
         if tag == "a":
             url = direct_url(self.base, href) if href else None
-            if url and (DUEL.search(title) or CHANNEL.search(title) or
+            if url and not urlsplit(url).path.endswith((".js", ".json")) and (DUEL.search(title) or CHANNEL.search(title) or
                         re.search(r"\b(?:opci[oó]n|canal|ver|señal|link|stream)\b", title, re.I)):
                 links.append((url, title))
+                hint = CHANNEL.search(title)
+                if hint and not DUEL.search(title):
+                    self.channels.append((url, hint.group().strip().upper()))
         if links and len(DUEL.findall(title)) == 1:
             title = re.sub(r"^[^:]+:\s+", "", title)
             title = re.sub(r"^\d{1,2}:\d\d\s*", "", title)
@@ -343,7 +358,7 @@ class Agenda(HTMLParser):
                     hint = CHANNEL.search(label)
                     self.events.append((*teams, url, hint.group().strip().upper() if hint else "Señal directa"))
             return
-        if row and (title or tag != "li"):
+        if row and (tag != "li" or DUEL.search(title) or not links):
             return
         if self.stack:
             if tag == "div" and not self.stack[-1][4] and (links or DUEL.search(title)):
@@ -353,19 +368,164 @@ class Agenda(HTMLParser):
             self.stack[-1][3].extend(links)
 
 
+def structured_events(value, base):
+    if isinstance(value, list):
+        for item in value:
+            yield from structured_events(item, base)
+    if not isinstance(value, dict):
+        return
+    for key in ("data", "attributes", "events", "eventos", "agenda", "matches", "partidos"):
+        yield from structured_events(value.get(key), base)
+    home = value.get("home") or value.get("local")
+    away = value.get("away") or value.get("visitante")
+    if not (home and away):
+        title = value.get("diary_description") or value.get("title") or value.get("name") or ""
+        teams = DUEL.split(unescape(str(title)).split(":")[-1].strip())
+        if len(teams) != 2:
+            return
+        home, away = teams
+    channels = (value.get("embeds") or value.get("channels") or value.get("canales")
+                or value.get("links") or value.get("options") or [value])
+    if isinstance(channels, dict):
+        channels = channels.get("data", [])
+    for item in channels or []:
+        if isinstance(item, str):
+            item = {"url": item}
+        if not isinstance(item, dict):
+            continue
+        item = item.get("attributes") or item
+        href = item.get("embed_iframe") or item.get("url") or item.get("href") or item.get("link")
+        url = direct_url(base, href) if isinstance(href, str) else None
+        if url and not urlsplit(url).path.endswith((".json", ".js")):
+            name = item.get("embed_name") or item.get("channel") or item.get("canal") or item.get("label")
+            yield str(home), str(away), url, str(name or item.get("name") or "Señal directa")[:60]
+
+
+def parse_agenda(body, base):
+    parser = Agenda(base)
+    body = body.replace("\\/", "/")
+    if body.lstrip().startswith(("[", "{")):
+        parser.events.extend(structured_events(json.loads(body), base))
+        return parser
+    parser.feed(body)
+    parser.close()
+    for match in re.finditer(r"""["']?agendaUrl["']?\s*[:=]\s*["']([^"'<>]+)["']|["']([^"'\s<>]{1,400})["']""", body, re.I):
+        source = match[1] or match[2]
+        if match[1] or (RESOURCE.search("/" + source) and ("/" in source or "." in source)):
+            if "/embed/" not in source:
+                parser.sources.append(source)
+    for block in re.findall(r"""<script\b[^>]*type=["']application/json["'][^>]*>(.*?)</script>""", body, re.I | re.S):
+        try:
+            parser.events.extend(structured_events(json.loads(block), base))
+        except ValueError:
+            continue
+    for match in re.finditer(r"\b(?:agenda|events|eventos|partidos|matches)\s*[:=]\s*(?=\[)", body, re.I):
+        raw = body[match.end():]
+        try:
+            value, _ = json.JSONDecoder().raw_decode(raw)
+        except ValueError:
+            # Aceptar literales JS sencillos, sin ejecutar código de la portada.
+            literal = re.split(r";|</script>", raw, 1)[0].strip()
+            try:
+                value = ast.literal_eval(re.sub(r"([{,]\s*)(\w+)\s*:", r"\1'\2':", literal))
+            except (ValueError, SyntaxError, RecursionError):
+                continue
+        parser.events.extend(structured_events(value, base))
+    return parser
+
+
 def scan_agenda(mirror, settings):
+    base = mirror["final_url"]
+    redirects = PublicRedirects(settings["blacklist_domains"])
+    opener = build_opener(redirects)
+    pending = [base]
+    visited = {base}
+    events = []
+    deadline = perf_counter() + 18
+    while pending:
+        url = pending.pop(0)
+        remaining = deadline - perf_counter()
+        if remaining <= 0:
+            break
+        try:
+            redirects.validate(url)
+            with opener.open(Request(url, headers={"User-Agent": UA}), timeout=min(6, remaining)) as response:
+                body = response.read(1500000).decode("utf-8", errors="replace")
+                page = response.geturl()
+            parsed = parse_agenda(body, base if urlsplit(page).netloc != urlsplit(base).netloc else page)
+            events.extend(parsed.events)
+            if url != base and not parsed.events and parsed.channels:
+                title = re.search(r"<(?:h1|h2|title)>([^<>]+)</", body, re.I)
+                if title and len(DUEL.findall(title[1])) == 1 and len(DUEL.findall(body)) == 1:
+                    teams = DUEL.split(title[1].split(":")[-1].strip())
+                    events.extend((*teams, link, label) for link, label in parsed.channels)
+            for src in parsed.sources:
+                if len(visited) >= 9:
+                    break
+                target = urljoin(page, src).split("#")[0]
+                if target not in visited and domain_of(target, settings["blacklist_domains"]):
+                    visited.add(target)
+                    pending.append(target)
+        except Exception as exc:
+            print(f"Agenda {mirror['domain']}: {exc}", file=sys.stderr)
+    return list(dict.fromkeys(events))
+
+
+async def rendered_events(page, mirror, settings):
+    redirects = PublicRedirects(settings["blacklist_domains"])
+    allowed = set()
+
+    async def filter_request(route):
+        req = route.request
+        if req.resource_type not in {"document", "script", "fetch", "xhr", "stylesheet"} or re.search(
+                r"doubleclick|googlesyndication|adservice|popads|/ads?[/.-]", req.url, re.I):
+            return await route.abort()
+        host = urlsplit(req.url).netloc
+        if not req.url.startswith("https://"):
+            return await route.abort()
+        if host not in allowed:
+            try:
+                await asyncio.to_thread(redirects.validate, req.url)
+            except (ValueError, OSError):
+                return await route.abort()
+            allowed.add(host)
+        await route.fallback()
+
+    await page.route("**/*", filter_request)
+    await page.add_init_script("window.open = () => null")
+    page.on("popup", lambda popup: asyncio.create_task(popup.close()))
+    await page.goto(mirror["final_url"], wait_until="domcontentloaded")
+    await page.wait_for_function(r"""() => /\s(vs?\.?|versus|[-–—])\s/i.test(document.body.innerText)""", timeout=8000)
+    await page.evaluate("""() => {
+      document.querySelectorAll('details').forEach(el => el.open = true);
+      for (const el of document.querySelectorAll(
+        '#menu > li > a, .accordion-button, [aria-expanded=false], [data-toggle=collapse], .event-header, .match-header'
+      )) {
+        if (!el.closest('form') && (!el.href || el.getAttribute('href').startsWith('#'))) el.click();
+      }
+    }""")
+    await page.wait_for_timeout(900)
+    return parse_agenda(await page.content(), page.url).events
+
+
+async def render_agendas(agendas, settings):
     try:
-        url = mirror["final_url"]
-        redirects = PublicRedirects(settings["blacklist_domains"])
-        redirects.validate(url)
-        with build_opener(redirects).open(Request(url, headers={"User-Agent": UA}), timeout=6) as response:
-            parser = Agenda(response.geturl())
-            parser.feed(response.read(1500000).decode("utf-8", errors="replace"))
-            parser.close()
-            return parser.events
+        from playwright.async_api import async_playwright
+        async with async_playwright() as playwright:
+            browser = await playwright.chromium.launch()
+            for mirror, events in agendas:
+                page = None
+                try:
+                    page = await browser.new_page(service_workers="block")
+                    events.extend(await asyncio.wait_for(rendered_events(page, mirror, settings), 12))
+                except Exception as exc:
+                    print(f"{mirror['domain']}: se conserva HTTP ({exc!r})", file=sys.stderr)
+                finally:
+                    if page:
+                        await page.close()
+            await browser.close()
     except Exception as exc:
-        print(f"Agenda {mirror['domain']}: {exc}", file=sys.stderr)
-        return []
+        print(f"Playwright no disponible, se conserva HTTP ({exc})", file=sys.stderr)
 
 
 def add_options(match, agendas, now):
@@ -375,7 +535,9 @@ def add_options(match, agendas, now):
         for home, away, url, hint in events:
             if len(options) == 6 or url in seen:
                 continue
-            if not (same_team(home, match["home"]) and same_team(away, match["away"])):
+            if not all(same_team(name, match[side]) or
+                       same_team(name, match.get(side + "_short") or "")
+                       for side, name in (("home", home), ("away", away))):
                 continue
             seen.add(url)
             number = len(options) + 1
@@ -397,7 +559,7 @@ def add_options(match, agendas, now):
     match.update(match_availability=status, match_notice=notice, options=options)
 
 
-def main():
+def main(browser=False):
     config = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
     day = datetime.now(LIMA).date()
     memory_path = OUTPUT.with_name("mirror_memory.json")
@@ -422,6 +584,8 @@ def main():
     top = online[:4]
     with ThreadPoolExecutor(max_workers=4) as pool:
         agendas = list(zip(top, pool.map(lambda m: scan_agenda(m, settings), top)))
+    if browser and top:
+        asyncio.run(render_agendas(agendas[:3], settings))
     now = datetime.now(LIMA)
     for match in matches:
         add_options(match, agendas, now)
@@ -450,4 +614,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(browser="--browser" in sys.argv)
