@@ -1,126 +1,875 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TV en vivo · GLISH Sports</title>
-<style>
-  * { box-sizing: border-box }
-  body { margin: 0; background: #090d14; color: white; font: 16px system-ui; }
-  main { display: grid; grid-template-rows: auto 1fr auto; height: 100vh; height: 100dvh }
-  nav, footer { display: flex; align-items: center; gap: .6rem; padding: .7rem 2vw; flex-wrap: wrap }
-  a, button { color: inherit; text-decoration: none; background: #202939; padding: .55em .9em; border: 0; border-radius: .45em; font: inherit; cursor: pointer }
-  a[aria-current=true], button { background: #9ce6ce; color: #071e19 }
-  :focus-visible { outline: 3px solid #fed369; outline-offset: 2px }
-  section { position: relative; min-height: 0; background: black }
-  video { position: absolute; width: 100%; height: 100% }
-  #status { margin-right: auto; font-variant-numeric: tabular-nums }
-  @media (max-width: 600px) { body { font-size: 13px } }
-</style>
-<main>
-  <nav aria-label="Canales">
-    <a href="#rpptv">RPP TV</a>
-    <a href="#latina">Latina TV</a>
-    <a href="#latinanoticias">Latina Noticias</a>
-  </nav>
-  <section><video controls autoplay muted playsinline crossorigin="anonymous"></video></section>
-  <footer>
-    <span id="status" role="status">Conectando…</span>
-    <button hidden>Reintentar</button>
-    <a id="official">Reproductor oficial ↗</a>
-  </footer>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.js"></script>
-<script>
-  const channels = [...document.querySelectorAll('nav a')];
-  const statusText = document.querySelector('#status');
-  const official = document.querySelector('#official');
-  const retry = document.querySelector('button');
-  let video = document.querySelector('video');
-  let hls;
-  let timer;
-
-  function tune(attempt = 0) {
-    clearTimeout(timer);
-    hls?.destroy();
-    hls = null;
-    const channel = channels.find(link => link.hash === location.hash) || channels[0];
-    const id = channel.hash.slice(1);
-    for (const link of channels) link.setAttribute('aria-current', String(link === channel));
-    document.title = channel.textContent + ' · En vivo';
-    official.href = 'https://rudo.video/live/' + id;
-    const url = `https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/${id}/${id}.smil/playlist.m3u8`;
-    const player = video.cloneNode(false);
-    player.removeAttribute('src');
-    player.muted = video.muted;
-    video.pause();
-    video.replaceWith(player);
-    video = player;
-    retry.hidden = true;
-    statusText.textContent = attempt ? 'Reconectando…' : 'Conectando…';
-
-    function recover() {
-      if (player !== video || !retry.hidden) return;
-      clearTimeout(timer);
-      if (!attempt) return tune(1);
-      statusText.textContent = 'Señal interrumpida. Prueba el reproductor oficial.';
-      retry.hidden = false;
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TV en vivo · GLISH Sports</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ========================================================================
+       GLISH Sports — Broadcast TV Player (1080p TV Bro / Mali-470 Safe)
+       - Obsidian #08090C, Plus Jakarta Sans, 3px #F8F9FA ring (4px offset)
+       - 0 backdrop-filter / blur, 0 text-shadow, transform & opacity only
+       ======================================================================== */
+    :root {
+      --bg-video: #000000;
+      --bg-obsidian: #08090C;
+      --bg-control: rgba(248, 249, 250, 0.12);
+      --bg-control-active: rgba(248, 249, 250, 0.22);
+      --bg-focus: #F8F9FA;
+      --text-primary: #F8F9FA;
+      --text-secondary: #D8DCE3;
+      --text-muted: #B4BDCA;
+      --text-on-focus: #08090C;
+      --live-red: #E5192B;
+      --online-green: #22C55E;
+      --focus-ring: #F8F9FA;
+      --m3-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+      --m3-standard: cubic-bezier(0.2, 0, 0, 1);
     }
 
-    function watch() {
-      if (player !== video || !retry.hidden) return;
-      clearTimeout(timer);
-      timer = setTimeout(recover, 18000);
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    function showQuality() {
-      if (player !== video || !player.videoHeight || player.paused) return;
-      retry.hidden = true;
-      statusText.textContent = 'En vivo · ' + player.videoHeight + 'p · Auto';
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-video);
+      color: var(--text-primary);
+      font-family: "Plus Jakarta Sans", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
     }
-    player.onresize = showQuality;
-    player.onplaying = () => {
-      showQuality();
-      watch();
-    };
-    player.ontimeupdate = () => {
-      if (!player.paused && player.readyState >= 2) watch();
-    };
-    player.onended = recover;
-    player.onwaiting = () => {
-      if (player === video && !player.paused && retry.hidden) {
-        statusText.textContent = 'Cargando señal…';
-        watch();
+
+    /* Fullscreen 100vw x 100vh Video Stage */
+    .player-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: var(--bg-video);
+      overflow: hidden;
+    }
+
+    #video-host {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-video);
+    }
+
+    #video-host video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background-color: var(--bg-video);
+    }
+
+    /* Discreet Unmute Pill (visible whenever video is muted) */
+    .unmute-pill {
+      position: fixed;
+      top: 34px;
+      right: 56px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background-color: rgba(8, 9, 12, 0.92);
+      border: 1px solid rgba(248, 249, 250, 0.24);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition:
+        opacity 220ms var(--m3-standard),
+        transform 220ms var(--m3-enter);
+    }
+
+    .unmute-pill.is-hidden {
+      opacity: 0;
+      transform: translate3d(0, -10px, 0);
+      pointer-events: none;
+    }
+
+    .unmute-pill-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--online-green);
+      flex-shrink: 0;
+    }
+
+    /* Auto-Hiding Broadcast OSD (No blur, single clean dark scrim) */
+    .osd {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      padding: 88px 56px 38px 56px;
+      background: linear-gradient(
+        180deg,
+        rgba(8, 9, 12, 0) 0%,
+        rgba(8, 9, 12, 0.88) 32%,
+        rgba(8, 9, 12, 0.96) 62%,
+        rgba(8, 9, 12, 0.99) 100%
+      );
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition:
+        opacity 240ms var(--m3-standard),
+        transform 240ms var(--m3-enter);
+      will-change: opacity, transform;
+    }
+
+    .osd.is-hidden {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      pointer-events: none;
+    }
+
+    .osd-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 24px;
+    }
+
+    .osd-channel-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .osd-badges {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 6px;
+      background-color: var(--live-red);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+    }
+
+    #status {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .osd-title {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      color: var(--text-primary);
+    }
+
+    .osd-right-meta {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      color: rgba(248, 249, 250, 0.65);
+    }
+
+    .brand-mark span {
+      color: var(--text-primary);
+    }
+
+    .lima-clock {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    /* Interactive OSD Control Bar */
+    .osd-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .osd-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .osd-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 50px;
+      padding: 0 22px;
+      border-radius: 12px;
+      border: 1px solid rgba(248, 249, 250, 0.14);
+      background-color: var(--bg-control);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0.86;
+      transform: scale(1);
+      transition:
+        transform 220ms var(--m3-enter),
+        opacity 220ms var(--m3-standard);
+    }
+
+    .osd-btn:focus {
+      outline: none;
+    }
+
+    .osd-btn[hidden] {
+      display: none !important;
+    }
+
+    .osd-channel[aria-current="true"] {
+      background-color: var(--bg-control-active);
+      border-color: rgba(248, 249, 250, 0.34);
+      opacity: 1;
+      font-weight: 700;
+    }
+
+    .channel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: rgba(248, 249, 250, 0.32);
+      flex-shrink: 0;
+    }
+
+    .osd-channel[aria-current="true"] .channel-dot {
+      background-color: var(--live-red);
+    }
+
+    .osd-btn.is-retry {
+      background-color: rgba(245, 158, 11, 0.22);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #FCD34D;
+    }
+
+    /* Official Google TV Material 3 Focus Ring (3px #F8F9FA + 4px offset) */
+    .osd-btn.is-focused {
+      background-color: var(--bg-focus);
+      border-color: var(--bg-focus);
+      color: var(--text-on-focus);
+      font-weight: 700;
+      opacity: 1;
+      transform: scale(1.07);
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 4px;
+      z-index: 4;
+    }
+
+    .osd-btn.is-focused .channel-dot {
+      background-color: var(--live-red);
+    }
+
+    .osd-btn.is-pressed {
+      transform: scale(0.97) !important;
+      transition-duration: 80ms !important;
+    }
+
+    /* Brief Feedback Toast */
+    .player-toast {
+      position: fixed;
+      top: 34px;
+      left: 56px;
+      z-index: 35;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background-color: rgba(8, 9, 12, 0.92);
+      border: 1px solid rgba(248, 249, 250, 0.2);
+      color: var(--text-primary);
+      font-size: 16px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translate3d(0, -10px, 0);
+      pointer-events: none;
+      transition:
+        opacity 200ms var(--m3-standard),
+        transform 200ms var(--m3-enter);
+    }
+
+    .player-toast.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    @media (max-width: 1100px) {
+      .osd { padding: 64px 28px 24px 28px; }
+      .osd-title { font-size: 28px; }
+      .osd-btn { height: 44px; padding: 0 16px; font-size: 15px; }
+      .unmute-pill { top: 20px; right: 24px; font-size: 15px; padding: 10px 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .osd, .osd-btn, .unmute-pill, .player-toast {
+        transition-duration: 1ms !important;
       }
-    };
-    player.onpause = () => {
-      if (player === video && !player.error && retry.hidden) {
+    }
+  </style>
+</head>
+<body>
+  <main class="player-stage" aria-label="Reproductor GLISH Sports TV">
+    <section id="video-host" aria-label="Señal de video en vivo">
+      <video autoplay muted playsinline crossorigin="anonymous"></video>
+    </section>
+
+    <!-- Discreet unmute pill when autoplay starts muted -->
+    <button type="button" id="unmute-pill" class="unmute-pill" aria-label="Activar sonido">
+      <span class="unmute-pill-dot" aria-hidden="true"></span>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <span>Pulsa OK para activar el sonido</span>
+    </button>
+
+    <div id="player-toast" class="player-toast" role="status" aria-live="polite"></div>
+
+    <!-- Auto-Hiding Broadcast OSD (4s inactivity) -->
+    <section id="osd" class="osd" aria-label="Controles de TV">
+      <div class="osd-header">
+        <div class="osd-channel-meta">
+          <div class="osd-badges">
+            <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>EN VIVO · 1080p</span>
+            <span id="status" role="status">Conectando…</span>
+          </div>
+          <h1 id="channel-title" class="osd-title">RPP TV</h1>
+        </div>
+
+        <div class="osd-right-meta">
+          <span class="brand-mark">GLISH <span>SPORTS</span></span>
+          <span id="lima-clock" class="lima-clock" aria-label="Hora de Lima">--:-- LIMA</span>
+        </div>
+      </div>
+
+      <div class="osd-bar">
+        <nav class="osd-group" aria-label="Canales">
+          <a href="#rpptv" class="osd-btn osd-channel"><span class="channel-dot" aria-hidden="true"></span>RPP TV</a>
+          <a href="#latina" class="osd-btn osd-channel"><span class="channel-dot" aria-hidden="true"></span>Latina TV</a>
+          <a href="#latinanoticias" class="osd-btn osd-channel"><span class="channel-dot" aria-hidden="true"></span>Latina Noticias</a>
+        </nav>
+
+        <div class="osd-group" aria-label="Acciones del reproductor">
+          <button type="button" id="retry-btn" class="osd-btn is-retry" hidden>Reintentar</button>
+
+          <button type="button" id="mute-btn" class="osd-btn" aria-label="Activar o silenciar sonido">
+            <svg id="mute-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <span id="mute-label">Activar sonido</span>
+          </button>
+
+          <button type="button" id="fs-btn" class="osd-btn" aria-label="Pantalla completa">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            <span id="fs-label">Pantalla completa</span>
+          </button>
+
+          <a id="official" class="osd-btn" target="_blank" rel="noopener">Oficial ↗</a>
+
+          <a id="back-btn" href="index.html" class="osd-btn">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Volver a GLISH Sports</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const channels = [...document.querySelectorAll("nav a.osd-channel")];
+      const statusText = document.querySelector("#status");
+      const channelTitle = document.querySelector("#channel-title");
+      const official = document.querySelector("#official");
+      const retry = document.querySelector("#retry-btn");
+      const muteBtn = document.querySelector("#mute-btn");
+      const muteLabel = document.querySelector("#mute-label");
+      const muteIcon = document.querySelector("#mute-icon");
+      const fsBtn = document.querySelector("#fs-btn");
+      const fsLabel = document.querySelector("#fs-label");
+      const backBtn = document.querySelector("#back-btn");
+      const unmutePill = document.querySelector("#unmute-pill");
+      const osdEl = document.querySelector("#osd");
+      const limaClockEl = document.querySelector("#lima-clock");
+      const toastEl = document.querySelector("#player-toast");
+
+      let video = document.querySelector("#video-host video");
+      let hls;
+      let timer;
+      let osdTimer;
+      let toastTimer;
+      let osdVisible = true;
+      let focusedIndex = 0;
+
+      // Support optional ?ch= or ?channel= query param while keeping #hash primary
+      (function syncQueryToHash() {
+        if (!location.hash) {
+          const params = new URLSearchParams(location.search);
+          const q = (params.get("ch") || params.get("channel") || "").trim().toLowerCase();
+          if (q && channels.some((c) => c.hash === "#" + q)) {
+            history.replaceState(null, "", "#" + q);
+          }
+        }
+      })();
+
+      /* ======================================================================
+         1. Clock, Toast & Mute/Fullscreen UI Sync
+         ====================================================================== */
+      function updateLimaClock() {
+        try {
+          const formatted = new Intl.DateTimeFormat("es-PE", {
+            timeZone: "America/Lima",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+          }).format(new Date());
+          limaClockEl.textContent = formatted + " LIMA";
+        } catch (_) {
+          const now = new Date();
+          limaClockEl.textContent =
+            String(now.getHours()).padStart(2, "0") + ":" +
+            String(now.getMinutes()).padStart(2, "0") + " LIMA";
+        }
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2000);
+      }
+
+      function syncMuteUi() {
+        const isMuted = Boolean(video && video.muted);
+        unmutePill.classList.toggle("is-hidden", !isMuted);
+        muteLabel.textContent = isMuted ? "Activar sonido" : "Silenciar";
+        muteIcon.innerHTML = isMuted
+          ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>'
+          : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>';
+      }
+
+      function unmuteNow() {
+        if (!video) return;
+        video.muted = false;
+        video.volume = 1;
+        video.play().catch(() => {});
+        syncMuteUi();
+        showToast("Sonido activado");
+      }
+
+      function toggleMute() {
+        if (!video) return;
+        if (video.muted) {
+          unmuteNow();
+        } else {
+          video.muted = true;
+          syncMuteUi();
+          showToast("Sonido silenciado");
+        }
+      }
+
+      function syncFullscreenUi() {
+        const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        fsLabel.textContent = isFs ? "Salir pantalla" : "Pantalla completa";
+      }
+
+      function toggleFullscreen() {
+        const doc = document;
+        const el = document.documentElement;
+        if (doc.fullscreenElement || doc.webkitFullscreenElement) {
+          (doc.exitFullscreen || doc.webkitExitFullscreen || function () {}).call(doc);
+        } else {
+          const req = el.requestFullscreen || el.webkitRequestFullscreen;
+          if (req) req.call(el).catch(() => {});
+        }
+      }
+
+      document.addEventListener("fullscreenchange", syncFullscreenUi);
+      document.addEventListener("webkitfullscreenchange", syncFullscreenUi);
+
+      /* ======================================================================
+         2. Auto-Hiding OSD (4s Inactivity) & D-Pad Focus Management
+         ====================================================================== */
+      function getFocusableItems() {
+        return [...document.querySelectorAll(".osd-bar .osd-btn")].filter((el) => !el.hidden);
+      }
+
+      function applyFocus() {
+        const items = getFocusableItems();
+        items.forEach((el) => el.classList.remove("is-focused"));
+        if (!items.length) return;
+        focusedIndex = Math.max(0, Math.min(focusedIndex, items.length - 1));
+        items[focusedIndex].classList.add("is-focused");
+      }
+
+      function focusActiveChannel() {
+        const items = getFocusableItems();
+        const activeIdx = items.findIndex((el) => el.getAttribute("aria-current") === "true");
+        focusedIndex = activeIdx >= 0 ? activeIdx : 0;
+        applyFocus();
+      }
+
+      function scheduleOsdHide() {
+        clearTimeout(osdTimer);
+        if (!retry.hidden) return; // Keep OSD visible when stream error requires Retry
+        osdTimer = setTimeout(() => {
+          hideOsd();
+        }, 4000);
+      }
+
+      function showOsd() {
+        osdVisible = true;
+        osdEl.classList.remove("is-hidden");
+        applyFocus();
+        scheduleOsdHide();
+      }
+
+      function hideOsd() {
+        clearTimeout(osdTimer);
+        osdVisible = false;
+        osdEl.classList.add("is-hidden");
+      }
+
+      function switchChannelByStep(delta) {
+        const currentIdx = channels.findIndex((c) => c.getAttribute("aria-current") === "true");
+        const base = currentIdx >= 0 ? currentIdx : 0;
+        const nextIdx = (base + delta + channels.length) % channels.length;
+        location.hash = channels[nextIdx].hash;
+        focusedIndex = nextIdx;
+        showOsd();
+      }
+
+      function activateFocused() {
+        const items = getFocusableItems();
+        const el = items[focusedIndex];
+        if (!el) return;
+
+        el.classList.add("is-pressed");
+        setTimeout(() => el.classList.remove("is-pressed"), 80);
+
+        if (el.classList.contains("osd-channel")) {
+          if (location.hash !== el.hash) {
+            location.hash = el.hash;
+          } else {
+            tune();
+          }
+          scheduleOsdHide();
+          return;
+        }
+        if (el === retry) {
+          tune();
+          return;
+        }
+        if (el === muteBtn) {
+          toggleMute();
+          scheduleOsdHide();
+          return;
+        }
+        if (el === fsBtn) {
+          toggleFullscreen();
+          scheduleOsdHide();
+          return;
+        }
+        if (el === official && official.href) {
+          window.open(official.href, "_blank", "noopener");
+          return;
+        }
+        if (el === backBtn) {
+          window.location.assign("index.html");
+        }
+      }
+
+      /* ======================================================================
+         3. Core HLS Playback, Adaptive Quality & Auto-Reconnection (Preserved)
+         ====================================================================== */
+      function tune(attempt = 0) {
         clearTimeout(timer);
-        statusText.textContent = 'En pausa';
+        hls?.destroy();
+        hls = null;
+        const channel = channels.find((link) => link.hash === location.hash) || channels[0];
+        const id = channel.hash.slice(1);
+        for (const link of channels) link.setAttribute("aria-current", String(link === channel));
+        const label = channel.textContent.trim();
+        channelTitle.textContent = label;
+        document.title = label + " · En vivo · GLISH Sports";
+        official.href = "https://rudo.video/live/" + id;
+        const url = `https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/${id}/${id}.smil/playlist.m3u8`;
+        const player = video.cloneNode(false);
+        player.removeAttribute("src");
+        player.muted = video.muted;
+        video.pause();
+        video.replaceWith(player);
+        video = player;
+        retry.hidden = true;
+        statusText.textContent = attempt ? "Reconectando…" : "Conectando…";
+        syncMuteUi();
+        focusActiveChannel();
+        showOsd();
+
+        function recover() {
+          if (player !== video || !retry.hidden) return;
+          clearTimeout(timer);
+          if (!attempt) return tune(1);
+          statusText.textContent = "Señal interrumpida. Prueba Reintentar o el reproductor oficial.";
+          retry.hidden = false;
+          showOsd();
+          const items = getFocusableItems();
+          const retryIdx = items.indexOf(retry);
+          if (retryIdx >= 0) {
+            focusedIndex = retryIdx;
+            applyFocus();
+          }
+        }
+
+        function watch() {
+          if (player !== video || !retry.hidden) return;
+          clearTimeout(timer);
+          timer = setTimeout(recover, 18000);
+        }
+
+        function showQuality() {
+          if (player !== video || !player.videoHeight || player.paused) return;
+          retry.hidden = true;
+          statusText.textContent = "En vivo · " + player.videoHeight + "p · Auto";
+          if (osdVisible) scheduleOsdHide();
+        }
+
+        player.onresize = showQuality;
+        player.onplaying = () => {
+          showQuality();
+          watch();
+        };
+        player.ontimeupdate = () => {
+          if (!player.paused && player.readyState >= 2) watch();
+        };
+        player.onended = recover;
+        player.onwaiting = () => {
+          if (player === video && !player.paused && retry.hidden) {
+            statusText.textContent = "Cargando señal…";
+            watch();
+          }
+        };
+        player.onpause = () => {
+          if (player === video && !player.error && retry.hidden) {
+            clearTimeout(timer);
+            statusText.textContent = "En pausa";
+          }
+        };
+        player.onerror = recover;
+        watch();
+
+        if (window.Hls?.isSupported()) {
+          hls = new Hls({ backBufferLength: 15, maxBufferLength: 20 });
+          hls.on(Hls.Events.ERROR, (_, data) => {
+            if (data.fatal) recover();
+          });
+          hls.loadSource(url);
+          hls.attachMedia(player);
+        } else if (player.canPlayType("application/vnd.apple.mpegurl")) {
+          player.src = url;
+        } else {
+          clearTimeout(timer);
+          statusText.textContent = "Abre el reproductor oficial para ver la señal.";
+          retry.hidden = false;
+          showOsd();
+          return;
+        }
+
+        player.play().catch((error) => {
+          if (player !== video || error.name !== "NotAllowedError") return;
+          clearTimeout(timer);
+          statusText.textContent = "Pulsa OK para iniciar el video.";
+          showOsd();
+        });
       }
-    };
-    player.onerror = recover;
-    watch();
-    if (window.Hls?.isSupported()) {
-      hls = new Hls({ backBufferLength: 15, maxBufferLength: 20 });
-      hls.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) recover(); });
-      hls.loadSource(url);
-      hls.attachMedia(player);
-    } else if (player.canPlayType('application/vnd.apple.mpegurl')) {
-      player.src = url;
-    } else {
-      clearTimeout(timer);
-      statusText.textContent = 'Abre el reproductor oficial para ver la señal.';
-      retry.hidden = false;
-      return;
-    }
-    player.play().catch(error => {
-      if (player !== video || error.name !== 'NotAllowedError') return;
-      clearTimeout(timer);
-      statusText.textContent = 'Pulsa ▶ para iniciar el video.';
-    });
-  }
-  retry.onclick = () => tune();
-  window.onhashchange = () => tune();
-  tune();
-</script>
+
+      /* ======================================================================
+         4. 100% Remote Control (D-Pad) & Pointer Events
+         ====================================================================== */
+      window.addEventListener("keydown", (e) => {
+        switch (e.key) {
+          case "ArrowLeft": {
+            e.preventDefault();
+            if (!osdVisible) {
+              focusActiveChannel();
+              showOsd();
+              return;
+            }
+            const items = getFocusableItems();
+            focusedIndex = (focusedIndex - 1 + items.length) % items.length;
+            applyFocus();
+            scheduleOsdHide();
+            break;
+          }
+          case "ArrowRight": {
+            e.preventDefault();
+            if (!osdVisible) {
+              focusActiveChannel();
+              showOsd();
+              return;
+            }
+            const items = getFocusableItems();
+            focusedIndex = (focusedIndex + 1) % items.length;
+            applyFocus();
+            scheduleOsdHide();
+            break;
+          }
+          case "ArrowUp":
+            e.preventDefault();
+            if (!osdVisible) {
+              focusActiveChannel();
+              showOsd();
+            } else {
+              switchChannelByStep(-1);
+            }
+            break;
+          case "ArrowDown":
+            e.preventDefault();
+            if (!osdVisible) {
+              focusActiveChannel();
+              showOsd();
+            } else {
+              switchChannelByStep(1);
+            }
+            break;
+          case "Enter":
+          case " ":
+            e.preventDefault();
+            if (video && video.muted) {
+              unmuteNow();
+              if (osdVisible) scheduleOsdHide();
+              return;
+            }
+            if (!osdVisible) {
+              focusActiveChannel();
+              showOsd();
+              return;
+            }
+            activateFocused();
+            break;
+          case "m":
+          case "M":
+            e.preventDefault();
+            toggleMute();
+            if (osdVisible) scheduleOsdHide();
+            break;
+          case "Escape":
+          case "Backspace":
+            e.preventDefault();
+            if (osdVisible) {
+              hideOsd();
+            } else {
+              window.location.assign("index.html");
+            }
+            break;
+          default:
+            break;
+        }
+      });
+
+      // Pointer & click support
+      unmutePill.onclick = () => unmuteNow();
+      retry.onclick = () => tune();
+      muteBtn.onclick = () => { toggleMute(); scheduleOsdHide(); };
+      fsBtn.onclick = () => { toggleFullscreen(); scheduleOsdHide(); };
+
+      const finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      document.querySelectorAll(".osd-bar .osd-btn").forEach((el) => {
+        if (finePointer) {
+          el.addEventListener("mouseenter", () => {
+            const items = getFocusableItems();
+            const idx = items.indexOf(el);
+            if (idx >= 0) {
+              focusedIndex = idx;
+              applyFocus();
+              scheduleOsdHide();
+            }
+          });
+        }
+      });
+
+      document.addEventListener("pointermove", () => {
+        if (!osdVisible) {
+          showOsd();
+        } else {
+          scheduleOsdHide();
+        }
+      });
+
+      window.onhashchange = () => tune();
+
+      updateLimaClock();
+      setInterval(updateLimaClock, 15000);
+      syncFullscreenUi();
+      tune();
+    })();
+  </script>
+</body>
 </html>
