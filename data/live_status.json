@@ -1,6 +1,6 @@
 {
-  "generated_at_iso": "2026-12-26T03:46:45-05:00",
-  "generated_at_lima": "26/12/2026 03:46:45",
+  "generated_at_iso": "2026-12-26T03:49:11-05:00",
+  "generated_at_lima": "26/12/2026 03:49:11",
   "discovery_status": "ok",
   "discovered_count": 12,
   "fallback_search": {
@@ -8,44 +8,31 @@
     "url": "https://html.duckduckgo.com/html/?q=futbol+libre+en+vivo"
   },
   "best_mirror": {
-    "id": "futbol-libre.com",
-    "domain": "futbol-libre.com",
-    "name": "futbol-libre.com",
-    "url": "https://futbol-libre.com/",
+    "id": "futbol-libretv.lat",
+    "domain": "futbol-libretv.lat",
+    "name": "futbol-libretv.lat",
+    "url": "https://futbol-libretv.lat/",
     "origin": "memory",
     "status": "online",
     "status_code": 200,
-    "final_url": "https://futbol-libre.com/",
-    "title": "Fútbol Libre TV - Canales deportivos y partidos de fútbol",
-    "ok_streak": 7,
-    "latency_ms": 1110
+    "final_url": "https://futbol-libretv.lat/",
+    "title": "Fútbol Libre TV – Partidos de Hoy en Vivo, ESPN y Fútbol Gratis",
+    "ok_streak": 8,
+    "latency_ms": 263
   },
   "mirrors": [
     {
-      "id": "futbol-libre.com",
-      "domain": "futbol-libre.com",
-      "name": "futbol-libre.com",
-      "url": "https://futbol-libre.com/",
+      "id": "futbol-libretv.lat",
+      "domain": "futbol-libretv.lat",
+      "name": "futbol-libretv.lat",
+      "url": "https://futbol-libretv.lat/",
       "origin": "memory",
       "status": "online",
       "status_code": 200,
-      "final_url": "https://futbol-libre.com/",
-      "title": "Fútbol Libre TV - Canales deportivos y partidos de fútbol",
-      "ok_streak": 7,
-      "latency_ms": 1110
-    },
-    {
-      "id": "futbol-libre.tv",
-      "domain": "futbol-libre.tv",
-      "name": "futbol-libre.tv",
-      "url": "https://futbol-libre.tv/",
-      "origin": "memory",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://futbol-libre.tv/",
-      "title": "Fútbol Libre TV - Agenda de Fútbol en Vivo y Canales Deportivos HD",
-      "ok_streak": 7,
-      "latency_ms": 1148
+      "final_url": "https://futbol-libretv.lat/",
+      "title": "Fútbol Libre TV – Partidos de Hoy en Vivo, ESPN y Fútbol Gratis",
+      "ok_streak": 8,
+      "latency_ms": 263
     },
     {
       "id": "pelotatv.live",
@@ -57,8 +44,34 @@
       "status_code": 200,
       "final_url": "https://pelotatv.live/",
       "title": "Ver Fútbol en Vivo Hoy Gratis HD y Canales | Pelota TV",
-      "ok_streak": 7,
-      "latency_ms": 1162
+      "ok_streak": 8,
+      "latency_ms": 407
+    },
+    {
+      "id": "futbol-libre.tv",
+      "domain": "futbol-libre.tv",
+      "name": "futbol-libre.tv",
+      "url": "https://futbol-libre.tv/",
+      "origin": "memory",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://futbol-libre.tv/",
+      "title": "Fútbol Libre TV - Agenda de Fútbol en Vivo y Canales Deportivos HD",
+      "ok_streak": 8,
+      "latency_ms": 674
+    },
+    {
+      "id": "futbol-libre.com",
+      "domain": "futbol-libre.com",
+      "name": "futbol-libre.com",
+      "url": "https://futbol-libre.com/",
+      "origin": "memory",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://futbol-libre.com/",
+      "title": "Fútbol Libre TV - Canales deportivos y partidos de fútbol",
+      "ok_streak": 8,
+      "latency_ms": 726
     },
     {
       "id": "pelotalibre.cx",
@@ -70,47 +83,8 @@
       "status_code": 200,
       "final_url": "https://pelotalibre.cx/",
       "title": "Pelota Libre TV | Partidos en Vivo y Canales Deportivos HD",
-      "ok_streak": 7,
-      "latency_ms": 1259
-    },
-    {
-      "id": "futbol-libretv.lat",
-      "domain": "futbol-libretv.lat",
-      "name": "futbol-libretv.lat",
-      "url": "https://futbol-libretv.lat/",
-      "origin": "memory",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://futbol-libretv.lat/",
-      "title": "Fútbol Libre TV – Partidos de Hoy en Vivo, ESPN y Fútbol Gratis",
-      "ok_streak": 7,
-      "latency_ms": 1286
-    },
-    {
-      "id": "futbol-libre.com",
-      "domain": "futbol-libre.com",
-      "name": "futbol-libre.com",
-      "url": "https://futbol-libre.com/",
-      "origin": "memory",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://pelotalibres.cam/",
-      "title": "Pelota Libre: Canales deportivos y partidos de fútbol en vivo",
-      "ok_streak": 4,
-      "latency_ms": 1870
-    },
-    {
-      "id": "pelotalibre.soccer",
-      "domain": "pelotalibre.soccer",
-      "name": "pelotalibre.soccer",
-      "url": "https://pelotalibre.soccer/",
-      "origin": "memory",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://pelotalibre.soccer/",
-      "title": "Pelota Libre hoy: partidos en vivo y dónde verlos legal",
-      "ok_streak": 4,
-      "latency_ms": 2114
+      "ok_streak": 8,
+      "latency_ms": 1842
     },
     {
       "id": "pelotacriolla.com",
@@ -122,8 +96,34 @@
       "status_code": 200,
       "final_url": "https://pelotasenjuego.es/",
       "title": "Pelota Libre TV · Ver Fútbol en Vivo Gratis Hoy en HD",
-      "ok_streak": 4,
-      "latency_ms": 3841
+      "ok_streak": 5,
+      "latency_ms": 1271
+    },
+    {
+      "id": "pelotalibre.soccer",
+      "domain": "pelotalibre.soccer",
+      "name": "pelotalibre.soccer",
+      "url": "https://pelotalibre.soccer/",
+      "origin": "memory",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://pelotalibre.soccer/",
+      "title": "Pelota Libre hoy: partidos en vivo y dónde verlos legal",
+      "ok_streak": 5,
+      "latency_ms": 1296
+    },
+    {
+      "id": "pelotalibres.cam",
+      "domain": "pelotalibres.cam",
+      "name": "pelotalibres.cam",
+      "url": "https://pelotalibres.cam/",
+      "origin": "memory",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://pelotalibres.cam/",
+      "title": "Pelota Libre: Canales deportivos y partidos de fútbol en vivo",
+      "ok_streak": 5,
+      "latency_ms": 1566
     },
     {
       "id": "pelotalibre.si",
@@ -136,59 +136,33 @@
       "final_url": "https://pelotalibre.si/",
       "title": "Pelota Libre – Fútbol en Vivo y Partidos de Hoy",
       "ok_streak": 1,
-      "latency_ms": 562
+      "latency_ms": 729
     },
     {
-      "id": "www.movistar.com.pe",
-      "domain": "www.movistar.com.pe",
-      "name": "www.movistar.com.pe",
-      "url": "https://www.movistar.com.pe/",
+      "id": "pelotalibrez.com",
+      "domain": "pelotalibrez.com",
+      "name": "pelotalibrez.com",
+      "url": "https://pelotalibrez.com/",
       "origin": "discovered",
       "status": "online",
       "status_code": 200,
-      "final_url": "https://www.movistar.com.pe/",
-      "title": "Internet - Fibra óptica y planes postpago | Movistar Perú",
+      "final_url": "https://pelotalibrez.com/",
+      "title": "Pelota Libre | Sigue Partidos de Fútbol, Ligas y Eventos Deportivos",
       "ok_streak": 1,
-      "latency_ms": 998
+      "latency_ms": 794
     },
     {
-      "id": "pelotalibretv.sbs",
-      "domain": "pelotalibretv.sbs",
-      "name": "pelotalibretv.sbs",
-      "url": "https://pelotalibretv.sbs/",
+      "id": "futbol-libretv.tech",
+      "domain": "futbol-libretv.tech",
+      "name": "futbol-libretv.tech",
+      "url": "https://futbol-libretv.tech/",
       "origin": "discovered",
       "status": "online",
       "status_code": 200,
-      "final_url": "https://pelotalibretv.sbs/",
-      "title": "Pelota Libre TV - Partidos de fútbol, NBA, F1 y canales HD",
+      "final_url": "https://futbol-libretv.tech/",
+      "title": "Fútbol Libre TV en Vivo: Partidos de Hoy en Vivo Gratis y Canales",
       "ok_streak": 1,
-      "latency_ms": 1012
-    },
-    {
-      "id": "sporticos.com",
-      "domain": "sporticos.com",
-      "name": "sporticos.com",
-      "url": "https://sporticos.com/",
-      "origin": "discovered",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://sporticos.com/en-gb",
-      "title": "Football Streams Online – Fixtures & Results | Sporticos",
-      "ok_streak": 1,
-      "latency_ms": 2182
-    },
-    {
-      "id": "futbolibrehoy.com",
-      "domain": "futbolibrehoy.com",
-      "name": "futbolibrehoy.com",
-      "url": "https://futbolibrehoy.com/",
-      "origin": "discovered",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://futbolibrehoy.com/",
-      "title": "Futbol Libre Hoy TV | Partidos de Hoy y Canales Deportivos",
-      "ok_streak": 1,
-      "latency_ms": 2834
+      "latency_ms": 961
     },
     {
       "id": "futbollibre.net.ar",
@@ -201,7 +175,7 @@
       "final_url": "https://futbollibre.net.ar/",
       "title": "Fútbol Libre Hoy: Agenda, Horarios y Canales en Vivo",
       "ok_streak": 1,
-      "latency_ms": 3373
+      "latency_ms": 1521
     },
     {
       "id": "envivo-futbollibre.lat",
@@ -214,7 +188,7 @@
       "final_url": "https://envivo-futbollibre.lat/",
       "title": "Futbol Libre hoy: horarios y canales oficiales",
       "ok_streak": 1,
-      "latency_ms": 3424
+      "latency_ms": 1546
     }
   ],
   "matches": [
