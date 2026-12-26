@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-26T06:53:24.814Z",
+        "reason": "Explicitly requested by user prompt and GLISH OS SPEC_UI.md"
+      }
+    ]
+  }
+}

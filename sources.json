@@ -1,0 +1,93 @@
+{
+  "discovery": {
+    "enabled": true,
+    "queries": [
+      "futbol libre en vivo",
+      "pelota libre tv en vivo"
+    ],
+    "max_candidates_per_query": 6,
+    "blacklist_domains": [
+      "google.com",
+      "youtube.com",
+      "facebook.com",
+      "instagram.com",
+      "tiktok.com",
+      "x.com",
+      "twitter.com",
+      "reddit.com",
+      "wikipedia.org",
+      "play.google.com",
+      "apps.apple.com",
+      "espn.com",
+      "tycsports.com",
+      "ole.com.ar",
+      "marca.com",
+      "as.com",
+      "infobae.com",
+      "elcomercio.pe",
+      "rpp.pe",
+      "depor.com",
+      "libero.pe",
+      "github.com",
+      "duckduckgo.com",
+      "bing.com",
+      "yahoo.com",
+      "youtu.be",
+      "threads.net",
+      "t.me",
+      "dailymotion.com",
+      "twitch.tv",
+      "pinterest.com",
+      "linkedin.com"
+    ],
+    "reject_title_keywords": [
+      "domain for sale",
+      "domain is for sale",
+      "buy this domain",
+      "parked domain",
+      "domain parking",
+      "domain expired",
+      "expired domain",
+      "domain has expired",
+      "dominio en venta",
+      "dominio caducado",
+      "dominio vencido",
+      "sedo domain parking",
+      "hugedomains.com",
+      "godaddy",
+      "sedo",
+      "dan.com",
+      "hugedomains",
+      "403 forbidden",
+      "access denied",
+      "just a moment",
+      "attention required",
+      "cloudflare",
+      "descargar apk",
+      "apuestas",
+      "casino",
+      "sportsbook"
+    ]
+  },
+  "manual_mirrors": [],
+  "fallback_search": {
+    "label": "Buscar espejo en 1 clic",
+    "url": "https://html.duckduckgo.com/html/?q=futbol+libre+en+vivo"
+  },
+  "news_pe": [
+    {"label":"RPP Noticias", "url":"https://rpp.pe/tv-vivo", "seed_color":"#FFCC00"},
+    {"label":"Latina TV", "url":"https://www.latina.pe/vivo", "seed_color":"#818CF8"},
+    {"label":"Latina Noticias", "url":"https://www.youtube.com/@LatinaNoticias/live", "seed_color":"#8536CE"},
+    {"label":"Exitosa", "url":"https://www.youtube.com/channel/UCxgO_rak_BKZP8VNVmYqbWg/live", "seed_color":"#E22229"},
+    {"label":"TV Perú", "url":"https://www.youtube.com/channel/UCrAb_x80PtTiN3lCkQOSFPg/live", "seed_color":"#D71920"}
+  ],
+  "leagues": [
+    {"slug":"per.1", "name":"Liga 1 Perú"},
+    {"slug":"conmebol.libertadores", "name":"Copa Libertadores"},
+    {"slug":"conmebol.sudamericana", "name":"Copa Sudamericana"},
+    {"slug":"uefa.champions", "name":"Champions League"},
+    {"slug":"eng.1", "name":"Premier League"},
+    {"slug":"esp.1", "name":"LaLiga"},
+    {"slug":"fifa.worldq.conmebol", "name":"Eliminatorias / Selecciones"}
+  ]
+}

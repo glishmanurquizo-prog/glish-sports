@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLISH Sports — Broadcast TV Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="viewport-shell">
+    <main id="stage" class="stage" aria-label="GLISH Sports TV">
+      <!-- Dual-layer asymmetric club-color backdrop + single composite scrim (Mali-470 safe) -->
+      <div class="hero-backdrop" aria-hidden="true">
+        <div id="hero-bg-a" class="hero-bg-layer is-visible"></div>
+        <div id="hero-bg-b" class="hero-bg-layer"></div>
+        <div class="hero-scrim"></div>
+      </div>
+
+      <!-- Row 0: Minimalist Top Bar (Sister to GLISH OS) -->
+      <header class="top-bar" role="banner">
+        <div class="top-bar-left">
+          <div class="brand-lockup" aria-label="GLISH Sports">
+            <span class="brand-name">GLISH <span class="brand-accent">SPORTS</span></span>
+          </div>
+
+          <nav class="top-tabs" aria-label="Filtros rápidos">
+            <button type="button" class="nav-tab is-active" data-row="0" data-filter="all">Todo</button>
+            <button type="button" class="nav-tab" data-row="0" data-filter="live">En Vivo</button>
+            <button type="button" class="nav-tab" data-row="0" data-filter="signals">Señales</button>
+            <button type="button" class="nav-tab" data-row="0" data-filter="news">Noticias</button>
+          </nav>
+        </div>
+
+        <div class="top-bar-right">
+          <div id="freshness-indicator" class="freshness-meta" aria-live="polite">
+            <span id="freshness-dot" class="status-dot is-online"></span>
+            <span id="freshness-text">Sincronizando…</span>
+          </div>
+
+          <div id="lima-clock" class="lima-clock" aria-label="Hora de Lima">--:-- LIMA</div>
+
+          <button type="button" id="reload-btn" class="reload-circle" data-row="0" data-action="reload" aria-label="Recargar datos (Tecla R)" title="Recargar (R)">
+            <svg class="reload-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Content Viewport below fixed 86px Top Bar (prevents any top overlap) -->
+      <div class="content-viewport">
+        <div id="content-flow" class="content-flow">
+          <!-- Local file:// or network error notice -->
+          <section id="error-banner" class="error-banner is-hidden" role="alert">
+            <span class="error-banner-dot" aria-hidden="true"></span>
+            <div class="error-banner-copy">
+              <strong id="error-banner-title">No se pudo cargar data/live_status.json</strong>
+              <span id="error-banner-detail">Abre la app desde un servidor local (ej. http://localhost:8080) o pulsa R para reintentar.</span>
+            </div>
+          </section>
+
+          <!-- Row 1: Full-Bleed Broadcast Duel Hero -->
+          <section id="hero-section" class="hero-section" aria-label="Partido destacado">
+            <div id="hero-copy" class="hero-copy">
+              <div class="hero-meta-line">
+                <span id="hero-status" class="hero-status-chip is-upcoming">PRÓXIMO</span>
+                <span id="hero-league" class="hero-meta-item">Premier League</span>
+                <span id="hero-venue-sep" class="hero-meta-sep" aria-hidden="true">·</span>
+                <span id="hero-venue" class="hero-meta-item is-muted">Cargando estadio…</span>
+              </div>
+
+              <h1 id="hero-title" class="hero-title">Conectando con la señal…</h1>
+              <p id="hero-subtitle" class="hero-subtitle">Comprobando agenda oficial y señales verificadas</p>
+
+              <div class="hero-actions">
+                <button type="button" id="hero-cta-primary" class="hero-btn hero-btn-primary" data-row="1">
+                  <svg class="btn-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                    <polygon points="6,4 20,12 6,20" />
+                  </svg>
+                  <span id="hero-cta-primary-label">Ver en Señal #1</span>
+                </button>
+
+                <button type="button" id="hero-cta-secondary" class="hero-btn hero-btn-secondary" data-row="1">
+                  <svg class="btn-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <line x1="20" y1="20" x2="16.65" y2="16.65" />
+                  </svg>
+                  <span id="hero-cta-secondary-label">Búsqueda rápida</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Editorial Large-Format Crest Duel -->
+            <div id="hero-duel" class="hero-duel" aria-hidden="true">
+              <div class="duel-side">
+                <div id="hero-home-crest-wrap" class="duel-crest-wrap"></div>
+                <span id="hero-home-short" class="duel-team-label"></span>
+              </div>
+
+              <div id="hero-duel-center" class="duel-center">
+                <span id="hero-duel-center-main" class="duel-vs">VS</span>
+                <span id="hero-duel-center-sub" class="duel-time"></span>
+              </div>
+
+              <div class="duel-side">
+                <div id="hero-away-crest-wrap" class="duel-crest-wrap"></div>
+                <span id="hero-away-short" class="duel-team-label"></span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Three Distinct Broadcast Rails -->
+          <div id="rails-container" class="rails-container">
+            <!-- Row 2: Archetype 1 — 16:9 Match Posters (Apple TV / DAZN style) -->
+            <section id="rail-matches" class="rail-section" data-rail="matches" aria-label="Agenda de Hoy">
+              <div class="rail-header">
+                <h2 class="rail-title">Agenda de Hoy</h2>
+                <span class="rail-hint">Hora Lima · Escudos oficiales</span>
+              </div>
+              <div class="rail-viewport">
+                <div id="track-matches" class="rail-track rail-track-matches"></div>
+              </div>
+            </section>
+
+            <!-- Row 3: Archetype 2 — Compact Verified Signals + Rescue -->
+            <section id="rail-signals" class="rail-section" data-rail="signals" aria-label="Señales Verificadas">
+              <div class="rail-header">
+                <h2 class="rail-title">Señales Verificadas</h2>
+                <span id="signals-summary" class="rail-hint">Top 6 en tiempo real + Rescate</span>
+              </div>
+              <div class="rail-viewport">
+                <div id="track-signals" class="rail-track rail-track-signals"></div>
+              </div>
+            </section>
+
+            <!-- Row 4: Archetype 3 — Editorial Peru 1080p News Channels -->
+            <section id="rail-news" class="rail-section" data-rail="news" aria-label="Noticias Perú 1080p">
+              <div class="rail-header">
+                <h2 class="rail-title">Noticias Perú 1080p</h2>
+                <span class="rail-hint">Señal abierta en vivo</span>
+              </div>
+              <div class="rail-viewport">
+                <div id="track-news" class="rail-track rail-track-news"></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brief Status Toast -->
+      <div id="status-toast" class="status-toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

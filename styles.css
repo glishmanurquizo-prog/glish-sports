@@ -1,0 +1,1087 @@
+/* ==========================================================================
+   GLISH Sports — Broadcast TV Hub (Apple TV Sports / DAZN / Google TV M3)
+   Target: 1920x1080 TV Bro WebView on Miray R4 (Mali-470 OpenGL ES 2.0)
+   Hard Performance Rules:
+   - 0 backdrop-filter / blur()
+   - 0 text-shadow
+   - Transform & opacity animations only (zero layout reflow)
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces (Sister to GLISH OS) */
+  --bg-outer: #050608;
+  --bg-canvas: #0B0D12;
+  --bg-surface: #151922;
+  --bg-surface-focus: #1E2431;
+  --bg-pill-active: #F8F9FA;
+  --bg-toast: #161B24;
+
+  /* Typography */
+  --text-primary: #F8F9FA;
+  --text-secondary: #DCE1E8;
+  --text-muted: #B4BDCA;
+  --text-on-light: #0B0D12;
+
+  /* Broadcast Semantic Accents */
+  --live-red: #E5192B;
+  --online-green: #22C55E;
+  --rescue-amber: #F59E0B;
+  --offline-slate: #64748B;
+
+  /* Google TV Official Focus Ring */
+  --focus-ring: #F8F9FA;
+
+  /* Material 3 Motion Curves */
+  --m3-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --m3-standard: cubic-bezier(0.2, 0, 0, 1);
+  --dur-focus: 240ms;
+  --dur-shift: 300ms;
+  --dur-press: 80ms;
+
+  /* Layout Tokens (1920x1080 px) */
+  --safe-x: 72px;
+  --topbar-h: 86px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-outer);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:focus {
+  outline: none;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   1920x1080 Responsive Stage
+   ========================================================================== */
+#viewport-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-outer);
+}
+
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  transform: translate3d(-50%, -50%, 0) scale(1);
+  transform-origin: center center;
+}
+
+/* ==========================================================================
+   Asymmetric Club-Color Backdrop (Dual-Layer Crossfade + Single Scrim)
+   ========================================================================== */
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--bg-canvas);
+}
+
+.hero-bg-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 320ms var(--m3-standard);
+  will-change: opacity;
+}
+
+.hero-bg-layer.is-visible {
+  opacity: 1;
+}
+
+/* Single composite scrim: deep obsidian on left & bottom, luminous upper-right duel arena */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #0B0D12 0%, rgba(11, 13, 18, 0.90) 34%, rgba(11, 13, 18, 0.36) 66%, rgba(11, 13, 18, 0.14) 100%),
+    linear-gradient(180deg, rgba(11, 13, 18, 0.34) 0%, rgba(11, 13, 18, 0.08) 24%, rgba(11, 13, 18, 0.86) 52%, #0B0D12 64%);
+}
+
+/* ==========================================================================
+   Row 0: Minimalist Top Bar (Sister to GLISH OS)
+   ========================================================================== */
+.top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--topbar-h);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px var(--safe-x) 0 var(--safe-x);
+}
+
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  color: rgba(248, 249, 250, 0.72);
+}
+
+.brand-accent {
+  color: var(--text-primary);
+}
+
+.top-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-tab {
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 21px;
+  font-weight: 500;
+  color: rgba(216, 220, 227, 0.78);
+  transition:
+    transform var(--dur-focus) var(--m3-enter),
+    opacity var(--dur-focus) var(--m3-standard);
+}
+
+.nav-tab.is-active {
+  background-color: rgba(248, 249, 250, 0.14);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.nav-tab.is-focused {
+  background-color: var(--bg-pill-active);
+  color: var(--text-on-light);
+  font-weight: 700;
+  transform: scale(1.07);
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.freshness-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--offline-slate);
+  flex-shrink: 0;
+}
+
+.status-dot.is-online {
+  background-color: var(--online-green);
+}
+
+.status-dot.is-warn {
+  background-color: var(--rescue-amber);
+}
+
+.status-dot.is-live {
+  background-color: var(--live-red);
+}
+
+.lima-clock {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.reload-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(248, 249, 250, 0.1);
+  color: var(--text-primary);
+  transition:
+    transform var(--dur-focus) var(--m3-enter),
+    opacity var(--dur-focus) var(--m3-standard);
+}
+
+.reload-circle.is-focused {
+  background-color: var(--bg-pill-active);
+  color: var(--text-on-light);
+  transform: scale(1.07);
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.reload-circle.is-loading .reload-icon {
+  animation: spin-reload 650ms linear infinite;
+}
+
+@keyframes spin-reload {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   Content Viewport & Vertical Flow (Zero Top-Bar or Hero Overlap)
+   ========================================================================== */
+.content-viewport {
+  position: absolute;
+  top: var(--topbar-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.content-flow {
+  position: relative;
+  width: 1920px;
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--dur-shift) var(--m3-standard);
+  will-change: transform;
+}
+
+/* Error Banner */
+.error-banner {
+  margin: 8px var(--safe-x) 0 var(--safe-x);
+  padding: 12px 20px;
+  border-radius: 12px;
+  background-color: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.44);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.error-banner-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--rescue-amber);
+  flex-shrink: 0;
+}
+
+.error-banner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.error-banner-copy strong {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Row 1: Full-Bleed Broadcast Duel Hero
+   ========================================================================== */
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 28px var(--safe-x) 26px var(--safe-x);
+  height: 432px;
+  transition: opacity 220ms var(--m3-standard);
+}
+
+.hero-section.is-receded {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 1020px;
+  transition:
+    opacity 220ms var(--m3-standard),
+    transform 220ms var(--m3-enter);
+}
+
+.hero-copy.is-swapping {
+  opacity: 0.25;
+  transform: translate3d(-8px, 0, 0);
+}
+
+.hero-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.hero-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-status-chip.is-live {
+  background-color: var(--live-red);
+  color: #FFFFFF;
+}
+
+.hero-status-chip.is-upcoming {
+  background-color: rgba(248, 249, 250, 0.14);
+  color: var(--text-primary);
+}
+
+.hero-status-chip.is-rescue {
+  background-color: rgba(245, 158, 11, 0.22);
+  color: #FCD34D;
+}
+
+.hero-meta-item {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.hero-meta-item.is-muted {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.hero-meta-sep {
+  color: rgba(148, 158, 173, 0.55);
+  font-size: 18px;
+}
+
+.hero-title {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-subtitle {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 58px;
+  padding: 0 30px;
+  border-radius: 12px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  opacity: 0.88;
+  transition:
+    transform var(--dur-focus) var(--m3-enter),
+    opacity var(--dur-focus) var(--m3-standard);
+}
+
+.hero-btn-primary {
+  background-color: #F8F9FA;
+  color: #0B0D12;
+}
+
+.hero-btn-primary.is-rescue {
+  background-color: var(--rescue-amber);
+  color: #0B0D12;
+}
+
+.hero-btn-secondary {
+  background-color: rgba(248, 249, 250, 0.12);
+  border: 1px solid rgba(248, 249, 250, 0.18);
+  color: var(--text-primary);
+}
+
+.hero-btn.is-focused {
+  opacity: 1;
+  transform: scale(1.07);
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+/* Right Editorial Crest Duel */
+.hero-duel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  width: 620px;
+  flex-shrink: 0;
+  padding-right: 16px;
+  transition:
+    opacity 240ms var(--m3-standard),
+    transform 240ms var(--m3-enter);
+}
+
+.hero-duel.is-swapping {
+  opacity: 0.2;
+  transform: translate3d(12px, 0, 0);
+}
+
+.duel-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 210px;
+}
+
+.duel-crest-wrap {
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(248, 249, 250, 0.22) 0%, rgba(248, 249, 250, 0.08) 54%, rgba(248, 249, 250, 0) 74%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.duel-crest-img {
+  width: 148px;
+  height: 148px;
+  object-fit: contain;
+}
+
+.duel-crest-fallback {
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+}
+
+.duel-team-label {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 206px;
+}
+
+.duel-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 96px;
+}
+
+.duel-vs {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: rgba(248, 249, 250, 0.62);
+}
+
+.duel-score {
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.duel-time {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   Rails Container + Full-Width 1920px Masked Viewports (0 Stray Edge Lines)
+   ========================================================================== */
+.rails-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 80px;
+}
+
+.rail-section {
+  width: 1920px;
+}
+
+.rail-header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 0 var(--safe-x);
+}
+
+.rail-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+}
+
+.rail-hint {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* 14px pure transparent dead-zone on both sides prevents 1-2px residual edge lines */
+.rail-viewport {
+  position: relative;
+  width: 1920px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 14px,
+    #000000 68px,
+    #000000 calc(100% - 96px),
+    transparent calc(100% - 14px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 14px,
+    #000000 68px,
+    #000000 calc(100% - 96px),
+    transparent calc(100% - 14px),
+    transparent 100%
+  );
+}
+
+.rail-track {
+  display: flex;
+  align-items: stretch;
+  gap: 28px;
+  padding: 22px var(--safe-x) 24px var(--safe-x);
+  width: max-content;
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--dur-shift) var(--m3-standard);
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Shared Focus & Pressed Contract (Google TV M3)
+   ========================================================================== */
+.tv-card {
+  position: relative;
+  flex-shrink: 0;
+  text-align: left;
+  opacity: 0.78;
+  transform: scale(1);
+  transition:
+    transform var(--dur-focus) var(--m3-enter),
+    opacity var(--dur-focus) var(--m3-standard);
+  will-change: transform, opacity;
+}
+
+.tv-card.is-focused {
+  opacity: 1;
+  transform: scale(1.07);
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+  z-index: 6;
+}
+
+.is-pressed,
+.tv-card.is-pressed,
+.hero-btn.is-pressed,
+.nav-tab.is-pressed,
+.reload-circle.is-pressed {
+  transform: scale(0.97) !important;
+  transition-duration: var(--dur-press) !important;
+}
+
+/* ==========================================================================
+   ARCHETYPE 1: 16:9 Broadcast Match Posters (Apple TV Sports / DAZN)
+   ========================================================================== */
+.match-poster {
+  width: 356px;
+  height: 200px;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top-color: rgba(255, 255, 255, 0.22);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 15px 18px 16px 18px;
+}
+
+.match-poster-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.match-poster-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 13, 18, 0.26) 0%,
+    rgba(11, 13, 18, 0.44) 48%,
+    rgba(11, 13, 18, 0.94) 100%
+  );
+}
+
+.match-poster > *:not(.match-poster-bg):not(.match-poster-veil) {
+  position: relative;
+  z-index: 2;
+}
+
+.poster-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.poster-league {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(248, 249, 250, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.poster-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.poster-badge.is-live {
+  background-color: var(--live-red);
+  color: #FFFFFF;
+}
+
+.poster-badge.is-upcoming {
+  background-color: rgba(11, 13, 18, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--text-primary);
+}
+
+.poster-badge.is-finished {
+  background-color: rgba(11, 13, 18, 0.72);
+  color: var(--text-muted);
+}
+
+.poster-crests {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 2px 0;
+}
+
+.poster-crest-plate {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(248, 249, 250, 0.34) 0%, rgba(248, 249, 250, 0.14) 55%, rgba(248, 249, 250, 0) 76%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.poster-crest-img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.poster-crest-fallback {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 800;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.poster-vs {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: rgba(248, 249, 250, 0.66);
+}
+
+.poster-score {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.poster-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.poster-matchup {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.poster-venue {
+  font-size: 14px;
+  font-weight: 500;
+  color: #C4CDD8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empty-poster {
+  width: 520px;
+  height: 200px;
+  border-radius: 16px;
+  background-color: var(--bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.empty-poster-title {
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.empty-poster-sub {
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   ARCHETYPE 2: Compact Technical Signal Tiles + 1-Click Rescue
+   ========================================================================== */
+.signal-tile {
+  width: 286px;
+  height: 118px;
+  border-radius: 12px;
+  background-color: #131720;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.signal-tile.is-focused {
+  background-color: var(--bg-surface-focus);
+}
+
+.signal-tile.is-offline {
+  opacity: 0.48;
+}
+
+.signal-tile.is-offline.is-focused {
+  opacity: 0.96;
+}
+
+.signal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.signal-latency {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #86EFAC;
+}
+
+.signal-tile.is-offline .signal-latency {
+  color: var(--text-muted);
+}
+
+.signal-origin {
+  padding: 2px 8px;
+  border-radius: 5px;
+  background-color: rgba(255, 255, 255, 0.08);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.signal-domain {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.signal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.signal-rank {
+  color: var(--text-secondary);
+}
+
+/* Fixed Rescue Tile at end of Signals Rail */
+.signal-tile.is-rescue-tile {
+  background-color: #21190B;
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.signal-tile.is-rescue-tile.is-focused {
+  background-color: #2D210C;
+}
+
+.rescue-label-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FCD34D;
+}
+
+/* ==========================================================================
+   ARCHETYPE 3: Editorial Peru 1080p News Channel Tiles (Brand Identity)
+   ========================================================================== */
+.news-tile {
+  width: 404px;
+  height: 146px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.news-watermark {
+  position: absolute;
+  right: -10px;
+  bottom: -22px;
+  font-size: 102px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.09);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.news-tile > *:not(.news-watermark) {
+  position: relative;
+  z-index: 1;
+}
+
+.news-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.news-live-bug {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background-color: rgba(11, 13, 18, 0.56);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.news-quality {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: rgba(248, 249, 250, 0.85);
+}
+
+.news-brand-title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  line-height: 1.1;
+}
+
+.news-source {
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(248, 249, 250, 0.9);
+}
+
+/* ==========================================================================
+   Status Toast
+   ========================================================================== */
+.status-toast {
+  position: absolute;
+  right: var(--safe-x);
+  bottom: 26px;
+  z-index: 40;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background-color: var(--bg-toast);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  pointer-events: none;
+  transition:
+    opacity 200ms var(--m3-standard),
+    transform 200ms var(--m3-enter);
+}
+
+.status-toast.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ==========================================================================
+   Reduced Motion Respect
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-layer,
+  .hero-copy,
+  .hero-duel,
+  .content-flow,
+  .rail-track,
+  .tv-card,
+  .hero-btn,
+  .nav-tab,
+  .reload-circle {
+    transition-duration: 1ms !important;
+  }
+}

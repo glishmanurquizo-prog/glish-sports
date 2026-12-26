@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TV en vivo · GLISH Sports</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #090d14; color: white; font: 16px system-ui; }
+  main { display: grid; grid-template-rows: auto 1fr auto; height: 100vh; height: 100dvh }
+  nav, footer { display: flex; align-items: center; gap: .6rem; padding: .7rem 2vw; flex-wrap: wrap }
+  a, button { color: inherit; text-decoration: none; background: #202939; padding: .55em .9em; border: 0; border-radius: .45em; font: inherit; cursor: pointer }
+  a[aria-current=true], button { background: #9ce6ce; color: #071e19 }
+  :focus-visible { outline: 3px solid #fed369; outline-offset: 2px }
+  section { position: relative; min-height: 0; background: black }
+  video { position: absolute; width: 100%; height: 100% }
+  #status { margin-right: auto; font-variant-numeric: tabular-nums }
+  @media (max-width: 600px) { body { font-size: 13px } }
+</style>
+<main>
+  <nav aria-label="Canales">
+    <a href="#rpptv">RPP TV</a>
+    <a href="#latina">Latina TV</a>
+    <a href="#latinanoticias">Latina Noticias</a>
+  </nav>
+  <section><video controls autoplay muted playsinline crossorigin="anonymous"></video></section>
+  <footer>
+    <span id="status" role="status">Conectando…</span>
+    <button hidden>Reintentar</button>
+    <a id="official">Reproductor oficial ↗</a>
+  </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.js"></script>
+<script>
+  const channels = [...document.querySelectorAll('nav a')];
+  const statusText = document.querySelector('#status');
+  const official = document.querySelector('#official');
+  const retry = document.querySelector('button');
+  let video = document.querySelector('video');
+  let hls;
+  let timer;
+
+  function tune(attempt = 0) {
+    clearTimeout(timer);
+    hls?.destroy();
+    hls = null;
+    const channel = channels.find(link => link.hash === location.hash) || channels[0];
+    const id = channel.hash.slice(1);
+    for (const link of channels) link.setAttribute('aria-current', String(link === channel));
+    document.title = channel.textContent + ' · En vivo';
+    official.href = 'https://rudo.video/live/' + id;
+    const url = `https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/${id}/${id}.smil/playlist.m3u8`;
+    const player = video.cloneNode(false);
+    player.removeAttribute('src');
+    player.muted = video.muted;
+    video.pause();
+    video.replaceWith(player);
+    video = player;
+    retry.hidden = true;
+    statusText.textContent = attempt ? 'Reconectando…' : 'Conectando…';
+
+    function recover() {
+      if (player !== video || !retry.hidden) return;
+      clearTimeout(timer);
+      if (!attempt) return tune(1);
+      statusText.textContent = 'Señal interrumpida. Prueba el reproductor oficial.';
+      retry.hidden = false;
+    }
+
+    function watch() {
+      if (player !== video || !retry.hidden) return;
+      clearTimeout(timer);
+      timer = setTimeout(recover, 18000);
+    }
+
+    function showQuality() {
+      if (player !== video || !player.videoHeight || player.paused) return;
+      retry.hidden = true;
+      statusText.textContent = 'En vivo · ' + player.videoHeight + 'p · Auto';
+    }
+    player.onresize = showQuality;
+    player.onplaying = () => {
+      showQuality();
+      watch();
+    };
+    player.ontimeupdate = () => {
+      if (!player.paused && player.readyState >= 2) watch();
+    };
+    player.onended = recover;
+    player.onwaiting = () => {
+      if (player === video && !player.paused && retry.hidden) {
+        statusText.textContent = 'Cargando señal…';
+        watch();
+      }
+    };
+    player.onpause = () => {
+      if (player === video && !player.error && retry.hidden) {
+        clearTimeout(timer);
+        statusText.textContent = 'En pausa';
+      }
+    };
+    player.onerror = recover;
+    watch();
+    if (window.Hls?.isSupported()) {
+      hls = new Hls({ backBufferLength: 15, maxBufferLength: 20 });
+      hls.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) recover(); });
+      hls.loadSource(url);
+      hls.attachMedia(player);
+    } else if (player.canPlayType('application/vnd.apple.mpegurl')) {
+      player.src = url;
+    } else {
+      clearTimeout(timer);
+      statusText.textContent = 'Abre el reproductor oficial para ver la señal.';
+      retry.hidden = false;
+      return;
+    }
+    player.play().catch(error => {
+      if (player !== video || error.name !== 'NotAllowedError') return;
+      clearTimeout(timer);
+      statusText.textContent = 'Pulsa ▶ para iniciar el video.';
+    });
+  }
+  retry.onclick = () => tune();
+  window.onhashchange = () => tune();
+  tune();
+</script>
+</html>
