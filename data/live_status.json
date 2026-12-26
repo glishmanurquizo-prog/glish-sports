@@ -1,6 +1,6 @@
 {
-  "generated_at_iso": "2026-12-26T10:29:02-05:00",
-  "generated_at_lima": "26/12/2026 10:29:02",
+  "generated_at_iso": "2026-12-26T14:34:13-05:00",
+  "generated_at_lima": "26/12/2026 14:34:13",
   "discovery_status": "ok",
   "discovered_count": 12,
   "fallback_search": {
@@ -17,8 +17,8 @@
     "status_code": 200,
     "final_url": "https://pelotatv.live/",
     "title": "Ver Fútbol en Vivo Hoy Gratis HD y Canales | Pelota TV",
-    "ok_streak": 10,
-    "latency_ms": 179
+    "ok_streak": 11,
+    "latency_ms": 188
   },
   "mirrors": [
     {
@@ -31,8 +31,8 @@
       "status_code": 200,
       "final_url": "https://pelotatv.live/",
       "title": "Ver Fútbol en Vivo Hoy Gratis HD y Canales | Pelota TV",
-      "ok_streak": 10,
-      "latency_ms": 179
+      "ok_streak": 11,
+      "latency_ms": 188
     },
     {
       "id": "futbol-libre.com",
@@ -44,8 +44,8 @@
       "status_code": 200,
       "final_url": "https://futbol-libre.com/",
       "title": "Fútbol Libre TV - Canales deportivos y partidos de fútbol",
-      "ok_streak": 10,
-      "latency_ms": 388
+      "ok_streak": 11,
+      "latency_ms": 427
     },
     {
       "id": "futbol-libretv.lat",
@@ -57,8 +57,8 @@
       "status_code": 200,
       "final_url": "https://futbol-libretv.lat/",
       "title": "Fútbol Libre TV – Partidos de Hoy en Vivo, ESPN y Fútbol Gratis",
-      "ok_streak": 10,
-      "latency_ms": 536
+      "ok_streak": 11,
+      "latency_ms": 623
     },
     {
       "id": "pelotalibre.soccer",
@@ -70,21 +70,8 @@
       "status_code": 200,
       "final_url": "https://pelotalibre.soccer/",
       "title": "Pelota Libre hoy: partidos en vivo y dónde verlos legal",
-      "ok_streak": 7,
-      "latency_ms": 850
-    },
-    {
-      "id": "pelotalibres.cam",
-      "domain": "pelotalibres.cam",
-      "name": "pelotalibres.cam",
-      "url": "https://pelotalibres.cam/",
-      "origin": "memory",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://pelotalibres.cam/",
-      "title": "Pelota Libre: Canales deportivos y partidos de fútbol en vivo",
-      "ok_streak": 7,
-      "latency_ms": 1268
+      "ok_streak": 8,
+      "latency_ms": 777
     },
     {
       "id": "pelotacriolla.com",
@@ -96,8 +83,21 @@
       "status_code": 200,
       "final_url": "https://pelotasenjuego.es/",
       "title": "Pelota Libre TV · Ver Fútbol en Vivo Gratis Hoy en HD",
-      "ok_streak": 7,
-      "latency_ms": 2447
+      "ok_streak": 8,
+      "latency_ms": 829
+    },
+    {
+      "id": "pelotalibres.cam",
+      "domain": "pelotalibres.cam",
+      "name": "pelotalibres.cam",
+      "url": "https://pelotalibres.cam/",
+      "origin": "memory",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://pelotalibres.cam/",
+      "title": "Pelota Libre: Canales deportivos y partidos de fútbol en vivo",
+      "ok_streak": 8,
+      "latency_ms": 1152
     },
     {
       "id": "pelotalibre.si",
@@ -109,8 +109,8 @@
       "status_code": 200,
       "final_url": "https://pelotalibre.si/",
       "title": "Pelota Libre – Fútbol en Vivo y Partidos de Hoy",
-      "ok_streak": 3,
-      "latency_ms": 109
+      "ok_streak": 4,
+      "latency_ms": 192
     },
     {
       "id": "futbol-libretv.tech",
@@ -122,34 +122,21 @@
       "status_code": 200,
       "final_url": "https://futbol-libretv.tech/",
       "title": "Fútbol Libre TV en Vivo: Partidos de Hoy en Vivo Gratis y Canales",
-      "ok_streak": 3,
-      "latency_ms": 537
+      "ok_streak": 4,
+      "latency_ms": 623
     },
     {
-      "id": "envivo-futbollibre.lat",
-      "domain": "envivo-futbollibre.lat",
-      "name": "envivo-futbollibre.lat",
-      "url": "https://envivo-futbollibre.lat/",
+      "id": "futboltotal.live",
+      "domain": "futboltotal.live",
+      "name": "futboltotal.live",
+      "url": "https://futboltotal.live/",
       "origin": "discovered",
       "status": "online",
       "status_code": 200,
-      "final_url": "https://envivo-futbollibre.lat/",
-      "title": "Futbol Libre hoy: horarios y canales oficiales",
+      "final_url": "https://futboltotal.live/",
+      "title": "Fútbol Libre – Fútbol de Hoy, Horarios y Canales de TV en Vivo",
       "ok_streak": 1,
-      "latency_ms": 157
-    },
-    {
-      "id": "pelotalibrez.com",
-      "domain": "pelotalibrez.com",
-      "name": "pelotalibrez.com",
-      "url": "https://pelotalibrez.com/",
-      "origin": "discovered",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://pelotalibrez.com/",
-      "title": "Pelota Libre | Sigue Partidos de Fútbol, Ligas y Eventos Deportivos",
-      "ok_streak": 1,
-      "latency_ms": 506
+      "latency_ms": 77
     },
     {
       "id": "futbollibre.net.ar",
@@ -162,7 +149,33 @@
       "final_url": "https://futbollibre.net.ar/",
       "title": "Fútbol Libre Hoy: Agenda, Horarios y Canales en Vivo",
       "ok_streak": 1,
-      "latency_ms": 591
+      "latency_ms": 592
+    },
+    {
+      "id": "pelotalibrez.com",
+      "domain": "pelotalibrez.com",
+      "name": "pelotalibrez.com",
+      "url": "https://pelotalibrez.com/",
+      "origin": "discovered",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://pelotalibrez.com/",
+      "title": "Pelota Libre | Sigue Partidos de Fútbol, Ligas y Eventos Deportivos",
+      "ok_streak": 1,
+      "latency_ms": 988
+    },
+    {
+      "id": "envivo-futbollibre.lat",
+      "domain": "envivo-futbollibre.lat",
+      "name": "envivo-futbollibre.lat",
+      "url": "https://envivo-futbollibre.lat/",
+      "origin": "discovered",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://envivo-futbollibre.lat/",
+      "title": "Futbol Libre hoy: horarios y canales oficiales",
+      "ok_streak": 1,
+      "latency_ms": 1429
     },
     {
       "id": "futbol-libre.tv",
@@ -175,7 +188,7 @@
       "final_url": "https://futbol-libre.tv/",
       "title": "",
       "ok_streak": 0,
-      "latency_ms": 6047
+      "latency_ms": 6036
     },
     {
       "id": "pelotalibre.cx",
@@ -188,228 +201,10 @@
       "final_url": "https://pelotalibre.cx/",
       "title": "",
       "ok_streak": 0,
-      "latency_ms": 7647
+      "latency_ms": 6920
     }
   ],
   "matches": [
-    {
-      "league": "Premier League",
-      "home": "Everton",
-      "away": "Sunderland",
-      "home_short": "Everton",
-      "away_short": "Sunderland",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
-      "home_color": "#0606fa",
-      "away_color": "#EB172B",
-      "venue": "Hill Dickinson Stadium",
-      "home_score": "0",
-      "away_score": "0",
-      "time_lima": "10:00",
-      "status": "LIVE",
-      "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
-      "league_slug": "eng.1",
-      "event_id": "401879197",
-      "clock": "28'",
-      "is_featured": false,
-      "featured_tier": null,
-      "match_availability": "available",
-      "match_notice": "4 opciones directas encontradas",
-      "options": [
-        {
-          "id": "option-1",
-          "label": "Opción 1 · ESPN",
-          "channel_hint": "ESPN",
-          "mirror_domain": "futbol-libre.com",
-          "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWVzcG4=",
-          "latency_ms": 388
-        },
-        {
-          "id": "option-2",
-          "label": "Opción 2 · Disney+",
-          "channel_hint": "Disney+",
-          "mirror_domain": "futbol-libre.com",
-          "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWRpc25leTM=",
-          "latency_ms": 388
-        },
-        {
-          "id": "option-3",
-          "label": "Opción 3 · ESPN Movil",
-          "channel_hint": "ESPN Movil",
-          "mirror_domain": "futbol-libre.com",
-          "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly93d3cuZ29scGVydXR2Lnh5ei9zdzMuaHRtbD9nZXQ9aHR0cHM6Ly93d3cuZ29scGVydXR2Lnh5ei9yZXByby9lc3BubW92aWwuaHRtbA==",
-          "latency_ms": 388
-        },
-        {
-          "id": "option-4",
-          "label": "Opción 4 · FOX One",
-          "channel_hint": "FOX One",
-          "mirror_domain": "futbol-libre.com",
-          "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9mdWJvbGF6by5jb20vZHJtL2ZveG9uZS5waHA=",
-          "latency_ms": 388
-        }
-      ]
-    },
-    {
-      "league": "Premier League",
-      "home": "Fulham",
-      "away": "Brighton & Hove Albion",
-      "home_short": "Fulham",
-      "away_short": "Brighton",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
-      "home_color": "#ffffff",
-      "away_color": "#0606fa",
-      "venue": "Craven Cottage",
-      "home_score": "0",
-      "away_score": "1",
-      "time_lima": "10:00",
-      "status": "LIVE",
-      "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
-      "league_slug": "eng.1",
-      "event_id": "401878734",
-      "clock": "28'",
-      "is_featured": false,
-      "featured_tier": null,
-      "match_availability": "available",
-      "match_notice": "1 opción directa encontrada",
-      "options": [
-        {
-          "id": "option-1",
-          "label": "Opción 1 · Disney+",
-          "channel_hint": "Disney+",
-          "mirror_domain": "futbol-libre.com",
-          "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWRpc25leTQ=",
-          "latency_ms": 388
-        }
-      ]
-    },
-    {
-      "league": "Premier League",
-      "home": "Ipswich Town",
-      "away": "Brentford",
-      "home_short": "Ipswich",
-      "away_short": "Brentford",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
-      "home_color": "#0000fa",
-      "away_color": "#f42727",
-      "venue": "Portman Road",
-      "home_score": "0",
-      "away_score": "0",
-      "time_lima": "10:00",
-      "status": "LIVE",
-      "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
-      "league_slug": "eng.1",
-      "event_id": "401879196",
-      "clock": "28'",
-      "is_featured": false,
-      "featured_tier": null,
-      "match_availability": "available",
-      "match_notice": "1 opción directa encontrada",
-      "options": [
-        {
-          "id": "option-1",
-          "label": "Opción 1 · Disney+",
-          "channel_hint": "Disney+",
-          "mirror_domain": "futbol-libre.com",
-          "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWRpc25leTU=",
-          "latency_ms": 388
-        }
-      ]
-    },
-    {
-      "league": "Premier League",
-      "home": "Tottenham Hotspur",
-      "away": "AFC Bournemouth",
-      "home_short": "Spurs",
-      "away_short": "Bournemouth",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
-      "home_color": "#ffffff",
-      "away_color": "#f42727",
-      "venue": "Tottenham Hotspur Stadium",
-      "home_score": "1",
-      "away_score": "0",
-      "time_lima": "10:00",
-      "status": "LIVE",
-      "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
-      "league_slug": "eng.1",
-      "event_id": "401878731",
-      "clock": "28'",
-      "is_featured": false,
-      "featured_tier": null,
-      "match_availability": "available",
-      "match_notice": "1 opción directa encontrada",
-      "options": [
-        {
-          "id": "option-1",
-          "label": "Opción 1 · Disney+",
-          "channel_hint": "Disney+",
-          "mirror_domain": "futbol-libre.com",
-          "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWRpc25leTc=",
-          "latency_ms": 388
-        }
-      ]
-    },
-    {
-      "league": "Premier League",
-      "home": "Hull City",
-      "away": "Liverpool",
-      "home_short": "Hull",
-      "away_short": "Liverpool",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-      "home_color": "#f28800",
-      "away_color": "#d11317",
-      "venue": "The MKM Stadium",
-      "home_score": null,
-      "away_score": null,
-      "time_lima": "12:30",
-      "status": "UPCOMING",
-      "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
-      "league_slug": "eng.1",
-      "event_id": "401878733",
-      "clock": "0'",
-      "is_featured": true,
-      "featured_tier": "club",
-      "match_availability": "available",
-      "match_notice": "4 opciones directas encontradas",
-      "options": [
-        {
-          "id": "option-1",
-          "label": "Opción 1 · Disney+",
-          "channel_hint": "Disney+",
-          "mirror_domain": "futbol-libre.com",
-          "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWRpc25leTk=",
-          "latency_ms": 388
-        },
-        {
-          "id": "option-2",
-          "label": "Opción 2 · ESPN",
-          "channel_hint": "ESPN",
-          "mirror_domain": "futbol-libre.com",
-          "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWVzcG4=",
-          "latency_ms": 388
-        },
-        {
-          "id": "option-3",
-          "label": "Opción 3 · Telemundo",
-          "channel_hint": "Telemundo",
-          "mirror_domain": "futbol-libre.com",
-          "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPXRlbGVtdW5kbw==",
-          "latency_ms": 388
-        },
-        {
-          "id": "option-4",
-          "label": "Opción 4 · Universo",
-          "channel_hint": "Universo",
-          "mirror_domain": "futbol-libre.com",
-          "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPXVuaXZlcnNv",
-          "latency_ms": 388
-        }
-      ]
-    },
     {
       "league": "Premier League",
       "home": "Newcastle United",
@@ -440,7 +235,7 @@
           "channel_hint": "ESPN",
           "mirror_domain": "futbol-libre.com",
           "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWVzcG4=",
-          "latency_ms": 388
+          "latency_ms": 427
         },
         {
           "id": "option-2",
@@ -448,7 +243,7 @@
           "channel_hint": "Disney+",
           "mirror_domain": "futbol-libre.com",
           "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWRpc25leTEw",
-          "latency_ms": 388
+          "latency_ms": 427
         },
         {
           "id": "option-3",
@@ -456,7 +251,7 @@
           "channel_hint": "ESPN Movil",
           "mirror_domain": "futbol-libre.com",
           "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly93d3cuZ29scGVydXR2Lnh5ei9zdzMuaHRtbD9nZXQ9aHR0cHM6Ly93d3cuZ29scGVydXR2Lnh5ei9yZXByby9lc3BubW92aWwuaHRtbA==",
-          "latency_ms": 388
+          "latency_ms": 427
         },
         {
           "id": "option-4",
@@ -464,7 +259,7 @@
           "channel_hint": "Telemundo",
           "mirror_domain": "futbol-libre.com",
           "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPXRlbGVtdW5kbw==",
-          "latency_ms": 388
+          "latency_ms": 427
         },
         {
           "id": "option-5",
@@ -472,7 +267,7 @@
           "channel_hint": "Universo",
           "mirror_domain": "futbol-libre.com",
           "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPXVuaXZlcnNv",
-          "latency_ms": 388
+          "latency_ms": 427
         }
       ]
     },
@@ -500,6 +295,164 @@
       "match_availability": "not_found",
       "match_notice": "El partido ya finalizó",
       "options": []
+    },
+    {
+      "league": "Premier League",
+      "home": "Everton",
+      "away": "Sunderland",
+      "home_short": "Everton",
+      "away_short": "Sunderland",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+      "home_color": "#0606fa",
+      "away_color": "#EB172B",
+      "venue": "Hill Dickinson Stadium",
+      "home_score": "0",
+      "away_score": "2",
+      "time_lima": "10:00",
+      "status": "FINISHED",
+      "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
+      "league_slug": "eng.1",
+      "event_id": "401879197",
+      "clock": "90'+3'",
+      "is_featured": false,
+      "featured_tier": null,
+      "match_availability": "not_found",
+      "match_notice": "El partido ya finalizó",
+      "options": []
+    },
+    {
+      "league": "Premier League",
+      "home": "Fulham",
+      "away": "Brighton & Hove Albion",
+      "home_short": "Fulham",
+      "away_short": "Brighton",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+      "home_color": "#ffffff",
+      "away_color": "#0606fa",
+      "venue": "Craven Cottage",
+      "home_score": "0",
+      "away_score": "4",
+      "time_lima": "10:00",
+      "status": "FINISHED",
+      "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
+      "league_slug": "eng.1",
+      "event_id": "401878734",
+      "clock": "90'+5'",
+      "is_featured": false,
+      "featured_tier": null,
+      "match_availability": "not_found",
+      "match_notice": "El partido ya finalizó",
+      "options": []
+    },
+    {
+      "league": "Premier League",
+      "home": "Ipswich Town",
+      "away": "Brentford",
+      "home_short": "Ipswich",
+      "away_short": "Brentford",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+      "home_color": "#0000fa",
+      "away_color": "#f42727",
+      "venue": "Portman Road",
+      "home_score": "0",
+      "away_score": "0",
+      "time_lima": "10:00",
+      "status": "FINISHED",
+      "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
+      "league_slug": "eng.1",
+      "event_id": "401879196",
+      "clock": "90'+8'",
+      "is_featured": false,
+      "featured_tier": null,
+      "match_availability": "not_found",
+      "match_notice": "El partido ya finalizó",
+      "options": []
+    },
+    {
+      "league": "Premier League",
+      "home": "Tottenham Hotspur",
+      "away": "AFC Bournemouth",
+      "home_short": "Spurs",
+      "away_short": "Bournemouth",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "home_color": "#ffffff",
+      "away_color": "#f42727",
+      "venue": "Tottenham Hotspur Stadium",
+      "home_score": "1",
+      "away_score": "0",
+      "time_lima": "10:00",
+      "status": "FINISHED",
+      "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
+      "league_slug": "eng.1",
+      "event_id": "401878731",
+      "clock": "90'+6'",
+      "is_featured": false,
+      "featured_tier": null,
+      "match_availability": "not_found",
+      "match_notice": "El partido ya finalizó",
+      "options": []
+    },
+    {
+      "league": "Premier League",
+      "home": "Hull City",
+      "away": "Liverpool",
+      "home_short": "Hull",
+      "away_short": "Liverpool",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "home_color": "#f28800",
+      "away_color": "#d11317",
+      "venue": "The MKM Stadium",
+      "home_score": "1",
+      "away_score": "1",
+      "time_lima": "12:30",
+      "status": "FINISHED",
+      "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
+      "league_slug": "eng.1",
+      "event_id": "401878733",
+      "clock": "90'+6'",
+      "is_featured": true,
+      "featured_tier": "club",
+      "match_availability": "available",
+      "match_notice": "4 opciones directas encontradas",
+      "options": [
+        {
+          "id": "option-1",
+          "label": "Opción 1 · Disney+",
+          "channel_hint": "Disney+",
+          "mirror_domain": "futbol-libre.com",
+          "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWRpc25leTk=",
+          "latency_ms": 427
+        },
+        {
+          "id": "option-2",
+          "label": "Opción 2 · ESPN",
+          "channel_hint": "ESPN",
+          "mirror_domain": "futbol-libre.com",
+          "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWVzcG4=",
+          "latency_ms": 427
+        },
+        {
+          "id": "option-3",
+          "label": "Opción 3 · Telemundo",
+          "channel_hint": "Telemundo",
+          "mirror_domain": "futbol-libre.com",
+          "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPXRlbGVtdW5kbw==",
+          "latency_ms": 427
+        },
+        {
+          "id": "option-4",
+          "label": "Opción 4 · Universo",
+          "channel_hint": "Universo",
+          "mirror_domain": "futbol-libre.com",
+          "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPXVuaXZlcnNv",
+          "latency_ms": 427
+        }
+      ]
     }
   ],
   "news_pe": [
