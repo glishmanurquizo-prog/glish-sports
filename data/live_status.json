@@ -1,6 +1,6 @@
 {
-  "generated_at_iso": "2026-12-26T03:49:11-05:00",
-  "generated_at_lima": "26/12/2026 03:49:11",
+  "generated_at_iso": "2026-12-26T10:06:27-05:00",
+  "generated_at_lima": "26/12/2026 10:06:27",
   "discovery_status": "ok",
   "discovered_count": 12,
   "fallback_search": {
@@ -8,32 +8,19 @@
     "url": "https://html.duckduckgo.com/html/?q=futbol+libre+en+vivo"
   },
   "best_mirror": {
-    "id": "futbol-libretv.lat",
-    "domain": "futbol-libretv.lat",
-    "name": "futbol-libretv.lat",
-    "url": "https://futbol-libretv.lat/",
+    "id": "pelotatv.live",
+    "domain": "pelotatv.live",
+    "name": "pelotatv.live",
+    "url": "https://pelotatv.live/",
     "origin": "memory",
     "status": "online",
     "status_code": 200,
-    "final_url": "https://futbol-libretv.lat/",
-    "title": "Fútbol Libre TV – Partidos de Hoy en Vivo, ESPN y Fútbol Gratis",
-    "ok_streak": 8,
-    "latency_ms": 263
+    "final_url": "https://pelotatv.live/",
+    "title": "Ver Fútbol en Vivo Hoy Gratis HD y Canales | Pelota TV",
+    "ok_streak": 9,
+    "latency_ms": 176
   },
   "mirrors": [
-    {
-      "id": "futbol-libretv.lat",
-      "domain": "futbol-libretv.lat",
-      "name": "futbol-libretv.lat",
-      "url": "https://futbol-libretv.lat/",
-      "origin": "memory",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://futbol-libretv.lat/",
-      "title": "Fútbol Libre TV – Partidos de Hoy en Vivo, ESPN y Fútbol Gratis",
-      "ok_streak": 8,
-      "latency_ms": 263
-    },
     {
       "id": "pelotatv.live",
       "domain": "pelotatv.live",
@@ -44,21 +31,21 @@
       "status_code": 200,
       "final_url": "https://pelotatv.live/",
       "title": "Ver Fútbol en Vivo Hoy Gratis HD y Canales | Pelota TV",
-      "ok_streak": 8,
-      "latency_ms": 407
+      "ok_streak": 9,
+      "latency_ms": 176
     },
     {
-      "id": "futbol-libre.tv",
-      "domain": "futbol-libre.tv",
-      "name": "futbol-libre.tv",
-      "url": "https://futbol-libre.tv/",
+      "id": "futbol-libretv.lat",
+      "domain": "futbol-libretv.lat",
+      "name": "futbol-libretv.lat",
+      "url": "https://futbol-libretv.lat/",
       "origin": "memory",
       "status": "online",
       "status_code": 200,
-      "final_url": "https://futbol-libre.tv/",
-      "title": "Fútbol Libre TV - Agenda de Fútbol en Vivo y Canales Deportivos HD",
-      "ok_streak": 8,
-      "latency_ms": 674
+      "final_url": "https://futbol-libretv.lat/",
+      "title": "Fútbol Libre TV – Partidos de Hoy en Vivo, ESPN y Fútbol Gratis",
+      "ok_streak": 9,
+      "latency_ms": 392
     },
     {
       "id": "futbol-libre.com",
@@ -70,47 +57,8 @@
       "status_code": 200,
       "final_url": "https://futbol-libre.com/",
       "title": "Fútbol Libre TV - Canales deportivos y partidos de fútbol",
-      "ok_streak": 8,
-      "latency_ms": 726
-    },
-    {
-      "id": "pelotalibre.cx",
-      "domain": "pelotalibre.cx",
-      "name": "pelotalibre.cx",
-      "url": "https://pelotalibre.cx/",
-      "origin": "memory",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://pelotalibre.cx/",
-      "title": "Pelota Libre TV | Partidos en Vivo y Canales Deportivos HD",
-      "ok_streak": 8,
-      "latency_ms": 1842
-    },
-    {
-      "id": "pelotacriolla.com",
-      "domain": "pelotacriolla.com",
-      "name": "pelotacriolla.com",
-      "url": "https://pelotacriolla.com/",
-      "origin": "memory",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://pelotasenjuego.es/",
-      "title": "Pelota Libre TV · Ver Fútbol en Vivo Gratis Hoy en HD",
-      "ok_streak": 5,
-      "latency_ms": 1271
-    },
-    {
-      "id": "pelotalibre.soccer",
-      "domain": "pelotalibre.soccer",
-      "name": "pelotalibre.soccer",
-      "url": "https://pelotalibre.soccer/",
-      "origin": "memory",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://pelotalibre.soccer/",
-      "title": "Pelota Libre hoy: partidos en vivo y dónde verlos legal",
-      "ok_streak": 5,
-      "latency_ms": 1296
+      "ok_streak": 9,
+      "latency_ms": 432
     },
     {
       "id": "pelotalibres.cam",
@@ -122,8 +70,34 @@
       "status_code": 200,
       "final_url": "https://pelotalibres.cam/",
       "title": "Pelota Libre: Canales deportivos y partidos de fútbol en vivo",
-      "ok_streak": 5,
-      "latency_ms": 1566
+      "ok_streak": 6,
+      "latency_ms": 545
+    },
+    {
+      "id": "pelotacriolla.com",
+      "domain": "pelotacriolla.com",
+      "name": "pelotacriolla.com",
+      "url": "https://pelotacriolla.com/",
+      "origin": "memory",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://pelotasenjuego.es/",
+      "title": "Pelota Libre TV · Ver Fútbol en Vivo Gratis Hoy en HD",
+      "ok_streak": 6,
+      "latency_ms": 834
+    },
+    {
+      "id": "pelotalibre.soccer",
+      "domain": "pelotalibre.soccer",
+      "name": "pelotalibre.soccer",
+      "url": "https://pelotalibre.soccer/",
+      "origin": "memory",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://pelotalibre.soccer/",
+      "title": "Pelota Libre hoy: partidos en vivo y dónde verlos legal",
+      "ok_streak": 6,
+      "latency_ms": 871
     },
     {
       "id": "pelotalibre.si",
@@ -136,7 +110,7 @@
       "final_url": "https://pelotalibre.si/",
       "title": "Pelota Libre – Fútbol en Vivo y Partidos de Hoy",
       "ok_streak": 1,
-      "latency_ms": 729
+      "latency_ms": 204
     },
     {
       "id": "pelotalibrez.com",
@@ -149,20 +123,7 @@
       "final_url": "https://pelotalibrez.com/",
       "title": "Pelota Libre | Sigue Partidos de Fútbol, Ligas y Eventos Deportivos",
       "ok_streak": 1,
-      "latency_ms": 794
-    },
-    {
-      "id": "futbol-libretv.tech",
-      "domain": "futbol-libretv.tech",
-      "name": "futbol-libretv.tech",
-      "url": "https://futbol-libretv.tech/",
-      "origin": "discovered",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://futbol-libretv.tech/",
-      "title": "Fútbol Libre TV en Vivo: Partidos de Hoy en Vivo Gratis y Canales",
-      "ok_streak": 1,
-      "latency_ms": 961
+      "latency_ms": 550
     },
     {
       "id": "futbollibre.net.ar",
@@ -175,7 +136,20 @@
       "final_url": "https://futbollibre.net.ar/",
       "title": "Fútbol Libre Hoy: Agenda, Horarios y Canales en Vivo",
       "ok_streak": 1,
-      "latency_ms": 1521
+      "latency_ms": 561
+    },
+    {
+      "id": "futbol-libretv.tech",
+      "domain": "futbol-libretv.tech",
+      "name": "futbol-libretv.tech",
+      "url": "https://futbol-libretv.tech/",
+      "origin": "discovered",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://futbol-libretv.tech/",
+      "title": "Fútbol Libre TV en Vivo: Partidos de Hoy en Vivo Gratis y Canales",
+      "ok_streak": 1,
+      "latency_ms": 640
     },
     {
       "id": "envivo-futbollibre.lat",
@@ -188,31 +162,36 @@
       "final_url": "https://envivo-futbollibre.lat/",
       "title": "Futbol Libre hoy: horarios y canales oficiales",
       "ok_streak": 1,
-      "latency_ms": 1546
+      "latency_ms": 1445
+    },
+    {
+      "id": "futbol-libre.tv",
+      "domain": "futbol-libre.tv",
+      "name": "futbol-libre.tv",
+      "url": "https://futbol-libre.tv/",
+      "origin": "memory",
+      "status": "offline",
+      "status_code": null,
+      "final_url": "https://futbol-libre.tv/",
+      "title": "",
+      "ok_streak": 0,
+      "latency_ms": 6036
+    },
+    {
+      "id": "pelotalibre.cx",
+      "domain": "pelotalibre.cx",
+      "name": "pelotalibre.cx",
+      "url": "https://pelotalibre.cx/",
+      "origin": "memory",
+      "status": "offline",
+      "status_code": null,
+      "final_url": "https://pelotalibre.cx/",
+      "title": "",
+      "ok_streak": 0,
+      "latency_ms": 7135
     }
   ],
   "matches": [
-    {
-      "league": "Premier League",
-      "home": "Aston Villa",
-      "away": "Leeds United",
-      "home_short": "Aston Villa",
-      "away_short": "Leeds",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
-      "home_color": "#660e36",
-      "away_color": "#ffffff",
-      "venue": "Villa Park",
-      "home_score": null,
-      "away_score": null,
-      "time_lima": "07:30",
-      "status": "UPCOMING",
-      "is_featured": false,
-      "featured_tier": null,
-      "match_availability": "pending_kickoff",
-      "match_notice": "Aún no aparece en la agenda de las señales · suele habilitarse 15–30 min antes del inicio",
-      "options": []
-    },
     {
       "league": "Premier League",
       "home": "Everton",
@@ -224,14 +203,14 @@
       "home_color": "#0606fa",
       "away_color": "#EB172B",
       "venue": "Hill Dickinson Stadium",
-      "home_score": null,
-      "away_score": null,
+      "home_score": "0",
+      "away_score": "0",
       "time_lima": "10:00",
-      "status": "UPCOMING",
+      "status": "LIVE",
       "is_featured": false,
       "featured_tier": null,
-      "match_availability": "pending_kickoff",
-      "match_notice": "Aún no aparece en la agenda de las señales · suele habilitarse 15–30 min antes del inicio",
+      "match_availability": "not_found",
+      "match_notice": "No encontrado en las señales activas actuales",
       "options": []
     },
     {
@@ -245,14 +224,14 @@
       "home_color": "#ffffff",
       "away_color": "#0606fa",
       "venue": "Craven Cottage",
-      "home_score": null,
-      "away_score": null,
+      "home_score": "0",
+      "away_score": "0",
       "time_lima": "10:00",
-      "status": "UPCOMING",
+      "status": "LIVE",
       "is_featured": false,
       "featured_tier": null,
-      "match_availability": "pending_kickoff",
-      "match_notice": "Aún no aparece en la agenda de las señales · suele habilitarse 15–30 min antes del inicio",
+      "match_availability": "not_found",
+      "match_notice": "No encontrado en las señales activas actuales",
       "options": []
     },
     {
@@ -266,14 +245,14 @@
       "home_color": "#0000fa",
       "away_color": "#f42727",
       "venue": "Portman Road",
-      "home_score": null,
-      "away_score": null,
+      "home_score": "0",
+      "away_score": "0",
       "time_lima": "10:00",
-      "status": "UPCOMING",
+      "status": "LIVE",
       "is_featured": false,
       "featured_tier": null,
-      "match_availability": "pending_kickoff",
-      "match_notice": "Aún no aparece en la agenda de las señales · suele habilitarse 15–30 min antes del inicio",
+      "match_availability": "not_found",
+      "match_notice": "No encontrado en las señales activas actuales",
       "options": []
     },
     {
@@ -287,14 +266,14 @@
       "home_color": "#ffffff",
       "away_color": "#f42727",
       "venue": "Tottenham Hotspur Stadium",
-      "home_score": null,
-      "away_score": null,
+      "home_score": "0",
+      "away_score": "0",
       "time_lima": "10:00",
-      "status": "UPCOMING",
+      "status": "LIVE",
       "is_featured": false,
       "featured_tier": null,
-      "match_availability": "pending_kickoff",
-      "match_notice": "Aún no aparece en la agenda de las señales · suele habilitarse 15–30 min antes del inicio",
+      "match_availability": "not_found",
+      "match_notice": "No encontrado en las señales activas actuales",
       "options": []
     },
     {
@@ -337,6 +316,27 @@
       "featured_tier": "club",
       "match_availability": "pending_kickoff",
       "match_notice": "Aún no aparece en la agenda de las señales · suele habilitarse 15–30 min antes del inicio",
+      "options": []
+    },
+    {
+      "league": "Premier League",
+      "home": "Aston Villa",
+      "away": "Leeds United",
+      "home_short": "Aston Villa",
+      "away_short": "Leeds",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+      "home_color": "#660e36",
+      "away_color": "#ffffff",
+      "venue": "Villa Park",
+      "home_score": "2",
+      "away_score": "0",
+      "time_lima": "07:30",
+      "status": "FINISHED",
+      "is_featured": false,
+      "featured_tier": null,
+      "match_availability": "not_found",
+      "match_notice": "El partido ya finalizó",
       "options": []
     }
   ],
