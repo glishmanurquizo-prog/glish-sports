@@ -294,6 +294,15 @@
            null;
   }
 
+  function openSignal(url, title, options, label) {
+    const native = window.GlishNative;
+    if (native && typeof native.sniffAndPlay === "function") {
+      native.sniffAndPlay(url, title, JSON.stringify(options));
+      return;
+    }
+    openExternalUrl(url, label || title);
+  }
+
   function openExternalUrl(url, label) {
     if (!url) {
       showToast("Enlace no disponible");
@@ -308,6 +317,23 @@
   /* ========================================================================
      4. Data Fetch (No-Cache + file:// Fallback)
      ======================================================================== */
+  function demoMatches() {
+    function options(count) {
+      return Array.from({ length: count }, (_, i) => ({
+        id: `option-${i + 1}`, label: `Opción ${i + 1} · Demo`,
+        url: `https://example.com/demo/${i + 1}`, mirror_domain: "example.com", latency_ms: 80 + i * 30
+      }));
+    }
+    return [
+      { home: "Real Madrid", away: "Barcelona", league: "LaLiga", status: "LIVE", venue: "Santiago Bernabéu",
+        home_score: 2, away_score: 1, home_color: "#4664AB", away_color: "#A50044",
+        is_featured: true, featured_tier: "marquee", options: options(3) },
+      { home: "Manchester City", away: "Arsenal", league: "Premier League", status: "UPCOMING",
+        time_lima: "15:00", home_color: "#6CABDD", away_color: "#EF0107",
+        is_featured: true, featured_tier: "marquee", options: options(2) }
+    ];
+  }
+
   async function loadLiveStatus(isManualReload) {
     if (state.isLoading) return;
     state.isLoading = true;
@@ -317,6 +343,9 @@
       const res = await fetch(`data/live_status.json?t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       state.data = await res.json();
+      if (new URLSearchParams(window.location.search).get("demo") === "1") {
+        state.data.matches = demoMatches().concat(state.data.matches || []);
+      }
       errorBannerEl.classList.add("is-hidden");
       state.activeHeroKey = "";
       renderAll();
@@ -458,7 +487,7 @@
       } else if (bestMirror) {
         heroPrimaryBtn.classList.remove("is-rescue");
         heroPrimaryLabel.textContent = "Ver en Señal #1";
-        heroPrimaryBtn.dataset.action = "open-url";
+        heroPrimaryBtn.dataset.action = "mirror";
         heroPrimaryBtn.dataset.url = bestMirror.final_url || bestMirror.url || "";
         heroPrimaryBtn.dataset.label = bestMirror.domain || bestMirror.name || "Señal #1";
       } else {
@@ -512,7 +541,7 @@
       card.type = "button";
       card.className = "tv-card empty-poster";
       card.dataset.row = "2";
-      card.dataset.action = "open-url";
+      card.dataset.action = bestMirror ? "mirror" : "open-url";
       card.dataset.url = bestMirror ? (bestMirror.final_url || bestMirror.url) : fallback.url;
       card.dataset.label = bestMirror ? bestMirror.domain : "Búsqueda rápida";
 
@@ -568,6 +597,9 @@
       badge.className = `poster-badge ${live ? "is-live" : finished ? "is-finished" : "is-upcoming"}`;
       badge.textContent = live ? "● EN VIVO" : finished ? "FINAL" : (match.time_lima || "--:--");
       top.appendChild(league);
+      if (match.is_featured === true) {
+        top.appendChild(document.getElementById("featured-star").content.cloneNode(true));
+      }
       top.appendChild(badge);
 
       const crests = document.createElement("div");
@@ -625,7 +657,7 @@
       card.type = "button";
       card.className = `tv-card signal-tile${isOnline ? "" : " is-offline"}`;
       card.dataset.row = "3";
-      card.dataset.action = "open-url";
+      card.dataset.action = "mirror";
       card.dataset.url = mirror.final_url || mirror.url || "";
       card.dataset.label = mirror.domain || mirror.name || `Señal #${idx + 1}`;
 
@@ -711,6 +743,7 @@
       card.className = "tv-card news-tile";
       card.style.background = theme.bg;
       card.dataset.row = "4";
+      if (theme.channel) card.dataset.channel = theme.channel;
       card.dataset.action = "open-url";
       card.dataset.url = theme.channel ? `tv.html#${theme.channel}` : item.url || "";
       card.dataset.label = item.label || "Noticias Perú";
@@ -977,7 +1010,7 @@
     document.getElementById("match-notice").textContent = options.length ? "" :
       "ⓘ  " + (match.match_notice || "No hay opciones directas confirmadas para este partido.");
     actions.textContent = "";
-    function addButton(label, url, detail) {
+    function addButton(label, url, detail, signals) {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = label;
@@ -986,15 +1019,20 @@
         meta.textContent = detail;
         button.appendChild(meta);
       }
-      button.onclick = url ? () => openExternalUrl(url, label) : closeMatch;
+      if (signals === options && !actions.childElementCount) button.classList.add("has-sheen");
+      if (signals && url) {
+        button.onclick = () => openSignal(url, title.textContent, signals, label);
+      } else {
+        button.onclick = url ? () => openExternalUrl(url, label) : closeMatch;
+      }
       actions.appendChild(button);
     }
     options.forEach(option => addButton(option.label, option.url,
-      option.mirror_domain + " · " + option.latency_ms + " ms"));
+      option.mirror_domain + " · " + option.latency_ms + " ms", options));
     addButton("Volver");
     if (!options.length) {
       const best = state.data.best_mirror;
-      if (best) addButton("Abrir portada de Señal #1", best.final_url || best.url);
+      if (best) addButton("Abrir portada de Señal #1", best.final_url || best.url, null, state.data.mirrors || [best]);
       addButton("Búsqueda rápida en 1 clic", getFallbackSearch().url);
     }
     modal.classList.remove("is-hidden");
@@ -1045,7 +1083,18 @@
       return;
     }
 
-    if (el.dataset.action === "open-url" && el.dataset.url) {
+    const native = window.GlishNative;
+    if (el.dataset.channel && native && typeof native.playDirect === "function") {
+      const channels = state.data.tv_channels || [];
+      const channel = channels.find(item => item.id === el.dataset.channel);
+      if (channel && channel.stream_url) {
+        native.playDirect(channel.stream_url, channel.name, JSON.stringify(channels));
+        return;
+      }
+    }
+    if (el.dataset.action === "mirror" && el.dataset.url) {
+      openSignal(el.dataset.url, el.dataset.label, state.data.mirrors || []);
+    } else if (el.dataset.action === "open-url" && el.dataset.url) {
       openExternalUrl(el.dataset.url, el.dataset.label);
     }
   }

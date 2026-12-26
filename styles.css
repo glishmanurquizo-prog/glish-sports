@@ -450,6 +450,28 @@ button:focus {
     opacity var(--dur-focus) var(--m3-standard);
 }
 
+.hero-btn-primary, .has-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-btn-primary::after, .has-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 34%, rgba(145, 180, 220, .18) 43%,
+    rgba(255, 255, 255, .6) 50%, transparent 66%);
+  opacity: 0;
+  animation: cta-sheen 6s ease-in-out infinite;
+}
+
+@keyframes cta-sheen {
+  0%, 80% { transform: translate3d(-100%, 0, 0); opacity: 0; }
+  90% { opacity: .65; }
+  100% { transform: translate3d(100%, 0, 0); opacity: 0; }
+}
+
 .hero-btn-primary {
   background-color: #F8F9FA;
   color: #0B0D12;
@@ -733,6 +755,17 @@ button:focus {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.featured-star {
+  flex: none;
+  margin-left: auto;
+  animation: star-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes star-pulse {
+  0%, 100% { opacity: .55; transform: scale(.94); }
+  50% { opacity: 1; transform: scale(1.08); }
 }
 
 .poster-badge {
@@ -1128,6 +1161,10 @@ button:focus {
    Reduced Motion Respect
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
+  .featured-star, .hero-btn-primary::after, .has-sheen::after {
+    animation: none;
+  }
+
   .hero-bg-layer,
   .hero-copy,
   .hero-duel,

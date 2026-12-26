@@ -266,6 +266,15 @@ def normalize_team(name):
     return ALIASES.get(key, key)
 
 
+def prepare_matches(matches, featured_clubs):
+    clubs = {normalize_team(name) for name in featured_clubs}
+    for match in matches:
+        count = sum(normalize_team(match[side]) in clubs for side in ("home", "away"))
+        match["is_featured"] = count > 0
+        match["featured_tier"] = (None, "club", "marquee")[count]
+    matches.sort(key=lambda m: (ORDER[m["status"]], m["time_lima"], not m["is_featured"]))
+
+
 def same_team(left, right):
     a, b = normalize_team(left), normalize_team(right)
     return bool(a and sorted(a.split()) == sorted(b.split()) and SequenceMatcher(None, a, b).ratio() >= .94)
@@ -408,7 +417,7 @@ def main():
 
     mirrors.sort(key=lambda m: (m["status"] != "online", m["origin"] != "manual",
                                 -m["ok_streak"], m["latency_ms"]))
-    matches.sort(key=lambda m: (ORDER[m["status"]], m["time_lima"]))
+    prepare_matches(matches, config.get("featured_clubs", []))
     online = [m for m in mirrors if m["status"] == "online"]
     top = online[:4]
     with ThreadPoolExecutor(max_workers=4) as pool:

@@ -23,6 +23,33 @@ class MatchTest(unittest.TestCase):
         hub.add_options(match, [(self.mirror, parser.events)], self.now)
         return match
 
+    def test_featured_clubs(self):
+        config = json.loads((hub.ROOT / "sources.json").read_text(encoding="utf-8"))
+        for home, away, tier in [
+            ("FC Barcelona", "Valencia", "club"),
+            ("Sevilla", "Real Madrid CF", "club"),
+            ("Man City", "Everton", "club"),
+            ("Universitario de Deportes", "Melgar", "club"),
+            ("Peru", "España", "marquee"),
+            ("Barcelona", "Real Madrid", "marquee"),
+            ("Valencia", "Sevilla", None),
+        ]:
+            with self.subTest(home=home, away=away):
+                match = dict(home=home, away=away, status="LIVE", time_lima="15:00")
+                hub.prepare_matches([match], config["featured_clubs"])
+                self.assertIs(match["is_featured"], tier is not None)
+                self.assertEqual(match["featured_tier"], tier)
+
+    def test_featured_order(self):
+        matches = [
+            dict(home="Valencia", away="Sevilla", status="UPCOMING", time_lima="15:00"),
+            dict(home="Barcelona", away="Getafe", status="UPCOMING", time_lima="15:00"),
+            dict(home="Betis", away="Celta", status="UPCOMING", time_lima="14:00"),
+            dict(home="Oviedo", away="Elche", status="LIVE", time_lima="16:00"),
+        ]
+        hub.prepare_matches(matches, ["Barcelona"])
+        self.assertEqual([m["home"] for m in matches], ["Oviedo", "Betis", "Barcelona", "Valencia"])
+
     def test_options(self):
         match = self.result("""
             <li><a href="#">15:00 FC Man Utd vs. PSG</a><ul>

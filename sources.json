@@ -1,4 +1,11 @@
 {
+  "featured_clubs": [
+    "Real Madrid", "Barcelona", "Manchester City", "Liverpool", "Arsenal",
+    "Manchester United", "Chelsea", "Bayern Munich", "PSG", "Inter",
+    "AC Milan", "Juventus", "Atlético de Madrid", "Boca Juniors", "River Plate",
+    "Flamengo", "Palmeiras", "Universitario", "Alianza Lima", "Sporting Cristal",
+    "Perú", "Argentina", "Brasil", "España", "Francia", "Inglaterra"
+  ],
   "discovery": {
     "enabled": true,
     "queries": [
