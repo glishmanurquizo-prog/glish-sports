@@ -287,6 +287,7 @@
       "id": "rpptv",
       "name": "RPP TV",
       "quality": "1080p",
+      "color": "#38bdf8",
       "player_url": "tv.html?ch=rpptv",
       "stream_url": "https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/rpptv/rpptv.smil/playlist.m3u8"
     },
@@ -294,6 +295,7 @@
       "id": "latina",
       "name": "Latina TV",
       "quality": "1080p",
+      "color": "#818cf8",
       "player_url": "tv.html?ch=latina",
       "stream_url": "https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/latina/latina.smil/playlist.m3u8"
     },
@@ -301,8 +303,137 @@
       "id": "latinanoticias",
       "name": "Latina Noticias",
       "quality": "1080p",
+      "color": "#cbd5e1",
       "player_url": "tv.html?ch=latinanoticias",
       "stream_url": "https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/latinanoticias/latinanoticias.smil/playlist.m3u8"
+    },
+    {
+      "id": "latinanoticias24",
+      "name": "Latina Noticias 24/7",
+      "quality": "1080p",
+      "color": "#a855f7",
+      "stream_url": "https://dai.google.com/linear/hls/event/oYQGDqEGTmGdHE_fz9oLlg/master.m3u8",
+      "player_url": "https://dai.google.com/linear/hls/event/oYQGDqEGTmGdHE_fz9oLlg/master.m3u8"
+    },
+    {
+      "id": "americatv",
+      "name": "América TV",
+      "quality": "1080p",
+      "color": "#f97316",
+      "stream_url": "http://38.250.174.39:8199/play/a017/index.m3u8",
+      "player_url": "http://38.250.174.39:8199/play/a017/index.m3u8"
+    },
+    {
+      "id": "atv",
+      "name": "ATV",
+      "quality": "1080p",
+      "color": "#10b981",
+      "stream_url": "http://38.250.174.39:8199/play/a03x/index.m3u8",
+      "player_url": "http://38.250.174.39:8199/play/a03x/index.m3u8"
+    },
+    {
+      "id": "panamericana",
+      "name": "Panamericana TV",
+      "quality": "1080p",
+      "color": "#f59e0b",
+      "stream_url": "http://38.250.174.39:8199/play/a03w/index.m3u8",
+      "player_url": "http://38.250.174.39:8199/play/a03w/index.m3u8"
+    },
+    {
+      "id": "tvperu",
+      "name": "TV Perú",
+      "quality": "1080p",
+      "color": "#ef4444",
+      "stream_url": "http://38.250.174.39:8199/play/a03n/index.m3u8",
+      "player_url": "http://38.250.174.39:8199/play/a03n/index.m3u8"
+    },
+    {
+      "id": "tvperunoticias",
+      "name": "TV Perú Noticias",
+      "quality": "1080p",
+      "color": "#dc2626",
+      "stream_url": "http://190.93.224.42/TV-PERU-NOTICIAS/index.m3u8",
+      "player_url": "http://190.93.224.42/TV-PERU-NOTICIAS/index.m3u8"
+    },
+    {
+      "id": "willax",
+      "name": "Willax TV",
+      "quality": "1080p",
+      "color": "#facc15",
+      "stream_url": "http://38.250.174.39:8199/play/a03q/index.m3u8",
+      "player_url": "http://38.250.174.39:8199/play/a03q/index.m3u8"
+    },
+    {
+      "id": "exitosa",
+      "name": "Exitosa TV",
+      "quality": "1080p",
+      "color": "#e11d48",
+      "stream_url": "http://38.250.174.39:8199/play/a03p/index.m3u8",
+      "player_url": "http://38.250.174.39:8199/play/a03p/index.m3u8"
+    },
+    {
+      "id": "canaln",
+      "name": "Canal N",
+      "quality": "1080p",
+      "color": "#3b82f6",
+      "stream_url": "http://38.250.174.39:8199/play/a03o/index.m3u8",
+      "player_url": "http://38.250.174.39:8199/play/a03o/index.m3u8"
+    },
+    {
+      "id": "atvplus",
+      "name": "ATV+",
+      "quality": "1080p",
+      "color": "#14b8a6",
+      "stream_url": "http://190.93.224.42/ATV-PLUS/index.m3u8",
+      "player_url": "http://190.93.224.42/ATV-PLUS/index.m3u8"
+    },
+    {
+      "id": "globaltv",
+      "name": "Global TV",
+      "quality": "1080p",
+      "color": "#0ea5e9",
+      "stream_url": "http://38.250.174.39:8199/play/a03z/index.m3u8",
+      "player_url": "http://38.250.174.39:8199/play/a03z/index.m3u8"
+    },
+    {
+      "id": "latele",
+      "name": "La Tele",
+      "quality": "1080p",
+      "color": "#ec4899",
+      "stream_url": "http://190.93.224.42/LA-TELE/index.m3u8",
+      "player_url": "http://190.93.224.42/LA-TELE/index.m3u8"
+    },
+    {
+      "id": "latinaclasicos",
+      "name": "Latina Clásicos",
+      "quality": "1080p",
+      "color": "#6366f1",
+      "stream_url": "https://redirector.rudo.video/hls-video/plus226/latina2/latina2.smil/playlist.m3u8",
+      "player_url": "https://redirector.rudo.video/hls-video/plus226/latina2/latina2.smil/playlist.m3u8"
+    },
+    {
+      "id": "westperu",
+      "name": "WEST Perú",
+      "quality": "1080p",
+      "color": "#94a3b8",
+      "stream_url": "https://cablered.iptvperu.tv:1936/cablered/west/playlist.m3u8",
+      "player_url": "https://cablered.iptvperu.tv:1936/cablered/west/playlist.m3u8"
+    },
+    {
+      "id": "ondadigital",
+      "name": "Radio Onda Digital",
+      "quality": "1080p",
+      "color": "#22c55e",
+      "stream_url": "https://live.ondadigitaltv.com/RADIOODTV/index.m3u8",
+      "player_url": "https://live.ondadigitaltv.com/RADIOODTV/index.m3u8"
+    },
+    {
+      "id": "cosmostv",
+      "name": "Cosmos TV",
+      "quality": "720p",
+      "color": "#38bdf8",
+      "stream_url": "https://videoserver.tmcreativos.com:19360/tvcosmos/tvcosmos.m3u8",
+      "player_url": "https://videoserver.tmcreativos.com:19360/tvcosmos/tvcosmos.m3u8"
     }
   ]
 }

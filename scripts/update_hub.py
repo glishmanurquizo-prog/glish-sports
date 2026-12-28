@@ -8,9 +8,11 @@ import unicodedata
 from difflib import SequenceMatcher
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+from http.client import HTTPException
 from html import unescape
 from html.parser import HTMLParser
 from ipaddress import ip_address
+from itertools import zip_longest
 from pathlib import Path
 from time import perf_counter, sleep
 from urllib.error import HTTPError
@@ -114,8 +116,12 @@ def discover(settings):
 
 def candidates(config, memory, found):
     merged = {}
+    families = config.get("families", {})
+    seeds = [{"url": f"https://{domain}/", "family": family}
+             for family, group in families.items() for domain in group["domains"]]
     for origin, entries in (
         ("discovered", [{"url": f"https://{host}/"} for host in found]),
+        ("seed", seeds),
         ("memory", memory),
         ("manual", config["manual_mirrors"]),
     ):
@@ -126,7 +132,13 @@ def candidates(config, memory, found):
                 continue
             host = domain_of(item["url"], config["discovery"]["blacklist_domains"])
             if host:
+                key = re.sub("[^a-z0-9]", "", host)
+                family = item.get("family") or merged.get(host, {}).get("family") or next(
+                    (name for name, group in families.items() if any(a in key for a in group["aliases"])), None)
+                if origin == "discovered" and families and not family:
+                    continue
                 merged[host] = {
+                    "family": family or "otros_deportes",
                     "id": host, "domain": host, "name": item.get("name") or host,
                     "url": f"https://{host}/", "origin": origin,
                 }
@@ -182,18 +194,40 @@ def check_mirror(mirror, settings, previous):
 def update_memory(memory, online, timestamp):
     entries = [
         {"url": m["url"], "domain": m["domain"], "title": m["title"],
-         "last_ok_iso": timestamp, "ok_streak": m["ok_streak"]}
+         "family": m.get("family"), "last_ok_iso": timestamp, "ok_streak": m["ok_streak"]}
         for m in online
     ]
     current = {m["domain"] for m in online}
     # Conservar la última verificación buena tras un fallo transitorio.
     entries.extend({**m, "ok_streak": 0} for m in memory if m["domain"] not in current)
-    return entries[:8]
+    return entries[:72]
 
 
 def _team_color(team):
     raw = (team.get("color") or team.get("alternateColor") or "").strip().lstrip("#")
     return f"#{raw}" if re.fullmatch(r"[0-9a-fA-F]{6}", raw) else None
+
+
+def match_events(competition, teams):
+    sides = {str(t["team"]["id"]): side for side, t in teams.items() if t["team"].get("id")}
+    events = []
+    for detail in competition.get("details") or []:
+        if not isinstance(detail, dict) or detail.get("shootout"):
+            continue
+        kind = (detail.get("type") or {}).get("text", "").lower()
+        if detail.get("redCard") or "red card" in kind:
+            event_type = "red_card"
+        elif detail.get("scoringPlay") or kind in ("goal", "own goal", "penalty goal"):
+            event_type = "goal"
+        else:
+            continue
+        side = sides.get(str((detail.get("team") or {}).get("id")))
+        athlete = (detail.get("athletesInvolved") or [{}])[0] or {}
+        player = athlete.get("displayName") or athlete.get("fullName") or athlete.get("shortName")
+        minute = (detail.get("clock") or {}).get("displayValue")
+        if side and player and minute:
+            events.append(dict(minute=minute, player=player, team=side, type=event_type))
+    return events
 
 
 def parse_match(event, league, day):
@@ -202,11 +236,21 @@ def parse_match(event, league, day):
         return None
     competition = event["competitions"][0]
     teams = {team["homeAway"]: team for team in competition["competitors"]}
-    state = STATES[event["status"]["type"]["state"]]
+    status = event["status"]
+    phase = status["type"]
+    state = STATES[phase["state"]]
+    clock = status.get("displayClock") if state == "LIVE" else None
+    if phase.get("name") == "STATUS_HALFTIME" or phase.get("shortDetail") == "HT":
+        clock = "HT"
+    elif state == "FINISHED":
+        clock = phase.get("shortDetail") or "FT"
     home, away = teams["home"], teams["away"]
     ht, at = home["team"], away["team"]
     return {
         "league": league,
+        "clock": clock,
+        "status_detail": phase.get("detail") or phase.get("description"),
+        "events": match_events(competition, teams),
         "home": ht["displayName"],
         "away": at["displayName"],
         "home_short": ht.get("shortDisplayName") or ht["displayName"],
@@ -245,7 +289,7 @@ def league_matches(league, day):
                 match = parse_match(event, league["name"], day)
                 if match and event["id"] not in seen:
                     match.update(league_logo=logos[0].get("href"), league_slug=slug,
-                                 event_id=str(event["id"]), clock=event["status"].get("displayClock"))
+                                 event_id=str(event["id"]))
                     seen.add(event["id"])
                     matches.append(match)
             except (KeyError, ValueError, IndexError, TypeError, AttributeError) as exc:
@@ -255,6 +299,12 @@ def league_matches(league, day):
 
 
 ALIASES = {
+    "man united": "manchester united", "inter milan": "inter", "internazionale": "inter",
+    "milan": "ac milan", "atletico madrid": "atletico de madrid", "atletico": "atletico de madrid",
+    "bayern": "bayern munich", "bayern munchen": "bayern munich", "borussia dortmund": "dortmund",
+    "boca": "boca juniors", "river": "river plate", "brazil": "brasil", "spain": "espana",
+    "france": "francia", "england": "inglaterra", "germany": "alemania", "italy": "italia",
+    "netherlands": "paises bajos",
     "man utd": "manchester united", "man city": "manchester city",
     "spurs": "tottenham", "tottenham hotspur": "tottenham",
     "wolves": "wolverhampton", "wolverhampton wanderers": "wolverhampton",
@@ -275,7 +325,8 @@ def normalize_team(name):
 def prepare_matches(matches, featured_clubs):
     clubs = {normalize_team(name) for name in featured_clubs}
     for match in matches:
-        count = sum(normalize_team(match[side]) in clubs for side in ("home", "away"))
+        count = sum(any(normalize_team(match.get(key) or "") in clubs for key in (side, side + "_short"))
+                    for side in ("home", "away"))
         match["is_featured"] = count > 0
         match["featured_tier"] = (None, "club", "marquee")[count]
     matches.sort(key=lambda m: (ORDER[m["status"]], m["time_lima"], not m["is_featured"]))
@@ -352,11 +403,13 @@ class Agenda(HTMLParser):
         if links and len(DUEL.findall(title)) == 1:
             title = re.sub(r"^[^:]+:\s+", "", title)
             title = re.sub(r"^\d{1,2}:\d\d\s*", "", title)
+            title = re.sub(r"\s+\d{1,2}:\d\d$", "", title)
             teams = DUEL.split(title)
             if len(teams) == 2:
                 for url, label in links:
                     hint = CHANNEL.search(label)
-                    self.events.append((*teams, url, hint.group().strip().upper() if hint else "Señal directa"))
+                    name = hint.group().strip().upper() if hint else "Señal directa"
+                    self.events.append((*teams, url, " ".join([name, *QUALITY.findall(label)])))
             return
         if row and (tag != "li" or DUEL.search(title) or not links):
             return
@@ -387,14 +440,16 @@ def structured_events(value, base):
     channels = (value.get("embeds") or value.get("channels") or value.get("canales")
                 or value.get("links") or value.get("options") or [value])
     if isinstance(channels, dict):
-        channels = channels.get("data", [])
+        channels = channels.get("data") or [channels]
+    if isinstance(channels, str):
+        channels = [channels]
     for item in channels or []:
         if isinstance(item, str):
             item = {"url": item}
         if not isinstance(item, dict):
             continue
         item = item.get("attributes") or item
-        href = item.get("embed_iframe") or item.get("url") or item.get("href") or item.get("link")
+        href = item.get("embed_iframe") or item.get("iframe") or item.get("src") or item.get("url") or item.get("href") or item.get("link")
         url = direct_url(base, href) if isinstance(href, str) else None
         if url and not urlsplit(url).path.endswith((".json", ".js")):
             name = item.get("embed_name") or item.get("channel") or item.get("canal") or item.get("label")
@@ -405,8 +460,13 @@ def parse_agenda(body, base):
     parser = Agenda(base)
     body = body.replace("\\/", "/")
     if body.lstrip().startswith(("[", "{")):
-        parser.events.extend(structured_events(json.loads(body), base))
-        return parser
+        try:
+            value, _ = json.JSONDecoder().raw_decode(body.lstrip())
+        except ValueError:
+            pass
+        else:
+            parser.events.extend(structured_events(value, base))
+            return parser
     parser.feed(body)
     parser.close()
     for match in re.finditer(r"""["']?agendaUrl["']?\s*[:=]\s*["']([^"'<>]+)["']|["']([^"'\s<>]{1,400})["']""", body, re.I):
@@ -419,7 +479,7 @@ def parse_agenda(body, base):
             parser.events.extend(structured_events(json.loads(block), base))
         except ValueError:
             continue
-    for match in re.finditer(r"\b(?:agenda|events|eventos|partidos|matches)\s*[:=]\s*(?=\[)", body, re.I):
+    for match in re.finditer(r"\b(?:agenda|events|eventos|partidos|matches)\s*[:=]\s*(?=[\[{])", body, re.I):
         raw = body[match.end():]
         try:
             value, _ = json.JSONDecoder().raw_decode(raw)
@@ -440,6 +500,7 @@ def scan_agenda(mirror, settings):
     opener = build_opener(redirects)
     pending = [base]
     visited = {base}
+    probes = ["/agenda", "/eventos", "/events.json", "/agenda.json"]
     events = []
     deadline = perf_counter() + 18
     while pending:
@@ -459,19 +520,26 @@ def scan_agenda(mirror, settings):
                 if title and len(DUEL.findall(title[1])) == 1 and len(DUEL.findall(body)) == 1:
                     teams = DUEL.split(title[1].split(":")[-1].strip())
                     events.extend((*teams, link, label) for link, label in parsed.channels)
-            for src in parsed.sources:
-                if len(visited) >= 9:
+            sources = parsed.sources
+            if url == base:
+                sources = sources[:5] + probes + sources[5:]
+            for src in sources:
+                if len(visited) >= 14:
                     break
                 target = urljoin(page, src).split("#")[0]
                 if target not in visited and domain_of(target, settings["blacklist_domains"]):
                     visited.add(target)
                     pending.append(target)
+        except HTTPError as exc:
+            exc.close()
+            if exc.code != 404:
+                print(f"Agenda {mirror['domain']}: HTTP {exc.code}", file=sys.stderr)
         except Exception as exc:
             print(f"Agenda {mirror['domain']}: {exc}", file=sys.stderr)
     return list(dict.fromkeys(events))
 
 
-async def rendered_events(page, mirror, settings):
+async def configure_page(page, settings):
     redirects = PublicRedirects(settings["blacklist_domains"])
     allowed = set()
 
@@ -494,6 +562,10 @@ async def rendered_events(page, mirror, settings):
     await page.route("**/*", filter_request)
     await page.add_init_script("window.open = () => null")
     page.on("popup", lambda popup: asyncio.create_task(popup.close()))
+
+
+async def rendered_events(page, mirror, settings):
+    await configure_page(page, settings)
     await page.goto(mirror["final_url"], wait_until="domcontentloaded")
     await page.wait_for_function(r"""() => /\s(vs?\.?|versus|[-–—])\s/i.test(document.body.innerText)""", timeout=8000)
     await page.evaluate("""() => {
@@ -505,45 +577,201 @@ async def rendered_events(page, mirror, settings):
       }
     }""")
     await page.wait_for_timeout(900)
-    return parse_agenda(await page.content(), page.url).events
+    events = parse_agenda(await page.content(), page.url).events
+    players = await page.evaluate("""() => Array.from(document.querySelectorAll(
+      'iframe[src], video[src], video source[src]'
+    ), el => [el.closest('li, tr, article, .event, .match, .partido')?.innerText, el.src])""")
+    for title, url in players:
+        if not title or not domain_of(url, settings["blacklist_domains"]):
+            continue
+        for line in title.splitlines():
+            teams = DUEL.split(line.strip())
+            if len(teams) == 2 and url.startswith("https://"):
+                events.append((*teams, url, "Reproductor"))
+                break
+    return events
 
 
-async def render_agendas(agendas, settings):
+async def rendered_player(page, url, settings):
+    await configure_page(page, settings)
+    media = {}
+    page.on("request", lambda req: media.setdefault(req.url, None)
+            if ".m3u8" in req.url.lower() else None)
+    response = await page.goto(url, wait_until="domcontentloaded")
+    if not response or not response.ok:
+        return []
+    await page.wait_for_timeout(1800)
+    if OFFLINE.search(await page.locator("body").inner_text()):
+        return []
+    for frame in page.frames:
+        if frame != page.main_frame:
+            media.setdefault(frame.url, None)
+    return [link for link in media if link.startswith("https://")
+            and domain_of(link, settings["blacklist_domains"])][:3]
+
+
+async def render_agendas(agendas, settings, matches):
     try:
         from playwright.async_api import async_playwright
         async with async_playwright() as playwright:
             browser = await playwright.chromium.launch()
-            for mirror, events in agendas:
+
+            async def scan(mirror, events):
                 page = None
                 try:
                     page = await browser.new_page(service_workers="block")
-                    events.extend(await asyncio.wait_for(rendered_events(page, mirror, settings), 12))
+                    events.extend(await asyncio.wait_for(rendered_events(page, mirror, settings), 10))
                 except Exception as exc:
                     print(f"{mirror['domain']}: se conserva HTTP ({exc!r})", file=sys.stderr)
                 finally:
                     if page:
                         await page.close()
+            await asyncio.gather(*(scan(m, events) for m, events in agendas))
+            slots = asyncio.Semaphore(3)
+
+            async def expand(mirror, event):
+                async with slots:
+                    page = await browser.new_page(service_workers="block")
+                    try:
+                        links = await asyncio.wait_for(rendered_player(page, event[2], settings), 10)
+                        return [(event[0], event[1], link, event[3]) for link in links]
+                    except Exception as exc:
+                        print(f"{mirror['domain']}: reproductor omitido ({exc!r})", file=sys.stderr)
+                        return []
+                    finally:
+                        await page.close()
+
+            targets = {o["url"] for match in matches if match["status"] == "LIVE"
+                       for o in match_candidates(match, agendas)}
+            jobs = []
+            for mirror, events in agendas:
+                selected = {}
+                for event in events:
+                    if event[2] in targets and ".m3u8" not in event[2].lower():
+                        selected.setdefault(event[2], event)
+                for event in list(selected.values())[:2]:
+                    jobs.append((events, expand(mirror, event)))
+            results = await asyncio.gather(*(job for _, job in jobs))
+            for (events, _), extra in zip(jobs, results):
+                events.extend(extra)
             await browser.close()
     except Exception as exc:
         print(f"Playwright no disponible, se conserva HTTP ({exc})", file=sys.stderr)
 
 
-def add_options(match, agendas, now):
+QUALITY = re.compile(r"\b(?:1080p|720p|HD|español|castellano|latino)\b", re.I)
+OFFLINE = re.compile(r"\b(?:offline|sin señal|fuera de línea|stream unavailable|404 not found|no signal)\b", re.I)
+PLAYER = re.compile(r"""<(?:iframe|video|source)\b[^>]*?\s(?:data-)?src\s*=\s*["']([^"'<>]+)|["']([^"'\s<>]+\.m3u8(?:\?[^"'\s<>]*)?)["']""", re.I)
+
+
+def probe_signal(url, settings):
+    redirects = PublicRedirects(settings["blacklist_domains"])
+    opener = build_opener(redirects)
+    start = perf_counter()
+    pending = [(url, None)]
+    seen = set()
+    while pending and len(seen) < 9:
+        target, playlist = pending.pop(0)
+        if target in seen:
+            continue
+        seen.add(target)
+        remaining = 10 - (perf_counter() - start)
+        if remaining <= 0:
+            break
+        try:
+            redirects.validate(target)
+            with opener.open(Request(target, headers={"User-Agent": UA}), timeout=min(4, remaining)) as response:
+                if response.status not in (200, 206):
+                    continue
+                page = response.geturl()
+                raw = response.read(4096 if playlist else 350000)
+            if len(raw) >= 564 and (raw[4:8] in (b"ftyp", b"moof", b"styp", b"mdat")
+                                    or raw[0:377:188] == b"GGG"):
+                return {"url": playlist or page, "verified": True,
+                        "latency_ms": round(1000 * (perf_counter() - start))}
+            if playlist:
+                continue
+            body = raw.decode("utf-8-sig", "replace").strip().replace("\\/", "/")
+            if not body:
+                continue
+            if body.startswith("#EXTM3U"):
+                if "#EXT-X-ENDLIST" in body:
+                    continue
+                links = [line.strip() for line in body.splitlines() if line.strip() and not line.startswith("#")]
+                if "#EXT-X-STREAM-INF:" in body:
+                    pending[:0] = [(urljoin(page, link), None) for link in links[:2]]
+                elif "#EXTINF:" in body:
+                    pending[:0] = [(urljoin(page, link), page) for link in links[-2:]]
+                continue
+            visible = re.sub(r"<(script|style)\b.*?</\1>|<[^>]*>", " ", body, flags=re.I | re.S)
+            if OFFLINE.search(unescape(visible)):
+                continue
+            for pair in PLAYER.findall(body)[:6]:
+                link = urljoin(page, unescape(pair[0] or pair[1]))
+                if not re.search(r"doubleclick|googlesyndication|/ads?[/.-]", link, re.I):
+                    pending.append((link, None))
+        except HTTPError as exc:
+            exc.close()
+        except (OSError, ValueError, HTTPException):
+            continue
+    return None
+
+
+def rank_options(options, checks):
+    ranked = []
+    seen = set()
+    families = set()
+    for option in options:
+        check = checks.get(option["url"])
+        if not check or check["url"] in seen:
+            continue
+        seen.add(check["url"])
+        option = {**option, **check}
+        tags = QUALITY.findall(option["channel_hint"])
+        option["quality_hint"] = " ".join(tags) or None
+        speed = max(0, 20 - option["latency_ms"] // 150)
+        quality = max(({"1080p": 10, "720p": 5, "hd": 5}.get(t.lower(), 0) for t in tags), default=0)
+        language = 5 if any(t.lower() in ("español", "castellano", "latino") for t in tags) else 0
+        option["score"] = (40 * option["verified"] + speed + min(15, 3 * option.pop("streak"))
+                           + quality + language)
+        ranked.append(option)
+    ranked.sort(key=lambda o: (-o["score"], o["latency_ms"]))
+    for option in ranked:
+        if option["family"] not in families:
+            option["score"] += 10
+            families.add(option["family"])
+    ranked.sort(key=lambda o: -o["score"])
+    return ranked[:6]
+
+
+def match_candidates(match, agendas):
     options = []
     seen = set()
+    if match["status"] == "FINISHED":
+        return []
     for mirror, events in sorted(agendas, key=lambda entry: entry[0]["latency_ms"]):
         for home, away, url, hint in events:
-            if len(options) == 6 or url in seen:
+            if url in seen:
                 continue
             if not all(same_team(name, match[side]) or
                        same_team(name, match.get(side + "_short") or "")
                        for side, name in (("home", home), ("away", away))):
                 continue
             seen.add(url)
-            number = len(options) + 1
-            options.append({"id": f"option-{number}", "label": f"Opción {number} · {hint}",
+            options.append({"family": mirror.get("family", "otros_deportes"),
+                            "streak": mirror.get("ok_streak", 0),
                             "channel_hint": hint, "mirror_domain": mirror["domain"],
                             "url": url, "latency_ms": mirror["latency_ms"]})
+    return options
+
+
+def add_options(match, agendas, now):
+    set_availability(match, match_candidates(match, agendas)[:6], now)
+
+
+def set_availability(match, options, now):
+    for number, option in enumerate(options, 1):
+        option.update(id=f"option-{number}", label=f"Opción {number} · {option['channel_hint']}")
     status = "not_found"
     notice = "No encontrado en las señales activas actuales"
     if options:
@@ -557,6 +785,52 @@ def add_options(match, agendas, now):
     elif match["status"] == "FINISHED":
         notice = "El partido ya finalizó"
     match.update(match_availability=status, match_notice=notice, options=options)
+
+
+def probe_tv_channel(channel):
+    custom_url = (channel.get("stream_url") or "").strip()
+    stream_url = custom_url or (
+        "https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/"
+        f"{channel['id']}/{channel['id']}.smil/playlist.m3u8"
+    )
+    entry = {
+        **channel,
+        "quality": channel.get("quality") or "1080p",
+        "player_url": channel.get("player_url") or (stream_url if custom_url else f"tv.html?ch={channel['id']}"),
+        "stream_url": stream_url,
+    }
+    try:
+        with urlopen(Request(stream_url, headers={"User-Agent": UA}), timeout=5) as response:
+            head = response.read(512).decode("utf-8", errors="replace")
+            if response.status == 200 and "#EXTM3U" in head:
+                return entry
+    except Exception as exc:
+        print(f"TV {channel['id']}: {exc}", file=sys.stderr)
+    return None
+
+
+def resolve_tv_channels(channels):
+    if not channels:
+        return []
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        results = list(pool.map(probe_tv_channel, channels))
+    online = [item for item in results if item]
+    if online:
+        return online
+    return [
+        {
+            **channel,
+            "quality": channel.get("quality") or "1080p",
+            "player_url": channel.get("player_url") or (
+                channel.get("stream_url") or f"tv.html?ch={channel['id']}"
+            ),
+            "stream_url": channel.get("stream_url") or (
+                "https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/"
+                f"{channel['id']}/{channel['id']}.smil/playlist.m3u8"
+            ),
+        }
+        for channel in channels
+    ]
 
 
 def main(browser=False):
@@ -581,14 +855,22 @@ def main(browser=False):
                                 -m["ok_streak"], m["latency_ms"]))
     prepare_matches(matches, config.get("featured_clubs", []))
     online = [m for m in mirrors if m["status"] == "online"]
-    top = online[:4]
+    leaders = {}
+    for mirror in online:
+        leaders.setdefault(mirror["family"], mirror)
+    top = (list(leaders.values()) + [m for m in online if m not in leaders.values()])[:12]
     with ThreadPoolExecutor(max_workers=4) as pool:
         agendas = list(zip(top, pool.map(lambda m: scan_agenda(m, settings), top)))
     if browser and top:
-        asyncio.run(render_agendas(agendas[:3], settings))
+        asyncio.run(render_agendas(agendas[:6], settings, matches))
+    groups = [match_candidates(m, agendas) for m in matches]
+    urls = list(dict.fromkeys(o["url"] for batch in zip_longest(*groups) for o in batch if o))[:48]
+    print(f"Agenda: {sum(len(events) for _, events in agendas)} enlaces, {len(urls)} candidatos únicos")
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        checks = dict(zip(urls, pool.map(lambda u: probe_signal(u, settings), urls)))
     now = datetime.now(LIMA)
-    for match in matches:
-        add_options(match, agendas, now)
+    for match, group in zip(matches, groups):
+        set_availability(match, rank_options(group, checks), now)
     data = {
         "generated_at_iso": now.isoformat(timespec="seconds"),
         "generated_at_lima": now.strftime("%d/%m/%Y %H:%M:%S"),
@@ -599,12 +881,7 @@ def main(browser=False):
         "mirrors": mirrors,
         "matches": matches,
         "news_pe": config["news_pe"],
-        "tv_channels": [
-            {**channel, "quality": "1080p", "player_url": f"tv.html?ch={channel['id']}",
-             "stream_url": "https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/"
-                           f"{channel['id']}/{channel['id']}.smil/playlist.m3u8"}
-            for channel in config["tv_channels"]
-        ],
+        "tv_channels": resolve_tv_channels(config["tv_channels"]),
     }
     OUTPUT.parent.mkdir(exist_ok=True)
     updated = update_memory(memory, online, data["generated_at_iso"])
