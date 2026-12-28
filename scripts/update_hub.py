@@ -787,50 +787,143 @@ def set_availability(match, options, now):
     match.update(match_availability=status, match_notice=notice, options=options)
 
 
-def probe_tv_channel(channel):
-    custom_url = (channel.get("stream_url") or "").strip()
-    stream_url = custom_url or (
-        "https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/"
-        f"{channel['id']}/{channel['id']}.smil/playlist.m3u8"
-    )
-    entry = {
-        **channel,
-        "quality": channel.get("quality") or "1080p",
-        "player_url": channel.get("player_url") or (stream_url if custom_url else f"tv.html?ch={channel['id']}"),
-        "stream_url": stream_url,
-    }
+IPTV_FEEDS = (
+    "https://iptv-org.github.io/iptv/countries/pe.m3u",
+    "https://www.m3u.cl/lista/PE.m3u",
+)
+
+
+def fetch_iptv_index():
+    by_id = {}
+    for feed_url in IPTV_FEEDS:
+        try:
+            with urlopen(Request(feed_url, headers={"User-Agent": UA}), timeout=8) as response:
+                text = response.read(600000).decode("utf-8", errors="replace")
+        except Exception as exc:
+            print(f"IPTV feed {feed_url}: {exc}", file=sys.stderr)
+            continue
+        lines = text.splitlines()
+        for idx, line in enumerate(lines):
+            if not line.startswith("#EXTINF"):
+                continue
+            match = re.search(r'tvg-id="([^"]+)"', line)
+            tvg_id = match.group(1).strip() if match else ""
+            if not tvg_id:
+                continue
+            for nxt in lines[idx + 1: idx + 4]:
+                nxt = nxt.strip()
+                if nxt.startswith(("http://", "https://")):
+                    by_id.setdefault(tvg_id, []).append(nxt)
+                    break
+    return by_id
+
+
+def probe_hls_stream(url):
+    start = perf_counter()
     try:
-        with urlopen(Request(stream_url, headers={"User-Agent": UA}), timeout=5) as response:
-            head = response.read(512).decode("utf-8", errors="replace")
-            if response.status == 200 and "#EXTM3U" in head:
-                return entry
-    except Exception as exc:
-        print(f"TV {channel['id']}: {exc}", file=sys.stderr)
-    return None
+        with urlopen(Request(url, headers={"User-Agent": UA}), timeout=5) as response:
+            final_url = response.geturl()
+            body = response.read(65536).decode("utf-8", errors="replace")
+            if response.status != 200 or "#EXTM3U" not in body:
+                return None
+        lines = [line.strip() for line in body.splitlines() if line.strip() and not line.startswith("#")]
+        if not lines:
+            return None
+        if "#EXT-X-STREAM-INF" in body:
+            variant_url = urljoin(final_url, lines[0])
+            with urlopen(Request(variant_url, headers={"User-Agent": UA}), timeout=5) as response:
+                final_url = response.geturl()
+                body = response.read(65536).decode("utf-8", errors="replace")
+                if response.status != 200 or "#EXTM3U" not in body:
+                    return None
+            lines = [line.strip() for line in body.splitlines() if line.strip() and not line.startswith("#")]
+            if not lines:
+                return None
+        seg_url = urljoin(final_url, lines[-1])
+        seg_req = Request(seg_url, headers={"User-Agent": UA, "Range": "bytes=0-4095"})
+        with urlopen(seg_req, timeout=5) as seg_resp:
+            chunk = seg_resp.read(4096)
+            if seg_resp.status not in (200, 206) or not chunk:
+                return None
+        return round((perf_counter() - start) * 1000)
+    except Exception:
+        return None
+
+
+def probe_tv_channel(channel, discovered):
+    candidates = []
+    for key in ("urls",):
+        for u in channel.get(key) or []:
+            u = (u or "").strip()
+            if u and u not in candidates:
+                candidates.append(u)
+    custom_url = (channel.get("stream_url") or "").strip()
+    if custom_url and custom_url not in candidates:
+        candidates.insert(0, custom_url)
+    for tvg_id in channel.get("tvg_ids") or []:
+        for u in discovered.get(tvg_id, []):
+            if u not in candidates:
+                candidates.append(u)
+    if not candidates:
+        candidates.append(
+            "https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/"
+            f"{channel['id']}/{channel['id']}.smil/playlist.m3u8"
+        )
+
+    working = []
+    for url in candidates[:4]:
+        latency = probe_hls_stream(url)
+        if latency is not None:
+            working.append((not url.startswith("https://"), latency, url))
+    if not working:
+        print(f"TV {channel['id']}: sin señales activas", file=sys.stderr)
+        return None
+    working.sort()
+    best_url = working[0][2]
+    backups = [item[2] for item in working[1:3]]
+    is_rudo = "redirector.rudo.video" in best_url and f"/{channel['id']}/" in best_url
+    return {
+        "id": channel["id"],
+        "name": channel["name"],
+        "category": channel.get("category") or "NACIONAL",
+        "quality": channel.get("quality") or "1080p",
+        "color": channel.get("color") or "#818cf8",
+        "logo": channel.get("logo") or "",
+        "latency_ms": working[0][1],
+        "player_url": f"tv.html?ch={channel['id']}" if is_rudo else best_url,
+        "stream_url": best_url,
+        "backup_urls": backups,
+    }
 
 
 def resolve_tv_channels(channels):
     if not channels:
         return []
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        results = list(pool.map(probe_tv_channel, channels))
+    discovered = fetch_iptv_index()
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(lambda c: probe_tv_channel(c, discovered), channels))
     online = [item for item in results if item]
     if online:
         return online
-    return [
-        {
-            **channel,
+    fallback = []
+    for channel in channels:
+        urls = [u for u in (channel.get("urls") or []) if u]
+        stream_url = (channel.get("stream_url") or (urls[0] if urls else "")).strip() or (
+            "https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/"
+            f"{channel['id']}/{channel['id']}.smil/playlist.m3u8"
+        )
+        fallback.append({
+            "id": channel["id"],
+            "name": channel["name"],
+            "category": channel.get("category") or "NACIONAL",
             "quality": channel.get("quality") or "1080p",
-            "player_url": channel.get("player_url") or (
-                channel.get("stream_url") or f"tv.html?ch={channel['id']}"
-            ),
-            "stream_url": channel.get("stream_url") or (
-                "https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/"
-                f"{channel['id']}/{channel['id']}.smil/playlist.m3u8"
-            ),
-        }
-        for channel in channels
-    ]
+            "color": channel.get("color") or "#818cf8",
+            "logo": channel.get("logo") or "",
+            "player_url": f"tv.html?ch={channel['id']}",
+            "stream_url": stream_url,
+            "backup_urls": urls[1:3],
+        })
+    return fallback
 
 
 def main(browser=False):
