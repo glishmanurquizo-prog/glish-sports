@@ -4,64 +4,192 @@
     "domain": "pelotatv.live",
     "title": "Ver Fútbol en Vivo Hoy Gratis HD y Canales | Pelota TV",
     "family": "pelota_libre",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 19
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 20
   },
   {
     "url": "https://futbol-libretv.lat/",
     "domain": "futbol-libretv.lat",
     "title": "Fútbol Libre TV – Partidos de Hoy en Vivo, ESPN y Fútbol Gratis",
     "family": "futbol_libre",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 19
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 20
   },
   {
     "url": "https://futbol-libre.com/",
     "domain": "futbol-libre.com",
     "title": "Fútbol Libre TV - Canales deportivos y partidos de fútbol",
     "family": "futbol_libre",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 19
-  },
-  {
-    "url": "https://pelotalibre.soccer/",
-    "domain": "pelotalibre.soccer",
-    "title": "Pelota Libre hoy: partidos en vivo y dónde verlos legal",
-    "family": "pelota_libre",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 16
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 20
   },
   {
     "url": "https://pelotacriolla.com/",
     "domain": "pelotacriolla.com",
     "title": "Pelota Libre TV · Ver Fútbol en Vivo Gratis Hoy en HD",
     "family": "pelota_libre",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 16
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 17
+  },
+  {
+    "url": "https://pelotalibre.soccer/",
+    "domain": "pelotalibre.soccer",
+    "title": "Pelota Libre hoy: partidos en vivo y dónde verlos legal",
+    "family": "pelota_libre",
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 17
   },
   {
     "url": "https://pelotalibres.cam/",
     "domain": "pelotalibres.cam",
     "title": "Pelota Libre: Canales deportivos y partidos de fútbol en vivo",
     "family": "pelota_libre",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 16
-  },
-  {
-    "url": "https://futbollibre.net.ar/",
-    "domain": "futbollibre.net.ar",
-    "title": "Fútbol Libre Hoy: Agenda, Horarios y Canales en Vivo",
-    "family": "futbol_libre",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 7
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 17
   },
   {
     "url": "https://envivo-futbollibre.lat/",
     "domain": "envivo-futbollibre.lat",
     "title": "Futbol Libre hoy: horarios y canales oficiales",
     "family": "futbol_libre",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 7
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 8
+  },
+  {
+    "url": "https://futbollibre.net.ar/",
+    "domain": "futbollibre.net.ar",
+    "title": "Fútbol Libre Hoy: Agenda, Horarios y Canales en Vivo",
+    "family": "futbol_libre",
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 8
+  },
+  {
+    "url": "https://television-libre.vercel.app/",
+    "domain": "television-libre.vercel.app",
+    "title": "Televisión Libre - TV Argentina Gratis Online",
+    "family": "otros_deportes",
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 3
+  },
+  {
+    "url": "https://rojadirectamax.com/",
+    "domain": "rojadirectamax.com",
+    "title": "Roja Directa | Tarjeta Roja | Fútbol En Vivo",
+    "family": "roja_directa",
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 3
+  },
+  {
+    "url": "https://www.roja-directa-es.com/",
+    "domain": "www.roja-directa-es.com",
+    "title": "Rojadirecta | Fútbol hoy en TV y horarios en España",
+    "family": "roja_directa",
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 3
+  },
+  {
+    "url": "https://tarjetaroja.si/",
+    "domain": "tarjetaroja.si",
+    "title": "Tarjetaroja | Roja Directa, Pirlo TV y Elite Gol",
+    "family": "tarjeta_roja",
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 3
+  },
+  {
+    "url": "https://rusticotv.st/",
+    "domain": "rusticotv.st",
+    "title": "Rustico TV - Fútbol en la MEJOR CALIDAD",
+    "family": "otros_deportes",
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 3
+  },
+  {
+    "url": "https://tarjetaroja.com.pk/",
+    "domain": "tarjetaroja.com.pk",
+    "title": "Tarjetaroja | Roja Directa, Pirlo TV y Elite Gol",
+    "family": "tarjeta_roja",
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 3
+  },
+  {
+    "url": "https://pirlotvfutbol.com/",
+    "domain": "pirlotvfutbol.com",
+    "title": "Pirlo TV — Fútbol en Vivo Hoy: Champions, LaLiga y Premier League",
+    "family": "pirlo_tv",
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 3
+  },
+  {
+    "url": "https://futbol-libre.tv/",
+    "domain": "futbol-libre.tv",
+    "title": "Fútbol Libre TV - Agenda de Fútbol en Vivo y Canales Deportivos HD",
+    "family": "futbol_libre",
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 3
+  },
+  {
+    "url": "https://rojadirectaar.com/",
+    "domain": "rojadirectaar.com",
+    "title": "Roja Directa TV - Canales y Partidos de fútbol argentino online",
+    "family": "roja_directa",
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 3
+  },
+  {
+    "url": "https://rojadirectas.net/",
+    "domain": "rojadirectas.net",
+    "title": "Roja Directa TV - Fútbol en Vivo y Canales Deportivos HD",
+    "family": "roja_directa",
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 3
+  },
+  {
+    "url": "https://rojadirectaplay.org/",
+    "domain": "rojadirectaplay.org",
+    "title": "Roja Directa: Tarjeta Roja TV, Deportes y más",
+    "family": "roja_directa",
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 3
+  },
+  {
+    "url": "https://rojadirectaplay.la/",
+    "domain": "rojadirectaplay.la",
+    "title": "Roja Directa | Tarjeta Roja | Partidos de Fútbol En Vivo",
+    "family": "roja_directa",
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 3
+  },
+  {
+    "url": "https://rojatarjeta.com/",
+    "domain": "rojatarjeta.com",
+    "title": "Tarjeta Roja | Roja Directa | Fútbol En Vivo",
+    "family": "tarjeta_roja",
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 3
+  },
+  {
+    "url": "https://pelotalibre.cx/",
+    "domain": "pelotalibre.cx",
+    "title": "Pelota Libre TV | Partidos en Vivo y Canales Deportivos HD",
+    "family": "pelota_libre",
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 3
+  },
+  {
+    "url": "https://pirlo-tv.co/",
+    "domain": "pirlo-tv.co",
+    "title": "Pirlo TV | Fútbol en Vivo y Partidos de Hoy",
+    "family": "pirlo_tv",
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 3
+  },
+  {
+    "url": "https://rojadirectaya.com/",
+    "domain": "rojadirectaya.com",
+    "title": "Roja Directa TV - Canales deportivos y fútbol en vivo gratis",
+    "family": "roja_directa",
+    "last_ok_iso": "2026-12-28T00:30:44-05:00",
+    "ok_streak": 1
   },
   {
     "url": "https://pelotalibre.si/",
@@ -69,95 +197,7 @@
     "title": "Pelota Libre – Fútbol en Vivo y Partidos de Hoy",
     "family": "pelota_libre",
     "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 2
-  },
-  {
-    "url": "https://television-libre.vercel.app/",
-    "domain": "television-libre.vercel.app",
-    "title": "Televisión Libre - TV Argentina Gratis Online",
-    "family": "otros_deportes",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 2
-  },
-  {
-    "url": "https://www.roja-directa-es.com/",
-    "domain": "www.roja-directa-es.com",
-    "title": "Rojadirecta | Fútbol hoy en TV y horarios en España",
-    "family": "roja_directa",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 2
-  },
-  {
-    "url": "https://rojadirectamax.com/",
-    "domain": "rojadirectamax.com",
-    "title": "Roja Directa | Tarjeta Roja | Fútbol En Vivo",
-    "family": "roja_directa",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 2
-  },
-  {
-    "url": "https://futbol-libre.tv/",
-    "domain": "futbol-libre.tv",
-    "title": "Fútbol Libre TV - Agenda de Fútbol en Vivo y Canales Deportivos HD",
-    "family": "futbol_libre",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 2
-  },
-  {
-    "url": "https://rojadirectas.net/",
-    "domain": "rojadirectas.net",
-    "title": "Roja Directa TV - Fútbol en Vivo y Canales Deportivos HD",
-    "family": "roja_directa",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 2
-  },
-  {
-    "url": "https://rojadirectaar.com/",
-    "domain": "rojadirectaar.com",
-    "title": "Roja Directa TV - Canales y Partidos de fútbol argentino online",
-    "family": "roja_directa",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 2
-  },
-  {
-    "url": "https://rojatarjeta.com/",
-    "domain": "rojatarjeta.com",
-    "title": "Tarjeta Roja | Roja Directa | Fútbol En Vivo",
-    "family": "tarjeta_roja",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 2
-  },
-  {
-    "url": "https://tarjetaroja.com.pk/",
-    "domain": "tarjetaroja.com.pk",
-    "title": "Tarjetaroja | Roja Directa, Pirlo TV y Elite Gol",
-    "family": "tarjeta_roja",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 2
-  },
-  {
-    "url": "https://rojadirectaplay.la/",
-    "domain": "rojadirectaplay.la",
-    "title": "Roja Directa | Tarjeta Roja | Partidos de Fútbol En Vivo",
-    "family": "roja_directa",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 2
-  },
-  {
-    "url": "https://rusticotv.st/",
-    "domain": "rusticotv.st",
-    "title": "Rustico TV - Fútbol en la MEJOR CALIDAD",
-    "family": "otros_deportes",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 2
-  },
-  {
-    "url": "https://rojadirectaplay.org/",
-    "domain": "rojadirectaplay.org",
-    "title": "Roja Directa: Tarjeta Roja TV, Deportes y más",
-    "family": "roja_directa",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 2
+    "ok_streak": 0
   },
   {
     "url": "https://futbol-libretv.tech/",
@@ -165,38 +205,6 @@
     "title": "Fútbol Libre TV en Vivo: Partidos de Hoy en Vivo Gratis y Canales",
     "family": "futbol_libre",
     "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 2
-  },
-  {
-    "url": "https://pirlotvfutbol.com/",
-    "domain": "pirlotvfutbol.com",
-    "title": "Pirlo TV — Fútbol en Vivo Hoy: Champions, LaLiga y Premier League",
-    "family": "pirlo_tv",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 2
-  },
-  {
-    "url": "https://pelotalibre.cx/",
-    "domain": "pelotalibre.cx",
-    "title": "Pelota Libre TV | Partidos en Vivo y Canales Deportivos HD",
-    "family": "pelota_libre",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 2
-  },
-  {
-    "url": "https://tarjetaroja.si/",
-    "domain": "tarjetaroja.si",
-    "title": "Tarjetaroja | Roja Directa, Pirlo TV y Elite Gol",
-    "family": "tarjeta_roja",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 2
-  },
-  {
-    "url": "https://pirlo-tv.co/",
-    "domain": "pirlo-tv.co",
-    "title": "Pirlo TV | Fútbol en Vivo y Partidos de Hoy",
-    "family": "pirlo_tv",
-    "last_ok_iso": "2026-12-27T23:52:04-05:00",
-    "ok_streak": 2
+    "ok_streak": 0
   }
 ]
