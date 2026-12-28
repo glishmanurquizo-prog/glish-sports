@@ -1,6 +1,6 @@
 {
-  "generated_at_iso": "2026-12-27T23:27:49-05:00",
-  "generated_at_lima": "27/12/2026 23:27:49",
+  "generated_at_iso": "2026-12-27T23:52:04-05:00",
+  "generated_at_lima": "27/12/2026 23:52:04",
   "discovery_status": "rate_limited",
   "discovered_count": 18,
   "fallback_search": {
@@ -18,8 +18,8 @@
     "status_code": 200,
     "final_url": "https://pelotatv.live/",
     "title": "Ver Fútbol en Vivo Hoy Gratis HD y Canales | Pelota TV",
-    "ok_streak": 18,
-    "latency_ms": 136
+    "ok_streak": 19,
+    "latency_ms": 196
   },
   "mirrors": [
     {
@@ -33,8 +33,8 @@
       "status_code": 200,
       "final_url": "https://pelotatv.live/",
       "title": "Ver Fútbol en Vivo Hoy Gratis HD y Canales | Pelota TV",
-      "ok_streak": 18,
-      "latency_ms": 136
+      "ok_streak": 19,
+      "latency_ms": 196
     },
     {
       "family": "futbol_libre",
@@ -47,8 +47,8 @@
       "status_code": 200,
       "final_url": "https://futbol-libretv.lat/",
       "title": "Fútbol Libre TV – Partidos de Hoy en Vivo, ESPN y Fútbol Gratis",
-      "ok_streak": 18,
-      "latency_ms": 263
+      "ok_streak": 19,
+      "latency_ms": 437
     },
     {
       "family": "futbol_libre",
@@ -61,8 +61,8 @@
       "status_code": 200,
       "final_url": "https://futbol-libre.com/",
       "title": "Fútbol Libre TV - Canales deportivos y partidos de fútbol",
-      "ok_streak": 18,
-      "latency_ms": 621
+      "ok_streak": 19,
+      "latency_ms": 527
     },
     {
       "family": "pelota_libre",
@@ -75,8 +75,8 @@
       "status_code": 200,
       "final_url": "https://pelotalibre.soccer/",
       "title": "Pelota Libre hoy: partidos en vivo y dónde verlos legal",
-      "ok_streak": 15,
-      "latency_ms": 992
+      "ok_streak": 16,
+      "latency_ms": 1003
     },
     {
       "family": "pelota_libre",
@@ -89,8 +89,8 @@
       "status_code": 200,
       "final_url": "https://pelotasenjuego.es/",
       "title": "Pelota Libre TV · Ver Fútbol en Vivo Gratis Hoy en HD",
-      "ok_streak": 15,
-      "latency_ms": 1344
+      "ok_streak": 16,
+      "latency_ms": 1059
     },
     {
       "family": "pelota_libre",
@@ -103,8 +103,8 @@
       "status_code": 200,
       "final_url": "https://pelotalibres.cam/",
       "title": "Pelota Libre: Canales deportivos y partidos de fútbol en vivo",
-      "ok_streak": 15,
-      "latency_ms": 1616
+      "ok_streak": 16,
+      "latency_ms": 2060
     },
     {
       "family": "futbol_libre",
@@ -117,8 +117,8 @@
       "status_code": 200,
       "final_url": "https://futbollibre.net.ar/",
       "title": "Fútbol Libre Hoy: Agenda, Horarios y Canales en Vivo",
-      "ok_streak": 6,
-      "latency_ms": 662
+      "ok_streak": 7,
+      "latency_ms": 1575
     },
     {
       "family": "futbol_libre",
@@ -131,22 +131,8 @@
       "status_code": 200,
       "final_url": "https://envivo-futbollibre.lat/",
       "title": "Futbol Libre hoy: horarios y canales oficiales",
-      "ok_streak": 6,
-      "latency_ms": 1671
-    },
-    {
-      "family": "roja_directa",
-      "id": "www.roja-directa-es.com",
-      "domain": "www.roja-directa-es.com",
-      "name": "www.roja-directa-es.com",
-      "url": "https://www.roja-directa-es.com/",
-      "origin": "discovered",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://www.roja-directa-es.com/",
-      "title": "Rojadirecta | Fútbol hoy en TV y horarios en España",
-      "ok_streak": 1,
-      "latency_ms": 158
+      "ok_streak": 7,
+      "latency_ms": 1589
     },
     {
       "family": "pelota_libre",
@@ -154,13 +140,13 @@
       "domain": "pelotalibre.si",
       "name": "pelotalibre.si",
       "url": "https://pelotalibre.si/",
-      "origin": "seed",
+      "origin": "memory",
       "status": "online",
       "status_code": 200,
       "final_url": "https://pelotalibre.si/",
       "title": "Pelota Libre – Fútbol en Vivo y Partidos de Hoy",
-      "ok_streak": 1,
-      "latency_ms": 276
+      "ok_streak": 2,
+      "latency_ms": 264
     },
     {
       "family": "otros_deportes",
@@ -168,13 +154,27 @@
       "domain": "television-libre.vercel.app",
       "name": "television-libre.vercel.app",
       "url": "https://television-libre.vercel.app/",
-      "origin": "seed",
+      "origin": "memory",
       "status": "online",
       "status_code": 200,
       "final_url": "https://television-libre.vercel.app/",
       "title": "Televisión Libre - TV Argentina Gratis Online",
-      "ok_streak": 1,
-      "latency_ms": 355
+      "ok_streak": 2,
+      "latency_ms": 317
+    },
+    {
+      "family": "roja_directa",
+      "id": "www.roja-directa-es.com",
+      "domain": "www.roja-directa-es.com",
+      "name": "www.roja-directa-es.com",
+      "url": "https://www.roja-directa-es.com/",
+      "origin": "memory",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://www.roja-directa-es.com/",
+      "title": "Rojadirecta | Fútbol hoy en TV y horarios en España",
+      "ok_streak": 2,
+      "latency_ms": 352
     },
     {
       "family": "roja_directa",
@@ -182,69 +182,13 @@
       "domain": "rojadirectamax.com",
       "name": "rojadirectamax.com",
       "url": "https://rojadirectamax.com/",
-      "origin": "seed",
+      "origin": "memory",
       "status": "online",
       "status_code": 200,
       "final_url": "https://rojadirectamax.com/",
       "title": "Roja Directa | Tarjeta Roja | Fútbol En Vivo",
-      "ok_streak": 1,
-      "latency_ms": 518
-    },
-    {
-      "family": "otros_deportes",
-      "id": "rusticotv.st",
-      "domain": "rusticotv.st",
-      "name": "rusticotv.st",
-      "url": "https://rusticotv.st/",
-      "origin": "seed",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://rusticotv.st/",
-      "title": "Rustico TV - Fútbol en la MEJOR CALIDAD",
-      "ok_streak": 1,
-      "latency_ms": 595
-    },
-    {
-      "family": "tarjeta_roja",
-      "id": "tarjetaroja.si",
-      "domain": "tarjetaroja.si",
-      "name": "tarjetaroja.si",
-      "url": "https://tarjetaroja.si/",
-      "origin": "seed",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://tarjetaroja.si/",
-      "title": "Tarjetaroja | Roja Directa, Pirlo TV y Elite Gol",
-      "ok_streak": 1,
-      "latency_ms": 679
-    },
-    {
-      "family": "roja_directa",
-      "id": "rojadirectaar.com",
-      "domain": "rojadirectaar.com",
-      "name": "rojadirectaar.com",
-      "url": "https://rojadirectaar.com/",
-      "origin": "seed",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://rojadirectaar.com/",
-      "title": "Roja Directa TV - Canales y Partidos de fútbol argentino online",
-      "ok_streak": 1,
-      "latency_ms": 705
-    },
-    {
-      "family": "roja_directa",
-      "id": "rojadirectas.net",
-      "domain": "rojadirectas.net",
-      "name": "rojadirectas.net",
-      "url": "https://rojadirectas.net/",
-      "origin": "seed",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://rojadirectas.net/",
-      "title": "Roja Directa TV - Fútbol en Vivo y Canales Deportivos HD",
-      "ok_streak": 1,
-      "latency_ms": 715
+      "ok_streak": 2,
+      "latency_ms": 440
     },
     {
       "family": "futbol_libre",
@@ -252,97 +196,41 @@
       "domain": "futbol-libre.tv",
       "name": "futbol-libre.tv",
       "url": "https://futbol-libre.tv/",
-      "origin": "discovered",
+      "origin": "memory",
       "status": "online",
       "status_code": 200,
       "final_url": "https://futbol-libre.tv/",
       "title": "Fútbol Libre TV - Agenda de Fútbol en Vivo y Canales Deportivos HD",
-      "ok_streak": 1,
-      "latency_ms": 732
-    },
-    {
-      "family": "tarjeta_roja",
-      "id": "tarjetaroja.com.pk",
-      "domain": "tarjetaroja.com.pk",
-      "name": "tarjetaroja.com.pk",
-      "url": "https://tarjetaroja.com.pk/",
-      "origin": "seed",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://tarjetaroja.com.pk/",
-      "title": "Tarjetaroja | Roja Directa, Pirlo TV y Elite Gol",
-      "ok_streak": 1,
-      "latency_ms": 752
-    },
-    {
-      "family": "pelota_libre",
-      "id": "pelotalibre.cx",
-      "domain": "pelotalibre.cx",
-      "name": "pelotalibre.cx",
-      "url": "https://pelotalibre.cx/",
-      "origin": "discovered",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://pelotalibre.cx/",
-      "title": "Pelota Libre TV | Partidos en Vivo y Canales Deportivos HD",
-      "ok_streak": 1,
-      "latency_ms": 788
-    },
-    {
-      "family": "pirlo_tv",
-      "id": "pirlotvfutbol.com",
-      "domain": "pirlotvfutbol.com",
-      "name": "pirlotvfutbol.com",
-      "url": "https://pirlotvfutbol.com/",
-      "origin": "seed",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://pirlotvfutbol.com/",
-      "title": "Pirlo TV — Fútbol en Vivo Hoy: Champions, LaLiga y Premier League",
-      "ok_streak": 1,
-      "latency_ms": 809
-    },
-    {
-      "family": "futbol_libre",
-      "id": "futbol-libretv.tech",
-      "domain": "futbol-libretv.tech",
-      "name": "futbol-libretv.tech",
-      "url": "https://futbol-libretv.tech/",
-      "origin": "seed",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://futbol-libretv.tech/",
-      "title": "Fútbol Libre TV en Vivo: Partidos de Hoy en Vivo Gratis y Canales",
-      "ok_streak": 1,
-      "latency_ms": 837
+      "ok_streak": 2,
+      "latency_ms": 590
     },
     {
       "family": "roja_directa",
-      "id": "rojadirectaplay.la",
-      "domain": "rojadirectaplay.la",
-      "name": "rojadirectaplay.la",
-      "url": "https://rojadirectaplay.la/",
-      "origin": "seed",
+      "id": "rojadirectas.net",
+      "domain": "rojadirectas.net",
+      "name": "rojadirectas.net",
+      "url": "https://rojadirectas.net/",
+      "origin": "memory",
       "status": "online",
       "status_code": 200,
-      "final_url": "https://rojadirectaplay.la/main.php",
-      "title": "Roja Directa | Tarjeta Roja | Partidos de Fútbol En Vivo",
-      "ok_streak": 1,
-      "latency_ms": 963
+      "final_url": "https://rojadirectas.net/",
+      "title": "Roja Directa TV - Fútbol en Vivo y Canales Deportivos HD",
+      "ok_streak": 2,
+      "latency_ms": 635
     },
     {
       "family": "roja_directa",
-      "id": "rojadirectaplay.org",
-      "domain": "rojadirectaplay.org",
-      "name": "rojadirectaplay.org",
-      "url": "https://rojadirectaplay.org/",
-      "origin": "seed",
+      "id": "rojadirectaar.com",
+      "domain": "rojadirectaar.com",
+      "name": "rojadirectaar.com",
+      "url": "https://rojadirectaar.com/",
+      "origin": "memory",
       "status": "online",
       "status_code": 200,
-      "final_url": "https://rojadirectaplay.org/home.php",
-      "title": "Roja Directa: Tarjeta Roja TV, Deportes y más",
-      "ok_streak": 1,
-      "latency_ms": 974
+      "final_url": "https://rojadirectaar.com/",
+      "title": "Roja Directa TV - Canales y Partidos de fútbol argentino online",
+      "ok_streak": 2,
+      "latency_ms": 706
     },
     {
       "family": "tarjeta_roja",
@@ -350,13 +238,125 @@
       "domain": "rojatarjeta.com",
       "name": "rojatarjeta.com",
       "url": "https://rojatarjeta.com/",
-      "origin": "seed",
+      "origin": "memory",
       "status": "online",
       "status_code": 200,
       "final_url": "https://rojatarjeta.com/main.php",
       "title": "Tarjeta Roja | Roja Directa | Fútbol En Vivo",
-      "ok_streak": 1,
-      "latency_ms": 1003
+      "ok_streak": 2,
+      "latency_ms": 808
+    },
+    {
+      "family": "tarjeta_roja",
+      "id": "tarjetaroja.com.pk",
+      "domain": "tarjetaroja.com.pk",
+      "name": "tarjetaroja.com.pk",
+      "url": "https://tarjetaroja.com.pk/",
+      "origin": "memory",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://tarjetaroja.com.pk/",
+      "title": "Tarjetaroja | Roja Directa, Pirlo TV y Elite Gol",
+      "ok_streak": 2,
+      "latency_ms": 834
+    },
+    {
+      "family": "roja_directa",
+      "id": "rojadirectaplay.la",
+      "domain": "rojadirectaplay.la",
+      "name": "rojadirectaplay.la",
+      "url": "https://rojadirectaplay.la/",
+      "origin": "memory",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://rojadirectaplay.la/main.php",
+      "title": "Roja Directa | Tarjeta Roja | Partidos de Fútbol En Vivo",
+      "ok_streak": 2,
+      "latency_ms": 848
+    },
+    {
+      "family": "otros_deportes",
+      "id": "rusticotv.st",
+      "domain": "rusticotv.st",
+      "name": "rusticotv.st",
+      "url": "https://rusticotv.st/",
+      "origin": "memory",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://rusticotv.st/",
+      "title": "Rustico TV - Fútbol en la MEJOR CALIDAD",
+      "ok_streak": 2,
+      "latency_ms": 888
+    },
+    {
+      "family": "roja_directa",
+      "id": "rojadirectaplay.org",
+      "domain": "rojadirectaplay.org",
+      "name": "rojadirectaplay.org",
+      "url": "https://rojadirectaplay.org/",
+      "origin": "memory",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://rojadirectaplay.org/home.php",
+      "title": "Roja Directa: Tarjeta Roja TV, Deportes y más",
+      "ok_streak": 2,
+      "latency_ms": 907
+    },
+    {
+      "family": "futbol_libre",
+      "id": "futbol-libretv.tech",
+      "domain": "futbol-libretv.tech",
+      "name": "futbol-libretv.tech",
+      "url": "https://futbol-libretv.tech/",
+      "origin": "memory",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://futbol-libretv.tech/",
+      "title": "Fútbol Libre TV en Vivo: Partidos de Hoy en Vivo Gratis y Canales",
+      "ok_streak": 2,
+      "latency_ms": 910
+    },
+    {
+      "family": "pirlo_tv",
+      "id": "pirlotvfutbol.com",
+      "domain": "pirlotvfutbol.com",
+      "name": "pirlotvfutbol.com",
+      "url": "https://pirlotvfutbol.com/",
+      "origin": "memory",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://pirlotvfutbol.com/",
+      "title": "Pirlo TV — Fútbol en Vivo Hoy: Champions, LaLiga y Premier League",
+      "ok_streak": 2,
+      "latency_ms": 927
+    },
+    {
+      "family": "pelota_libre",
+      "id": "pelotalibre.cx",
+      "domain": "pelotalibre.cx",
+      "name": "pelotalibre.cx",
+      "url": "https://pelotalibre.cx/",
+      "origin": "memory",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://pelotalibre.cx/",
+      "title": "Pelota Libre TV | Partidos en Vivo y Canales Deportivos HD",
+      "ok_streak": 2,
+      "latency_ms": 1032
+    },
+    {
+      "family": "tarjeta_roja",
+      "id": "tarjetaroja.si",
+      "domain": "tarjetaroja.si",
+      "name": "tarjetaroja.si",
+      "url": "https://tarjetaroja.si/",
+      "origin": "memory",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://tarjetaroja.si/",
+      "title": "Tarjetaroja | Roja Directa, Pirlo TV y Elite Gol",
+      "ok_streak": 2,
+      "latency_ms": 1114
     },
     {
       "family": "pirlo_tv",
@@ -364,27 +364,13 @@
       "domain": "pirlo-tv.co",
       "name": "pirlo-tv.co",
       "url": "https://pirlo-tv.co/",
-      "origin": "seed",
+      "origin": "memory",
       "status": "online",
       "status_code": 200,
       "final_url": "https://pirlo-tv.co/",
       "title": "Pirlo TV | Fútbol en Vivo y Partidos de Hoy",
-      "ok_streak": 1,
-      "latency_ms": 1443
-    },
-    {
-      "family": "pelota_libre",
-      "id": "pelotalibre.cyou",
-      "domain": "pelotalibre.cyou",
-      "name": "pelotalibre.cyou",
-      "url": "https://pelotalibre.cyou/",
-      "origin": "discovered",
-      "status": "offline",
-      "status_code": null,
-      "final_url": "https://pelotalibre.cyou/",
-      "title": "",
-      "ok_streak": 0,
-      "latency_ms": 6065
+      "ok_streak": 2,
+      "latency_ms": 2152
     }
   ],
   "matches": [
@@ -583,7 +569,7 @@
       "quality": "1080p",
       "color": "#f97316",
       "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Am%C3%A9rica_HD.svg/960px-Am%C3%A9rica_HD.svg.png",
-      "latency_ms": 61,
+      "latency_ms": 962,
       "player_url": "http://190.93.224.42/AMERICA-TV/index.m3u8",
       "stream_url": "http://190.93.224.42/AMERICA-TV/index.m3u8",
       "backup_urls": []
@@ -595,7 +581,7 @@
       "quality": "1080p",
       "color": "#818cf8",
       "logo": "https://cdn.m3u.cl/logo/1657_Latina.png",
-      "latency_ms": 1507,
+      "latency_ms": 1451,
       "player_url": "tv.html?ch=latina",
       "stream_url": "https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/latina/latina.smil/playlist.m3u8",
       "backup_urls": [
@@ -609,7 +595,7 @@
       "quality": "1080p",
       "color": "#10b981",
       "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/ATV_Peru_2025.svg/960px-ATV_Peru_2025.svg.png",
-      "latency_ms": 99,
+      "latency_ms": 967,
       "player_url": "http://190.93.224.42/ATV/index.m3u8",
       "stream_url": "http://190.93.224.42/ATV/index.m3u8",
       "backup_urls": []
@@ -621,7 +607,7 @@
       "quality": "1080p",
       "color": "#f59e0b",
       "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Logo_Panamericana_2020.png/960px-Logo_Panamericana_2020.png",
-      "latency_ms": 108,
+      "latency_ms": 986,
       "player_url": "http://190.93.224.42/PANAMERICANA/index.m3u8",
       "stream_url": "http://190.93.224.42/PANAMERICANA/index.m3u8",
       "backup_urls": []
@@ -633,7 +619,7 @@
       "quality": "1080p",
       "color": "#ef4444",
       "logo": "https://i.imgur.com/6io0IrX.png",
-      "latency_ms": 110,
+      "latency_ms": 963,
       "player_url": "http://190.93.224.42/TV-PERU/index.m3u8",
       "stream_url": "http://190.93.224.42/TV-PERU/index.m3u8",
       "backup_urls": []
@@ -645,7 +631,7 @@
       "quality": "1080p",
       "color": "#facc15",
       "logo": "https://i.imgur.com/bZnDDPH.png",
-      "latency_ms": 118,
+      "latency_ms": 973,
       "player_url": "http://190.93.224.42/WILLAX/index.m3u8",
       "stream_url": "http://190.93.224.42/WILLAX/index.m3u8",
       "backup_urls": []
@@ -657,7 +643,7 @@
       "quality": "1080p",
       "color": "#0ea5e9",
       "logo": "https://i.imgur.com/yuEou9C.png",
-      "latency_ms": 126,
+      "latency_ms": 966,
       "player_url": "http://190.93.224.42/GLOBAL/index.m3u8",
       "stream_url": "http://190.93.224.42/GLOBAL/index.m3u8",
       "backup_urls": []
@@ -669,7 +655,7 @@
       "quality": "1080p",
       "color": "#ec4899",
       "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/LaTele_Per%C3%BA_2018_Logo.png/960px-LaTele_Per%C3%BA_2018_Logo.png",
-      "latency_ms": 105,
+      "latency_ms": 957,
       "player_url": "http://190.93.224.42/LA-TELE/index.m3u8",
       "stream_url": "http://190.93.224.42/LA-TELE/index.m3u8",
       "backup_urls": []
@@ -681,7 +667,7 @@
       "quality": "1080p",
       "color": "#14b8a6",
       "logo": "https://i.imgur.com/LnyVa5H.png",
-      "latency_ms": 52,
+      "latency_ms": 976,
       "player_url": "http://190.93.224.42/ATV-SUR/index.m3u8",
       "stream_url": "http://190.93.224.42/ATV-SUR/index.m3u8",
       "backup_urls": []
@@ -693,7 +679,7 @@
       "quality": "1080p",
       "color": "#38bdf8",
       "logo": "https://upload.wikimedia.org/wikipedia/commons/3/36/RPP_logo.png",
-      "latency_ms": 1366,
+      "latency_ms": 1444,
       "player_url": "tv.html?ch=rpptv",
       "stream_url": "https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/rpptv/rpptv.smil/playlist.m3u8",
       "backup_urls": [
@@ -707,7 +693,7 @@
       "quality": "1080p",
       "color": "#cbd5e1",
       "logo": "https://cdn.m3u.cl/logo/1742_Latina_Noticias.png",
-      "latency_ms": 1037,
+      "latency_ms": 1192,
       "player_url": "tv.html?ch=latinanoticias",
       "stream_url": "https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/latinanoticias/latinanoticias.smil/playlist.m3u8",
       "backup_urls": []
@@ -719,7 +705,7 @@
       "quality": "1080p",
       "color": "#a855f7",
       "logo": "https://cdn.m3u.cl/logo/1742_Latina_Noticias.png",
-      "latency_ms": 967,
+      "latency_ms": 2194,
       "player_url": "https://dai.google.com/linear/hls/event/oYQGDqEGTmGdHE_fz9oLlg/master.m3u8",
       "stream_url": "https://dai.google.com/linear/hls/event/oYQGDqEGTmGdHE_fz9oLlg/master.m3u8",
       "backup_urls": []
@@ -731,7 +717,7 @@
       "quality": "1080p",
       "color": "#dc2626",
       "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/TV_Per%C3%BA_Noticias_-_2019_logo.png/960px-TV_Per%C3%BA_Noticias_-_2019_logo.png",
-      "latency_ms": 42,
+      "latency_ms": 968,
       "player_url": "http://190.93.224.42/TV-PERU-NOTICIAS/index.m3u8",
       "stream_url": "http://190.93.224.42/TV-PERU-NOTICIAS/index.m3u8",
       "backup_urls": []
@@ -743,7 +729,7 @@
       "quality": "1080p",
       "color": "#e11d48",
       "logo": "https://i.imgur.com/pu0BSB7.png",
-      "latency_ms": 1540,
+      "latency_ms": 621,
       "player_url": "https://streamtv.onliv3.online:1936/exito-tv/exito-tv/playlist.m3u8",
       "stream_url": "https://streamtv.onliv3.online:1936/exito-tv/exito-tv/playlist.m3u8",
       "backup_urls": [
@@ -757,7 +743,7 @@
       "quality": "1080p",
       "color": "#2dd4bf",
       "logo": "https://upload.wikimedia.org/wikipedia/commons/5/56/ATV%2B_logo_2020.png",
-      "latency_ms": 41,
+      "latency_ms": 957,
       "player_url": "http://190.93.224.42/ATV-PLUS/index.m3u8",
       "stream_url": "http://190.93.224.42/ATV-PLUS/index.m3u8",
       "backup_urls": []
@@ -769,7 +755,7 @@
       "quality": "1080p",
       "color": "#f97316",
       "logo": "https://i.imgur.com/vBpxX4S.png",
-      "latency_ms": 39,
+      "latency_ms": 969,
       "player_url": "http://190.93.224.42/PBO/index.m3u8",
       "stream_url": "http://190.93.224.42/PBO/index.m3u8",
       "backup_urls": []
@@ -781,7 +767,7 @@
       "quality": "720p",
       "color": "#22c55e",
       "logo": "https://cdn.m3u.cl/logo/684_Nativa.png",
-      "latency_ms": 189,
+      "latency_ms": 3027,
       "player_url": "https://oneplay.iptvperu.tv:1936/static/nativa1.stream/playlist.m3u8",
       "stream_url": "https://oneplay.iptvperu.tv:1936/static/nativa1.stream/playlist.m3u8",
       "backup_urls": [
@@ -795,7 +781,7 @@
       "quality": "1080p",
       "color": "#06b6d4",
       "logo": "https://i.imgur.com/Zt3iE86.png",
-      "latency_ms": 737,
+      "latency_ms": 654,
       "player_url": "http://186.33.57.100:8000/play/a2m7/index.m3u8",
       "stream_url": "http://186.33.57.100:8000/play/a2m7/index.m3u8",
       "backup_urls": []
@@ -807,7 +793,7 @@
       "quality": "1080p",
       "color": "#6366f1",
       "logo": "https://cdn.m3u.cl/logo/1741_Latina_Clasicos.png",
-      "latency_ms": 979,
+      "latency_ms": 1678,
       "player_url": "https://redirector.rudo.video/hls-video/plus226/latina2/latina2.smil/playlist.m3u8",
       "stream_url": "https://redirector.rudo.video/hls-video/plus226/latina2/latina2.smil/playlist.m3u8",
       "backup_urls": []
@@ -819,21 +805,9 @@
       "quality": "720p",
       "color": "#f43f5e",
       "logo": "https://cdn.m3u.cl/logo/696_Cultura_24_TV.png",
-      "latency_ms": 1770,
+      "latency_ms": 850,
       "player_url": "https://www.opencaster.com/resources/hls_stream/cultura24.m3u8",
       "stream_url": "https://www.opencaster.com/resources/hls_stream/cultura24.m3u8",
-      "backup_urls": []
-    },
-    {
-      "id": "westperu",
-      "name": "WEST Perú",
-      "category": "NACIONAL",
-      "quality": "1080p",
-      "color": "#94a3b8",
-      "logo": "https://aptcperu.org/wp-content/uploads/2026/04/logoMesa-de-trabajo-1-copia-5.png",
-      "latency_ms": 336,
-      "player_url": "https://cablered.iptvperu.tv:1936/cablered/west/playlist.m3u8",
-      "stream_url": "https://cablered.iptvperu.tv:1936/cablered/west/playlist.m3u8",
       "backup_urls": []
     },
     {
@@ -843,7 +817,7 @@
       "quality": "1080p",
       "color": "#22c55e",
       "logo": "https://i.imgur.com/Lid5RTv.png",
-      "latency_ms": 466,
+      "latency_ms": 2235,
       "player_url": "https://live.ondadigitaltv.com/RADIOODTV/index.m3u8",
       "stream_url": "https://live.ondadigitaltv.com/RADIOODTV/index.m3u8",
       "backup_urls": []
@@ -855,7 +829,7 @@
       "quality": "720p",
       "color": "#38bdf8",
       "logo": "https://i.imgur.com/nr4ctt4.png",
-      "latency_ms": 897,
+      "latency_ms": 565,
       "player_url": "https://videoserver.tmcreativos.com:19360/tvcosmos/tvcosmos.m3u8",
       "stream_url": "https://videoserver.tmcreativos.com:19360/tvcosmos/tvcosmos.m3u8",
       "backup_urls": []
@@ -867,7 +841,7 @@
       "quality": "720p",
       "color": "#eab308",
       "logo": "https://i.imgur.com/m50qAVY.png",
-      "latency_ms": 1014,
+      "latency_ms": 301,
       "player_url": "https://k20.usastreams.com:8081/tvperuanisima/index.m3u8",
       "stream_url": "https://k20.usastreams.com:8081/tvperuanisima/index.m3u8",
       "backup_urls": []
