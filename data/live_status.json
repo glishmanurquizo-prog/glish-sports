@@ -1,6 +1,6 @@
 {
-  "generated_at_iso": "2026-12-27T15:38:16-05:00",
-  "generated_at_lima": "27/12/2026 15:38:16",
+  "generated_at_iso": "2026-12-27T19:16:13-05:00",
+  "generated_at_lima": "27/12/2026 19:16:13",
   "discovery_status": "ok",
   "discovered_count": 12,
   "fallback_search": {
@@ -17,8 +17,8 @@
     "status_code": 200,
     "final_url": "https://pelotatv.live/",
     "title": "Ver Fútbol en Vivo Hoy Gratis HD y Canales | Pelota TV",
-    "ok_streak": 16,
-    "latency_ms": 107
+    "ok_streak": 17,
+    "latency_ms": 185
   },
   "mirrors": [
     {
@@ -31,8 +31,8 @@
       "status_code": 200,
       "final_url": "https://pelotatv.live/",
       "title": "Ver Fútbol en Vivo Hoy Gratis HD y Canales | Pelota TV",
-      "ok_streak": 16,
-      "latency_ms": 107
+      "ok_streak": 17,
+      "latency_ms": 185
     },
     {
       "id": "futbol-libretv.lat",
@@ -44,8 +44,8 @@
       "status_code": 200,
       "final_url": "https://futbol-libretv.lat/",
       "title": "Fútbol Libre TV – Partidos de Hoy en Vivo, ESPN y Fútbol Gratis",
-      "ok_streak": 16,
-      "latency_ms": 519
+      "ok_streak": 17,
+      "latency_ms": 209
     },
     {
       "id": "futbol-libre.com",
@@ -57,8 +57,8 @@
       "status_code": 200,
       "final_url": "https://futbol-libre.com/",
       "title": "Fútbol Libre TV - Canales deportivos y partidos de fútbol",
-      "ok_streak": 16,
-      "latency_ms": 730
+      "ok_streak": 17,
+      "latency_ms": 745
     },
     {
       "id": "pelotalibre.soccer",
@@ -70,8 +70,8 @@
       "status_code": 200,
       "final_url": "https://pelotalibre.soccer/",
       "title": "Pelota Libre hoy: partidos en vivo y dónde verlos legal",
-      "ok_streak": 13,
-      "latency_ms": 1058
+      "ok_streak": 14,
+      "latency_ms": 1088
     },
     {
       "id": "pelotacriolla.com",
@@ -83,8 +83,8 @@
       "status_code": 200,
       "final_url": "https://pelotasenjuego.es/",
       "title": "Pelota Libre TV · Ver Fútbol en Vivo Gratis Hoy en HD",
-      "ok_streak": 13,
-      "latency_ms": 1233
+      "ok_streak": 14,
+      "latency_ms": 1170
     },
     {
       "id": "pelotalibres.cam",
@@ -96,8 +96,8 @@
       "status_code": 200,
       "final_url": "https://pelotalibres.cam/",
       "title": "Pelota Libre: Canales deportivos y partidos de fútbol en vivo",
-      "ok_streak": 13,
-      "latency_ms": 1988
+      "ok_streak": 14,
+      "latency_ms": 3922
     },
     {
       "id": "futbollibre.net.ar",
@@ -109,8 +109,8 @@
       "status_code": 200,
       "final_url": "https://futbollibre.net.ar/",
       "title": "Fútbol Libre Hoy: Agenda, Horarios y Canales en Vivo",
-      "ok_streak": 4,
-      "latency_ms": 511
+      "ok_streak": 5,
+      "latency_ms": 483
     },
     {
       "id": "envivo-futbollibre.lat",
@@ -122,8 +122,8 @@
       "status_code": 200,
       "final_url": "https://envivo-futbollibre.lat/",
       "title": "Futbol Libre hoy: horarios y canales oficiales",
-      "ok_streak": 4,
-      "latency_ms": 1667
+      "ok_streak": 5,
+      "latency_ms": 1647
     },
     {
       "id": "pelotalibre.si",
@@ -136,7 +136,7 @@
       "final_url": "https://pelotalibre.si/",
       "title": "Pelota Libre – Fútbol en Vivo y Partidos de Hoy",
       "ok_streak": 1,
-      "latency_ms": 230
+      "latency_ms": 186
     },
     {
       "id": "futbol-libre.tv",
@@ -149,20 +149,20 @@
       "final_url": "https://futbol-libre.tv/",
       "title": "Fútbol Libre TV - Agenda de Fútbol en Vivo y Canales Deportivos HD",
       "ok_streak": 1,
-      "latency_ms": 713
+      "latency_ms": 875
     },
     {
-      "id": "futbollibre.com.ro",
-      "domain": "futbollibre.com.ro",
-      "name": "futbollibre.com.ro",
-      "url": "https://futbollibre.com.ro/",
+      "id": "futbol-libretv.tech",
+      "domain": "futbol-libretv.tech",
+      "name": "futbol-libretv.tech",
+      "url": "https://futbol-libretv.tech/",
       "origin": "discovered",
       "status": "online",
       "status_code": 200,
-      "final_url": "https://futbollibre.com.ro/",
-      "title": "Fútbol Libre - Partidos de Fútbol en Vivo en Argentina",
+      "final_url": "https://futbol-libretv.tech/",
+      "title": "Fútbol Libre TV en Vivo: Partidos de Hoy en Vivo Gratis y Canales",
       "ok_streak": 1,
-      "latency_ms": 929
+      "latency_ms": 4185
     },
     {
       "id": "pelotalibre.cx",
@@ -175,81 +175,10 @@
       "final_url": "https://pelotalibre.cx/",
       "title": "Pelota Libre TV | Partidos en Vivo y Canales Deportivos HD",
       "ok_streak": 1,
-      "latency_ms": 1884
-    },
-    {
-      "id": "pelotalibre.cyou",
-      "domain": "pelotalibre.cyou",
-      "name": "pelotalibre.cyou",
-      "url": "https://pelotalibre.cyou/",
-      "origin": "discovered",
-      "status": "offline",
-      "status_code": null,
-      "final_url": "https://pelotalibre.cyou/",
-      "title": "",
-      "ok_streak": 0,
-      "latency_ms": 6556
+      "latency_ms": 13167
     }
   ],
   "matches": [
-    {
-      "league": "Premier League",
-      "home": "Crystal Palace",
-      "away": "Arsenal",
-      "home_short": "C Palace",
-      "away_short": "Arsenal",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
-      "home_color": "#0202fb",
-      "away_color": "#e20520",
-      "venue": "Selhurst Park",
-      "home_score": "0",
-      "away_score": "1",
-      "time_lima": "14:00",
-      "status": "LIVE",
-      "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
-      "league_slug": "eng.1",
-      "event_id": "401878735",
-      "clock": "80'",
-      "is_featured": true,
-      "featured_tier": "club",
-      "match_availability": "available",
-      "match_notice": "4 opciones directas encontradas",
-      "options": [
-        {
-          "id": "option-1",
-          "label": "Opción 1 · ESPN",
-          "channel_hint": "ESPN",
-          "mirror_domain": "futbol-libre.com",
-          "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWVzcG4=",
-          "latency_ms": 730
-        },
-        {
-          "id": "option-2",
-          "label": "Opción 2 · Disney+",
-          "channel_hint": "Disney+",
-          "mirror_domain": "futbol-libre.com",
-          "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPWRpc25leTk=",
-          "latency_ms": 730
-        },
-        {
-          "id": "option-3",
-          "label": "Opción 3 · ESPN Movil",
-          "channel_hint": "ESPN Movil",
-          "mirror_domain": "futbol-libre.com",
-          "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly93d3cuZ29scGVydXR2Lnh5ei9zdzMuaHRtbD9nZXQ9aHR0cHM6Ly93d3cuZ29scGVydXR2Lnh5ei9yZXByby9lc3BubW92aWwuaHRtbA==",
-          "latency_ms": 730
-        },
-        {
-          "id": "option-4",
-          "label": "Opción 4 · Telemundo",
-          "channel_hint": "Telemundo",
-          "mirror_domain": "futbol-libre.com",
-          "url": "https://futbol-libre.com/embed/eventos.html?r=aHR0cHM6Ly9sYTE4dHYuc3Uvdml2by9jYW5hbC5waHA/c3RyZWFtPXRlbGVtdW5kbw==",
-          "latency_ms": 730
-        }
-      ]
-    },
     {
       "league": "Premier League",
       "home": "Coventry City",
@@ -293,6 +222,31 @@
       "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
       "league_slug": "eng.1",
       "event_id": "401879195",
+      "clock": "90'+6'",
+      "is_featured": true,
+      "featured_tier": "club",
+      "match_availability": "not_found",
+      "match_notice": "El partido ya finalizó",
+      "options": []
+    },
+    {
+      "league": "Premier League",
+      "home": "Crystal Palace",
+      "away": "Arsenal",
+      "home_short": "C Palace",
+      "away_short": "Arsenal",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+      "home_color": "#0202fb",
+      "away_color": "#e20520",
+      "venue": "Selhurst Park",
+      "home_score": "1",
+      "away_score": "1",
+      "time_lima": "14:00",
+      "status": "FINISHED",
+      "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
+      "league_slug": "eng.1",
+      "event_id": "401878735",
       "clock": "90'+6'",
       "is_featured": true,
       "featured_tier": "club",
