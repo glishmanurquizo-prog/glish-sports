@@ -1,6 +1,6 @@
 {
-  "generated_at_iso": "2026-12-30T12:52:13-05:00",
-  "generated_at_lima": "30/12/2026 12:52:13",
+  "generated_at_iso": "2026-12-30T18:04:17-05:00",
+  "generated_at_lima": "30/12/2026 18:04:17",
   "discovery_status": "rate_limited",
   "discovered_count": 18,
   "fallback_search": {
@@ -18,8 +18,8 @@
     "status_code": 200,
     "final_url": "https://pelotatv.live/",
     "title": "Ver Fútbol en Vivo Hoy Gratis HD y Canales | Pelota TV",
-    "ok_streak": 29,
-    "latency_ms": 201
+    "ok_streak": 30,
+    "latency_ms": 244
   },
   "mirrors": [
     {
@@ -33,8 +33,8 @@
       "status_code": 200,
       "final_url": "https://pelotatv.live/",
       "title": "Ver Fútbol en Vivo Hoy Gratis HD y Canales | Pelota TV",
-      "ok_streak": 29,
-      "latency_ms": 201
+      "ok_streak": 30,
+      "latency_ms": 244
     },
     {
       "family": "futbol_libre",
@@ -47,8 +47,8 @@
       "status_code": 200,
       "final_url": "https://futbol-libre.com/",
       "title": "Fútbol Libre TV - Canales deportivos y partidos de fútbol",
-      "ok_streak": 29,
-      "latency_ms": 498
+      "ok_streak": 30,
+      "latency_ms": 471
     },
     {
       "family": "futbol_libre",
@@ -61,22 +61,8 @@
       "status_code": 200,
       "final_url": "https://futbol-libretv.lat/",
       "title": "Fútbol Libre TV – Partidos de Hoy en Vivo, ESPN y Fútbol Gratis",
-      "ok_streak": 29,
-      "latency_ms": 705
-    },
-    {
-      "family": "pelota_libre",
-      "id": "pelotalibre.soccer",
-      "domain": "pelotalibre.soccer",
-      "name": "pelotalibre.soccer",
-      "url": "https://pelotalibre.soccer/",
-      "origin": "memory",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://pelotalibre.soccer/",
-      "title": "Pelota Libre hoy: partidos en vivo y dónde verlos legal",
-      "ok_streak": 26,
-      "latency_ms": 761
+      "ok_streak": 30,
+      "latency_ms": 580
     },
     {
       "family": "pelota_libre",
@@ -89,8 +75,22 @@
       "status_code": 200,
       "final_url": "https://pelotasenjuego.es/",
       "title": "Pelota Libre TV · Ver Fútbol en Vivo Gratis Hoy en HD",
-      "ok_streak": 26,
-      "latency_ms": 868
+      "ok_streak": 27,
+      "latency_ms": 849
+    },
+    {
+      "family": "pelota_libre",
+      "id": "pelotalibre.soccer",
+      "domain": "pelotalibre.soccer",
+      "name": "pelotalibre.soccer",
+      "url": "https://pelotalibre.soccer/",
+      "origin": "memory",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://pelotalibre.soccer/",
+      "title": "Pelota Libre hoy: partidos en vivo y dónde verlos legal",
+      "ok_streak": 27,
+      "latency_ms": 979
     },
     {
       "family": "pelota_libre",
@@ -103,8 +103,8 @@
       "status_code": 200,
       "final_url": "https://pelotalibres.cam/",
       "title": "Pelota Libre: Canales deportivos y partidos de fútbol en vivo",
-      "ok_streak": 26,
-      "latency_ms": 1224
+      "ok_streak": 27,
+      "latency_ms": 1261
     },
     {
       "family": "futbol_libre",
@@ -117,8 +117,8 @@
       "status_code": 200,
       "final_url": "https://futbollibre.net.ar/",
       "title": "Fútbol Libre Hoy: Agenda, Horarios y Canales en Vivo",
-      "ok_streak": 17,
-      "latency_ms": 699
+      "ok_streak": 18,
+      "latency_ms": 615
     },
     {
       "family": "futbol_libre",
@@ -131,8 +131,8 @@
       "status_code": 200,
       "final_url": "https://envivo-futbollibre.lat/",
       "title": "Futbol Libre hoy: horarios y canales oficiales",
-      "ok_streak": 17,
-      "latency_ms": 1534
+      "ok_streak": 18,
+      "latency_ms": 1530
     },
     {
       "family": "otros_deportes",
@@ -145,8 +145,8 @@
       "status_code": 200,
       "final_url": "https://television-libre.vercel.app/",
       "title": "Televisión Libre - TV Argentina Gratis Online",
-      "ok_streak": 12,
-      "latency_ms": 270
+      "ok_streak": 13,
+      "latency_ms": 144
     },
     {
       "family": "roja_directa",
@@ -159,8 +159,8 @@
       "status_code": 200,
       "final_url": "https://www.roja-directa-es.com/",
       "title": "Rojadirecta | Fútbol hoy en TV y horarios en España",
-      "ok_streak": 12,
-      "latency_ms": 363
+      "ok_streak": 13,
+      "latency_ms": 326
     },
     {
       "family": "roja_directa",
@@ -173,22 +173,8 @@
       "status_code": 200,
       "final_url": "https://rojadirectamax.com/",
       "title": "Roja Directa | Tarjeta Roja | Fútbol En Vivo",
-      "ok_streak": 12,
-      "latency_ms": 407
-    },
-    {
-      "family": "pirlo_tv",
-      "id": "pirlotvfutbol.com",
-      "domain": "pirlotvfutbol.com",
-      "name": "pirlotvfutbol.com",
-      "url": "https://pirlotvfutbol.com/",
-      "origin": "memory",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://pirlotvfutbol.com/",
-      "title": "Pirlo TV — Fútbol en Vivo Hoy: Champions, LaLiga y Premier League",
-      "ok_streak": 12,
-      "latency_ms": 481
+      "ok_streak": 13,
+      "latency_ms": 399
     },
     {
       "family": "futbol_libre",
@@ -201,36 +187,22 @@
       "status_code": 200,
       "final_url": "https://futbol-libre.tv/",
       "title": "Fútbol Libre TV - Agenda de Fútbol en Vivo y Canales Deportivos HD",
-      "ok_streak": 12,
-      "latency_ms": 505
+      "ok_streak": 13,
+      "latency_ms": 467
     },
     {
-      "family": "roja_directa",
-      "id": "rojadirectaar.com",
-      "domain": "rojadirectaar.com",
-      "name": "rojadirectaar.com",
-      "url": "https://rojadirectaar.com/",
+      "family": "pirlo_tv",
+      "id": "pirlotvfutbol.com",
+      "domain": "pirlotvfutbol.com",
+      "name": "pirlotvfutbol.com",
+      "url": "https://pirlotvfutbol.com/",
       "origin": "memory",
       "status": "online",
       "status_code": 200,
-      "final_url": "https://rojadirectaar.com/",
-      "title": "Roja Directa TV - Canales y Partidos de fútbol argentino online",
-      "ok_streak": 12,
-      "latency_ms": 553
-    },
-    {
-      "family": "otros_deportes",
-      "id": "rusticotv.st",
-      "domain": "rusticotv.st",
-      "name": "rusticotv.st",
-      "url": "https://rusticotv.st/",
-      "origin": "memory",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://rusticotv.st/",
-      "title": "Rustico TV - Fútbol en la MEJOR CALIDAD",
-      "ok_streak": 12,
-      "latency_ms": 581
+      "final_url": "https://pirlotvfutbol.com/",
+      "title": "Pirlo TV — Fútbol en Vivo Hoy: Champions, LaLiga y Premier League",
+      "ok_streak": 13,
+      "latency_ms": 480
     },
     {
       "family": "roja_directa",
@@ -243,36 +215,50 @@
       "status_code": 200,
       "final_url": "https://rojadirectas.net/",
       "title": "Roja Directa TV - Fútbol en Vivo y Canales Deportivos HD",
-      "ok_streak": 12,
-      "latency_ms": 585
+      "ok_streak": 13,
+      "latency_ms": 520
     },
     {
-      "family": "tarjeta_roja",
-      "id": "tarjetaroja.si",
-      "domain": "tarjetaroja.si",
-      "name": "tarjetaroja.si",
-      "url": "https://tarjetaroja.si/",
+      "family": "otros_deportes",
+      "id": "rusticotv.st",
+      "domain": "rusticotv.st",
+      "name": "rusticotv.st",
+      "url": "https://rusticotv.st/",
       "origin": "memory",
       "status": "online",
       "status_code": 200,
-      "final_url": "https://tarjetaroja.si/",
-      "title": "Tarjetaroja | Roja Directa, Pirlo TV y Elite Gol",
-      "ok_streak": 12,
-      "latency_ms": 634
+      "final_url": "https://rusticotv.st/",
+      "title": "Rustico TV - Fútbol en la MEJOR CALIDAD",
+      "ok_streak": 13,
+      "latency_ms": 524
     },
     {
-      "family": "tarjeta_roja",
-      "id": "tarjetaroja.com.pk",
-      "domain": "tarjetaroja.com.pk",
-      "name": "tarjetaroja.com.pk",
-      "url": "https://tarjetaroja.com.pk/",
+      "family": "roja_directa",
+      "id": "rojadirectaar.com",
+      "domain": "rojadirectaar.com",
+      "name": "rojadirectaar.com",
+      "url": "https://rojadirectaar.com/",
       "origin": "memory",
       "status": "online",
       "status_code": 200,
-      "final_url": "https://tarjetaroja.com.pk/",
-      "title": "Tarjetaroja | Roja Directa, Pirlo TV y Elite Gol",
-      "ok_streak": 12,
-      "latency_ms": 685
+      "final_url": "https://rojadirectaar.com/",
+      "title": "Roja Directa TV - Canales y Partidos de fútbol argentino online",
+      "ok_streak": 13,
+      "latency_ms": 538
+    },
+    {
+      "family": "roja_directa",
+      "id": "rojadirectaplay.la",
+      "domain": "rojadirectaplay.la",
+      "name": "rojadirectaplay.la",
+      "url": "https://rojadirectaplay.la/",
+      "origin": "memory",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://rojadirectaplay.la/default.php",
+      "title": "Roja Directa | Tarjeta Roja | Partidos de Fútbol En Vivo",
+      "ok_streak": 13,
+      "latency_ms": 714
     },
     {
       "family": "tarjeta_roja",
@@ -285,50 +271,36 @@
       "status_code": 200,
       "final_url": "https://rojatarjeta.com/main.php",
       "title": "Tarjeta Roja | Roja Directa | Fútbol En Vivo",
-      "ok_streak": 12,
-      "latency_ms": 747
+      "ok_streak": 13,
+      "latency_ms": 742
     },
     {
-      "family": "roja_directa",
-      "id": "rojadirectaplay.la",
-      "domain": "rojadirectaplay.la",
-      "name": "rojadirectaplay.la",
-      "url": "https://rojadirectaplay.la/",
+      "family": "tarjeta_roja",
+      "id": "tarjetaroja.si",
+      "domain": "tarjetaroja.si",
+      "name": "tarjetaroja.si",
+      "url": "https://tarjetaroja.si/",
       "origin": "memory",
       "status": "online",
       "status_code": 200,
-      "final_url": "https://rojadirectaplay.la/main.php",
-      "title": "Roja Directa | Tarjeta Roja | Partidos de Fútbol En Vivo",
-      "ok_streak": 12,
-      "latency_ms": 762
+      "final_url": "https://tarjetaroja.si/",
+      "title": "Tarjetaroja | Roja Directa, Pirlo TV y Elite Gol",
+      "ok_streak": 13,
+      "latency_ms": 818
     },
     {
-      "family": "roja_directa",
-      "id": "rojadirectaplay.org",
-      "domain": "rojadirectaplay.org",
-      "name": "rojadirectaplay.org",
-      "url": "https://rojadirectaplay.org/",
+      "family": "tarjeta_roja",
+      "id": "tarjetaroja.com.pk",
+      "domain": "tarjetaroja.com.pk",
+      "name": "tarjetaroja.com.pk",
+      "url": "https://tarjetaroja.com.pk/",
       "origin": "memory",
       "status": "online",
       "status_code": 200,
-      "final_url": "https://rojadirectaplay.org/home.php",
-      "title": "Roja Directa: Tarjeta Roja TV, Deportes y más",
-      "ok_streak": 12,
-      "latency_ms": 880
-    },
-    {
-      "family": "pelota_libre",
-      "id": "pelotalibre.cx",
-      "domain": "pelotalibre.cx",
-      "name": "pelotalibre.cx",
-      "url": "https://pelotalibre.cx/",
-      "origin": "memory",
-      "status": "online",
-      "status_code": 200,
-      "final_url": "https://pelotalibre.cx/",
-      "title": "Pelota Libre TV | Partidos en Vivo y Canales Deportivos HD",
-      "ok_streak": 12,
-      "latency_ms": 1130
+      "final_url": "https://tarjetaroja.com.pk/",
+      "title": "Tarjetaroja | Roja Directa, Pirlo TV y Elite Gol",
+      "ok_streak": 13,
+      "latency_ms": 844
     },
     {
       "family": "pirlo_tv",
@@ -341,8 +313,22 @@
       "status_code": 200,
       "final_url": "https://pirlo-tv.co/",
       "title": "Pirlo TV | Fútbol en Vivo y Partidos de Hoy",
-      "ok_streak": 12,
-      "latency_ms": 1179
+      "ok_streak": 13,
+      "latency_ms": 1166
+    },
+    {
+      "family": "pelota_libre",
+      "id": "pelotalibre.cx",
+      "domain": "pelotalibre.cx",
+      "name": "pelotalibre.cx",
+      "url": "https://pelotalibre.cx/",
+      "origin": "memory",
+      "status": "online",
+      "status_code": 200,
+      "final_url": "https://pelotalibre.cx/",
+      "title": "Pelota Libre TV | Partidos en Vivo y Canales Deportivos HD",
+      "ok_streak": 13,
+      "latency_ms": 1272
     },
     {
       "family": "roja_directa",
@@ -355,8 +341,8 @@
       "status_code": 200,
       "final_url": "https://rojadirectaya.com/",
       "title": "Roja Directa TV - Canales deportivos y fútbol en vivo gratis",
-      "ok_streak": 10,
-      "latency_ms": 557
+      "ok_streak": 11,
+      "latency_ms": 513
     },
     {
       "family": "pelota_libre",
@@ -369,8 +355,8 @@
       "status_code": 200,
       "final_url": "https://pelotalibre.si/",
       "title": "Pelota Libre – Fútbol en Vivo y Partidos de Hoy",
-      "ok_streak": 9,
-      "latency_ms": 269
+      "ok_streak": 10,
+      "latency_ms": 234
     },
     {
       "family": "futbol_libre",
@@ -383,8 +369,8 @@
       "status_code": 200,
       "final_url": "https://futbol-libretv.tech/",
       "title": "Fútbol Libre TV en Vivo: Partidos de Hoy en Vivo Gratis y Canales",
-      "ok_streak": 9,
-      "latency_ms": 638
+      "ok_streak": 10,
+      "latency_ms": 708
     },
     {
       "family": "pelota_libre",
@@ -397,8 +383,8 @@
       "status_code": 200,
       "final_url": "https://pelotalibrez.com/",
       "title": "Pelota Libre | Sigue Partidos de Fútbol, Ligas y Eventos Deportivos",
-      "ok_streak": 8,
-      "latency_ms": 610
+      "ok_streak": 9,
+      "latency_ms": 580
     },
     {
       "family": "futbol_libre",
@@ -411,16 +397,49 @@
       "status_code": 200,
       "final_url": "https://www.futbollibre.si/",
       "title": "Futbol Libre – Partidos de Hoy y Fútbol en Vivo",
-      "ok_streak": 5,
-      "latency_ms": 209
+      "ok_streak": 6,
+      "latency_ms": 586
+    },
+    {
+      "family": "roja_directa",
+      "id": "rojadirectaplay.org",
+      "domain": "rojadirectaplay.org",
+      "name": "rojadirectaplay.org",
+      "url": "https://rojadirectaplay.org/",
+      "origin": "memory",
+      "status": "offline",
+      "status_code": null,
+      "final_url": "https://rojadirectaplay.org/",
+      "title": "",
+      "ok_streak": 0,
+      "latency_ms": 215
     }
   ],
   "matches": [
     {
       "league": "Premier League",
-      "clock": null,
-      "status_detail": "Wed, December 30th at 2:30 PM EST",
-      "events": [],
+      "clock": "FT",
+      "status_detail": "FT",
+      "events": [
+        {
+          "minute": "12'",
+          "player": "Calvin Bassey",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "minute": "20'",
+          "player": "Piero Hincapié",
+          "team": "away",
+          "type": "goal"
+        },
+        {
+          "minute": "41'",
+          "player": "Christos Tzolis",
+          "team": "away",
+          "type": "goal"
+        }
+      ],
       "home": "Fulham",
       "away": "Arsenal",
       "home_short": "Fulham",
@@ -430,24 +449,37 @@
       "home_color": "#ffffff",
       "away_color": "#e20520",
       "venue": "Craven Cottage",
-      "home_score": null,
-      "away_score": null,
+      "home_score": "1",
+      "away_score": "2",
       "time_lima": "14:30",
-      "status": "UPCOMING",
+      "status": "FINISHED",
       "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
       "league_slug": "eng.1",
       "event_id": "401879191",
       "is_featured": true,
       "featured_tier": "club",
-      "match_availability": "pending_kickoff",
-      "match_notice": "Aún no aparece en la agenda de las señales · suele habilitarse 15–30 min antes del inicio",
+      "match_availability": "not_found",
+      "match_notice": "El partido ya finalizó",
       "options": []
     },
     {
       "league": "Premier League",
-      "clock": null,
-      "status_detail": "Wed, December 30th at 2:30 PM EST",
-      "events": [],
+      "clock": "FT",
+      "status_detail": "FT",
+      "events": [
+        {
+          "minute": "2'",
+          "player": "Marcus Rashford",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "minute": "67'",
+          "player": "Bruno Fernandes",
+          "team": "home",
+          "type": "goal"
+        }
+      ],
       "home": "Manchester United",
       "away": "Sunderland",
       "home_short": "Man Utd",
@@ -457,24 +489,55 @@
       "home_color": "#da020e",
       "away_color": "#EB172B",
       "venue": "Old Trafford",
-      "home_score": null,
-      "away_score": null,
+      "home_score": "2",
+      "away_score": "0",
       "time_lima": "14:30",
-      "status": "UPCOMING",
+      "status": "FINISHED",
       "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
       "league_slug": "eng.1",
       "event_id": "401879188",
       "is_featured": true,
       "featured_tier": "club",
-      "match_availability": "pending_kickoff",
-      "match_notice": "Aún no aparece en la agenda de las señales · suele habilitarse 15–30 min antes del inicio",
+      "match_availability": "not_found",
+      "match_notice": "El partido ya finalizó",
       "options": []
     },
     {
       "league": "Premier League",
-      "clock": null,
-      "status_detail": "Wed, December 30th at 2:30 PM EST",
-      "events": [],
+      "clock": "FT",
+      "status_detail": "FT",
+      "events": [
+        {
+          "minute": "5'",
+          "player": "Jaidon Anthony",
+          "team": "away",
+          "type": "goal"
+        },
+        {
+          "minute": "27'",
+          "player": "Jack Rudoni",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "minute": "45'",
+          "player": "Igor Thiago",
+          "team": "away",
+          "type": "goal"
+        },
+        {
+          "minute": "66'",
+          "player": "Frank Onyeka",
+          "team": "home",
+          "type": "red_card"
+        },
+        {
+          "minute": "87'",
+          "player": "Fábio Carvalho",
+          "team": "away",
+          "type": "goal"
+        }
+      ],
       "home": "Coventry City",
       "away": "Brentford",
       "home_short": "Coventry",
@@ -484,24 +547,37 @@
       "home_color": "#87cced",
       "away_color": "#f42727",
       "venue": "Coventry Building Society Arena",
-      "home_score": null,
-      "away_score": null,
+      "home_score": "1",
+      "away_score": "3",
       "time_lima": "14:30",
-      "status": "UPCOMING",
+      "status": "FINISHED",
       "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
       "league_slug": "eng.1",
       "event_id": "401878730",
       "is_featured": false,
       "featured_tier": null,
-      "match_availability": "pending_kickoff",
-      "match_notice": "Aún no aparece en la agenda de las señales · suele habilitarse 15–30 min antes del inicio",
+      "match_availability": "not_found",
+      "match_notice": "El partido ya finalizó",
       "options": []
     },
     {
       "league": "Premier League",
-      "clock": null,
-      "status_detail": "Wed, December 30th at 2:30 PM EST",
-      "events": [],
+      "clock": "FT",
+      "status_detail": "FT",
+      "events": [
+        {
+          "minute": "72'",
+          "player": "David Brooks",
+          "team": "away",
+          "type": "goal"
+        },
+        {
+          "minute": "90'+2'",
+          "player": "Justin Kluivert",
+          "team": "away",
+          "type": "goal"
+        }
+      ],
       "home": "Crystal Palace",
       "away": "AFC Bournemouth",
       "home_short": "C Palace",
@@ -511,24 +587,55 @@
       "home_color": "#0202fb",
       "away_color": "#f42727",
       "venue": "Selhurst Park",
-      "home_score": null,
-      "away_score": null,
+      "home_score": "0",
+      "away_score": "2",
       "time_lima": "14:30",
-      "status": "UPCOMING",
+      "status": "FINISHED",
       "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
       "league_slug": "eng.1",
       "event_id": "401879193",
       "is_featured": false,
       "featured_tier": null,
-      "match_availability": "pending_kickoff",
-      "match_notice": "Aún no aparece en la agenda de las señales · suele habilitarse 15–30 min antes del inicio",
+      "match_availability": "not_found",
+      "match_notice": "El partido ya finalizó",
       "options": []
     },
     {
       "league": "Premier League",
-      "clock": null,
-      "status_detail": "Wed, December 30th at 2:30 PM EST",
-      "events": [],
+      "clock": "FT",
+      "status_detail": "FT",
+      "events": [
+        {
+          "minute": "10'",
+          "player": "Harvey Barnes",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "minute": "20'",
+          "player": "Harvey Barnes",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "minute": "49'",
+          "player": "Liam Delap",
+          "team": "away",
+          "type": "goal"
+        },
+        {
+          "minute": "62'",
+          "player": "Morgan Gibbs-White",
+          "team": "away",
+          "type": "goal"
+        },
+        {
+          "minute": "90'+3'",
+          "player": "Dan Burn",
+          "team": "home",
+          "type": "red_card"
+        }
+      ],
       "home": "Newcastle United",
       "away": "Nottingham Forest",
       "home_short": "Newcastle",
@@ -538,24 +645,73 @@
       "home_color": "#000000",
       "away_color": "#c8102e",
       "venue": "St. James' Park",
-      "home_score": null,
-      "away_score": null,
+      "home_score": "2",
+      "away_score": "2",
       "time_lima": "14:30",
-      "status": "UPCOMING",
+      "status": "FINISHED",
       "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
       "league_slug": "eng.1",
       "event_id": "401879187",
       "is_featured": false,
       "featured_tier": null,
-      "match_availability": "pending_kickoff",
-      "match_notice": "Aún no aparece en la agenda de las señales · suele habilitarse 15–30 min antes del inicio",
+      "match_availability": "not_found",
+      "match_notice": "El partido ya finalizó",
       "options": []
     },
     {
       "league": "Premier League",
-      "clock": null,
-      "status_detail": "Wed, December 30th at 3:15 PM EST",
-      "events": [],
+      "clock": "FT",
+      "status_detail": "FT",
+      "events": [
+        {
+          "minute": "21'",
+          "player": "Pau Torres",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "minute": "26'",
+          "player": "John McGinn",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "minute": "40'",
+          "player": "Tyrone Mings",
+          "team": "home",
+          "type": "red_card"
+        },
+        {
+          "minute": "45'+8'",
+          "player": "Trey Nyoni",
+          "team": "away",
+          "type": "goal"
+        },
+        {
+          "minute": "62'",
+          "player": "Alexis Mac Allister",
+          "team": "away",
+          "type": "goal"
+        },
+        {
+          "minute": "71'",
+          "player": "Federico Chiesa",
+          "team": "away",
+          "type": "goal"
+        },
+        {
+          "minute": "87'",
+          "player": "Lewis Koumas",
+          "team": "away",
+          "type": "goal"
+        },
+        {
+          "minute": "89'",
+          "player": "Florian Wirtz",
+          "team": "away",
+          "type": "goal"
+        }
+      ],
       "home": "Aston Villa",
       "away": "Liverpool",
       "home_short": "Aston Villa",
@@ -565,24 +721,49 @@
       "home_color": "#660e36",
       "away_color": "#d11317",
       "venue": "Villa Park",
-      "home_score": null,
-      "away_score": null,
+      "home_score": "2",
+      "away_score": "5",
       "time_lima": "15:15",
-      "status": "UPCOMING",
+      "status": "FINISHED",
       "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
       "league_slug": "eng.1",
       "event_id": "401879194",
       "is_featured": true,
       "featured_tier": "club",
-      "match_availability": "pending_kickoff",
-      "match_notice": "Aún no aparece en la agenda de las señales · suele habilitarse 15–30 min antes del inicio",
+      "match_availability": "not_found",
+      "match_notice": "El partido ya finalizó",
       "options": []
     },
     {
       "league": "Premier League",
-      "clock": null,
-      "status_detail": "Wed, December 30th at 3:15 PM EST",
-      "events": [],
+      "clock": "FT",
+      "status_detail": "FT",
+      "events": [
+        {
+          "minute": "37'",
+          "player": "Moisés Caicedo",
+          "team": "away",
+          "type": "goal"
+        },
+        {
+          "minute": "50'",
+          "player": "Moisés Caicedo",
+          "team": "away",
+          "type": "goal"
+        },
+        {
+          "minute": "78'",
+          "player": "Morgan Rogers",
+          "team": "away",
+          "type": "goal"
+        },
+        {
+          "minute": "83'",
+          "player": "João Pedro",
+          "team": "away",
+          "type": "goal"
+        }
+      ],
       "home": "Ipswich Town",
       "away": "Chelsea",
       "home_short": "Ipswich",
@@ -592,17 +773,17 @@
       "home_color": "#0000fa",
       "away_color": "#144992",
       "venue": "Portman Road",
-      "home_score": null,
-      "away_score": null,
+      "home_score": "0",
+      "away_score": "4",
       "time_lima": "15:15",
-      "status": "UPCOMING",
+      "status": "FINISHED",
       "league_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
       "league_slug": "eng.1",
       "event_id": "401879189",
       "is_featured": true,
       "featured_tier": "club",
-      "match_availability": "pending_kickoff",
-      "match_notice": "Aún no aparece en la agenda de las señales · suele habilitarse 15–30 min antes del inicio",
+      "match_availability": "not_found",
+      "match_notice": "El partido ya finalizó",
       "options": []
     }
   ],
@@ -641,7 +822,7 @@
       "quality": "1080p",
       "color": "#f97316",
       "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Am%C3%A9rica_HD.svg/960px-Am%C3%A9rica_HD.svg.png",
-      "latency_ms": 812,
+      "latency_ms": 881,
       "player_url": "http://190.93.224.42/AMERICA-TV/index.m3u8",
       "stream_url": "http://190.93.224.42/AMERICA-TV/index.m3u8",
       "backup_urls": [
@@ -655,7 +836,7 @@
       "quality": "1080p",
       "color": "#818cf8",
       "logo": "https://cdn.m3u.cl/logo/1657_Latina.png",
-      "latency_ms": 1646,
+      "latency_ms": 1226,
       "player_url": "tv.html?ch=latina",
       "stream_url": "https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/latina/latina.smil/playlist.m3u8",
       "backup_urls": [
@@ -669,11 +850,11 @@
       "quality": "1080p",
       "color": "#10b981",
       "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/ATV_Peru_2025.svg/960px-ATV_Peru_2025.svg.png",
-      "latency_ms": 745,
-      "player_url": "http://38.250.174.39:8199/play/a03x/index.m3u8",
-      "stream_url": "http://38.250.174.39:8199/play/a03x/index.m3u8",
+      "latency_ms": 870,
+      "player_url": "http://190.93.224.42/ATV/index.m3u8",
+      "stream_url": "http://190.93.224.42/ATV/index.m3u8",
       "backup_urls": [
-        "http://190.93.224.42/ATV/index.m3u8"
+        "http://38.250.174.39:8199/play/a03x/index.m3u8"
       ]
     },
     {
@@ -683,11 +864,11 @@
       "quality": "1080p",
       "color": "#f59e0b",
       "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Logo_Panamericana_2020.png/960px-Logo_Panamericana_2020.png",
-      "latency_ms": 747,
-      "player_url": "http://38.250.174.39:8199/play/a03w/index.m3u8",
-      "stream_url": "http://38.250.174.39:8199/play/a03w/index.m3u8",
+      "latency_ms": 872,
+      "player_url": "http://190.93.224.42/PANAMERICANA/index.m3u8",
+      "stream_url": "http://190.93.224.42/PANAMERICANA/index.m3u8",
       "backup_urls": [
-        "http://190.93.224.42/PANAMERICANA/index.m3u8"
+        "http://38.250.174.39:8199/play/a03w/index.m3u8"
       ]
     },
     {
@@ -697,11 +878,11 @@
       "quality": "1080p",
       "color": "#ef4444",
       "logo": "https://i.imgur.com/6io0IrX.png",
-      "latency_ms": 744,
-      "player_url": "http://38.250.174.39:8199/play/a03n/index.m3u8",
-      "stream_url": "http://38.250.174.39:8199/play/a03n/index.m3u8",
+      "latency_ms": 864,
+      "player_url": "http://190.93.224.42/TV-PERU/index.m3u8",
+      "stream_url": "http://190.93.224.42/TV-PERU/index.m3u8",
       "backup_urls": [
-        "http://190.93.224.42/TV-PERU/index.m3u8"
+        "http://38.250.174.39:8199/play/a03n/index.m3u8"
       ]
     },
     {
@@ -711,7 +892,7 @@
       "quality": "1080p",
       "color": "#facc15",
       "logo": "https://i.imgur.com/bZnDDPH.png",
-      "latency_ms": 793,
+      "latency_ms": 863,
       "player_url": "http://190.93.224.42/WILLAX/index.m3u8",
       "stream_url": "http://190.93.224.42/WILLAX/index.m3u8",
       "backup_urls": [
@@ -725,7 +906,7 @@
       "quality": "1080p",
       "color": "#0ea5e9",
       "logo": "https://i.imgur.com/yuEou9C.png",
-      "latency_ms": 807,
+      "latency_ms": 871,
       "player_url": "http://190.93.224.42/GLOBAL/index.m3u8",
       "stream_url": "http://190.93.224.42/GLOBAL/index.m3u8",
       "backup_urls": [
@@ -739,7 +920,7 @@
       "quality": "1080p",
       "color": "#ec4899",
       "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/LaTele_Per%C3%BA_2018_Logo.png/960px-LaTele_Per%C3%BA_2018_Logo.png",
-      "latency_ms": 808,
+      "latency_ms": 864,
       "player_url": "http://190.93.224.42/LA-TELE/index.m3u8",
       "stream_url": "http://190.93.224.42/LA-TELE/index.m3u8",
       "backup_urls": []
@@ -751,7 +932,7 @@
       "quality": "1080p",
       "color": "#14b8a6",
       "logo": "https://i.imgur.com/LnyVa5H.png",
-      "latency_ms": 795,
+      "latency_ms": 847,
       "player_url": "http://190.93.224.42/ATV-SUR/index.m3u8",
       "stream_url": "http://190.93.224.42/ATV-SUR/index.m3u8",
       "backup_urls": []
@@ -763,12 +944,12 @@
       "quality": "1080p",
       "color": "#38bdf8",
       "logo": "https://upload.wikimedia.org/wikipedia/commons/3/36/RPP_logo.png",
-      "latency_ms": 1121,
+      "latency_ms": 1008,
       "player_url": "tv.html?ch=rpptv",
       "stream_url": "https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/rpptv/rpptv.smil/playlist.m3u8",
       "backup_urls": [
-        "http://38.250.174.39:8199/play/a03y/index.m3u8",
-        "http://190.93.224.42/RPP/index.m3u8"
+        "http://190.93.224.42/RPP/index.m3u8",
+        "http://38.250.174.39:8199/play/a03y/index.m3u8"
       ]
     },
     {
@@ -778,7 +959,7 @@
       "quality": "1080p",
       "color": "#cbd5e1",
       "logo": "https://cdn.m3u.cl/logo/1742_Latina_Noticias.png",
-      "latency_ms": 1072,
+      "latency_ms": 1107,
       "player_url": "tv.html?ch=latinanoticias",
       "stream_url": "https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/latinanoticias/latinanoticias.smil/playlist.m3u8",
       "backup_urls": []
@@ -790,7 +971,7 @@
       "quality": "1080p",
       "color": "#a855f7",
       "logo": "https://cdn.m3u.cl/logo/1742_Latina_Noticias.png",
-      "latency_ms": 475,
+      "latency_ms": 523,
       "player_url": "https://dai.google.com/linear/hls/event/oYQGDqEGTmGdHE_fz9oLlg/master.m3u8",
       "stream_url": "https://dai.google.com/linear/hls/event/oYQGDqEGTmGdHE_fz9oLlg/master.m3u8",
       "backup_urls": []
@@ -802,7 +983,7 @@
       "quality": "HD",
       "color": "#3b82f6",
       "logo": "https://i.imgur.com/Xytvw3J.png",
-      "latency_ms": 445,
+      "latency_ms": 487,
       "player_url": "http://170.244.209.30:8000/play/a1ib/index.m3u8",
       "stream_url": "http://170.244.209.30:8000/play/a1ib/index.m3u8",
       "backup_urls": [
@@ -817,7 +998,7 @@
       "quality": "1080p",
       "color": "#dc2626",
       "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/TV_Per%C3%BA_Noticias_-_2019_logo.png/960px-TV_Per%C3%BA_Noticias_-_2019_logo.png",
-      "latency_ms": 792,
+      "latency_ms": 844,
       "player_url": "http://190.93.224.42/TV-PERU-NOTICIAS/index.m3u8",
       "stream_url": "http://190.93.224.42/TV-PERU-NOTICIAS/index.m3u8",
       "backup_urls": []
@@ -829,7 +1010,7 @@
       "quality": "1080p",
       "color": "#e11d48",
       "logo": "https://i.imgur.com/pu0BSB7.png",
-      "latency_ms": 929,
+      "latency_ms": 643,
       "player_url": "https://streamtv.onliv3.online:1936/exito-tv/exito-tv/playlist.m3u8",
       "stream_url": "https://streamtv.onliv3.online:1936/exito-tv/exito-tv/playlist.m3u8",
       "backup_urls": [
@@ -844,7 +1025,7 @@
       "quality": "1080p",
       "color": "#2dd4bf",
       "logo": "https://upload.wikimedia.org/wikipedia/commons/5/56/ATV%2B_logo_2020.png",
-      "latency_ms": 812,
+      "latency_ms": 842,
       "player_url": "http://190.93.224.42/ATV-PLUS/index.m3u8",
       "stream_url": "http://190.93.224.42/ATV-PLUS/index.m3u8",
       "backup_urls": []
@@ -856,7 +1037,7 @@
       "quality": "1080p",
       "color": "#f97316",
       "logo": "https://i.imgur.com/vBpxX4S.png",
-      "latency_ms": 799,
+      "latency_ms": 844,
       "player_url": "http://190.93.224.42/PBO/index.m3u8",
       "stream_url": "http://190.93.224.42/PBO/index.m3u8",
       "backup_urls": []
@@ -868,7 +1049,7 @@
       "quality": "720p",
       "color": "#22c55e",
       "logo": "https://cdn.m3u.cl/logo/684_Nativa.png",
-      "latency_ms": 2357,
+      "latency_ms": 2791,
       "player_url": "https://oneplay.iptvperu.tv:1936/static/nativa1.stream/playlist.m3u8",
       "stream_url": "https://oneplay.iptvperu.tv:1936/static/nativa1.stream/playlist.m3u8",
       "backup_urls": [
@@ -882,7 +1063,7 @@
       "quality": "1080p",
       "color": "#06b6d4",
       "logo": "https://i.imgur.com/Zt3iE86.png",
-      "latency_ms": 452,
+      "latency_ms": 655,
       "player_url": "http://186.33.57.100:8000/play/a2m7/index.m3u8",
       "stream_url": "http://186.33.57.100:8000/play/a2m7/index.m3u8",
       "backup_urls": []
@@ -894,7 +1075,7 @@
       "quality": "1080p",
       "color": "#6366f1",
       "logo": "https://cdn.m3u.cl/logo/1741_Latina_Clasicos.png",
-      "latency_ms": 766,
+      "latency_ms": 1007,
       "player_url": "https://redirector.rudo.video/hls-video/plus226/latina2/latina2.smil/playlist.m3u8",
       "stream_url": "https://redirector.rudo.video/hls-video/plus226/latina2/latina2.smil/playlist.m3u8",
       "backup_urls": []
@@ -906,7 +1087,7 @@
       "quality": "720p",
       "color": "#f43f5e",
       "logo": "https://cdn.m3u.cl/logo/696_Cultura_24_TV.png",
-      "latency_ms": 819,
+      "latency_ms": 636,
       "player_url": "https://www.opencaster.com/resources/hls_stream/cultura24.m3u8",
       "stream_url": "https://www.opencaster.com/resources/hls_stream/cultura24.m3u8",
       "backup_urls": []
@@ -918,7 +1099,7 @@
       "quality": "1080p",
       "color": "#22c55e",
       "logo": "https://i.imgur.com/Lid5RTv.png",
-      "latency_ms": 1609,
+      "latency_ms": 1765,
       "player_url": "https://live.ondadigitaltv.com/RADIOODTV/index.m3u8",
       "stream_url": "https://live.ondadigitaltv.com/RADIOODTV/index.m3u8",
       "backup_urls": []
@@ -930,7 +1111,7 @@
       "quality": "720p",
       "color": "#38bdf8",
       "logo": "https://i.imgur.com/nr4ctt4.png",
-      "latency_ms": 373,
+      "latency_ms": 422,
       "player_url": "https://videoserver.tmcreativos.com:19360/tvcosmos/tvcosmos.m3u8",
       "stream_url": "https://videoserver.tmcreativos.com:19360/tvcosmos/tvcosmos.m3u8",
       "backup_urls": []
@@ -942,7 +1123,7 @@
       "quality": "720p",
       "color": "#eab308",
       "logo": "https://i.imgur.com/m50qAVY.png",
-      "latency_ms": 380,
+      "latency_ms": 466,
       "player_url": "https://k20.usastreams.com:8081/tvperuanisima/index.m3u8",
       "stream_url": "https://k20.usastreams.com:8081/tvperuanisima/index.m3u8",
       "backup_urls": []
